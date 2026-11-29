@@ -1,37 +1,37 @@
 {
   "geprueft_bis": {
-    "family-views": "202611291320",
-    "family-sound": "202611291320",
-    "family-paywall": "202611291320",
-    "monami-views": "202611291320",
-    "monami-lastpage": "202611291320",
-    "rosarot-views": "202611291320",
+    "family-views": "202611292140",
+    "family-sound": "202611292140",
+    "family-paywall": "202611292140",
+    "monami-views": "202611292140",
+    "monami-lastpage": "202611292140",
+    "rosarot-views": "202611292140",
     "missionpadel-views": "202611180920",
     "home-views": "202611290340",
-    "andy-views": "202611291320",
-    "andy-qr": "202611291320",
-    "andy-beweis": "202611291320",
-    "andy-urteil-andy": "202611291320",
-    "andy-urteil-nicolas": "202611291320",
-    "andy-urteil-beide": "202611291320",
-    "andy-mail": "202611291320",
-    "andy-tel": "202611291320",
-    "andy-video": "202611291320",
-    "family-submit": "202611291320",
-    "monami-submit": "202611291320",
-    "rosarot-geloest": "202611291320",
-    "rosarot-loesung": "202611291320",
-    "rosarot-info-wer": "202611291320",
-    "rosarot-info-social": "202611291320",
-    "rosarot-info-beratung": "202611291320",
-    "rosarot-info-idee": "202611291320",
-    "rosarot-info-erfahrung": "202611291320",
-    "rosarot-info-cv": "202611291320",
-    "thjnk-views": "202611291320",
-    "thjnk-info-wer": "202611291320",
+    "andy-views": "202611292140",
+    "andy-qr": "202611292140",
+    "andy-beweis": "202611292140",
+    "andy-urteil-andy": "202611292140",
+    "andy-urteil-nicolas": "202611292140",
+    "andy-urteil-beide": "202611292140",
+    "andy-mail": "202611292140",
+    "andy-tel": "202611292140",
+    "andy-video": "202611292140",
+    "family-submit": "202611292140",
+    "monami-submit": "202611292140",
+    "rosarot-geloest": "202611292140",
+    "rosarot-loesung": "202611292140",
+    "rosarot-info-wer": "202611292140",
+    "rosarot-info-social": "202611292140",
+    "rosarot-info-beratung": "202611292140",
+    "rosarot-info-idee": "202611292140",
+    "rosarot-info-erfahrung": "202611292140",
+    "rosarot-info-cv": "202611292140",
+    "thjnk-views": "202611292140",
+    "thjnk-info-wer": "202611292140",
     "thjnk-info-video": "202611291320",
-    "thjnk-info-stelle": "202611291320",
-    "thjnk-info-idee": "202611251950",
+    "thjnk-info-stelle": "202611292140",
+    "thjnk-info-idee": "202611292140",
     "thjnk-info-cv": "202611260250",
     "thjnk-like": "202611251950",
     "thjnk-sound": "202611251950",
@@ -40,9 +40,55 @@
   "besuche": [
     {
       "key": "home-views",
+      "slot": "202611291720",
+      "anzahl": 1,
+      "abschnitte": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dauer": {
+        "10": 0,
+        "30": 0,
+        "60": 0,
+        "120": 0,
+        "300": 0,
+        "600": 0
+      },
+      "zeit": "2026-11-29 18:20"
+    },
+    {
+      "key": "home-views",
       "slot": "202611290740",
       "anzahl": 1,
-      "zeit": "2026-11-29 08:40"
+      "zeit": "2026-11-29 08:40",
+      "abschnitte": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dauer": {
+        "10": 0,
+        "30": 0,
+        "60": 0,
+        "120": 0,
+        "300": 0,
+        "600": 0
+      }
     },
     {
       "key": "home-views",
@@ -385,7 +431,7 @@
       "zeit": "2026-11-20 07:20"
     }
   ],
-  "stand": "2026-11-29 14:26",
+  "stand": "2026-11-29 22:46",
   "totale": {
     "family-views": 3,
     "family-sound": 1,
@@ -394,7 +440,7 @@
     "monami-lastpage": 1,
     "rosarot-views": 1,
     "missionpadel-views": 0,
-    "home-views": 24,
+    "home-views": 25,
     "andy-views": 0,
     "andy-qr": 0,
     "andy-beweis": 0,
@@ -424,5 +470,5 @@
     "thjnk-sound": 0,
     "thjnk-tiktok": 0
   },
-  "stand_ms": 1795958807198
+  "stand_ms": 1795988771608
 }
