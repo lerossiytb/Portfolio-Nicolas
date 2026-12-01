@@ -137,6 +137,42 @@
         "thjnk-sound": "Ton an",
         "thjnk-tiktok": "TikTok abgespielt"
       }
+    },
+    {
+      "id": "advent",
+      "name": "Adventskalender",
+      "url": "/adventskalender/",
+      "manuell": true,
+      "abschnitte": [
+        "Kalender entsperrt"
+      ],
+      "events": {
+        "advent-t1": "Türchen 1 geöffnet",
+        "advent-t2": "Türchen 2 geöffnet",
+        "advent-t3": "Türchen 3 geöffnet",
+        "advent-t4": "Türchen 4 geöffnet",
+        "advent-t5": "Türchen 5 geöffnet",
+        "advent-t6": "Türchen 6 geöffnet",
+        "advent-t7": "Türchen 7 geöffnet",
+        "advent-t8": "Türchen 8 geöffnet",
+        "advent-t9": "Türchen 9 geöffnet",
+        "advent-t10": "Türchen 10 geöffnet",
+        "advent-t11": "Türchen 11 geöffnet",
+        "advent-t12": "Türchen 12 geöffnet",
+        "advent-t13": "Türchen 13 geöffnet",
+        "advent-t14": "Türchen 14 geöffnet",
+        "advent-t15": "Türchen 15 geöffnet",
+        "advent-t16": "Türchen 16 geöffnet",
+        "advent-t17": "Türchen 17 geöffnet",
+        "advent-t18": "Türchen 18 geöffnet",
+        "advent-t19": "Türchen 19 geöffnet",
+        "advent-t20": "Türchen 20 geöffnet",
+        "advent-t21": "Türchen 21 geöffnet",
+        "advent-t22": "Türchen 22 geöffnet",
+        "advent-t23": "Türchen 23 geöffnet",
+        "advent-t24": "Türchen 24 geöffnet",
+        "advent-antwort": "Türchen 8: Antwort abgeschickt"
+      }
     }
   ],
   "dauer": [
