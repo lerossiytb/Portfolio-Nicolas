@@ -135,6 +135,17 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 .txt{font:700 clamp(23px,6.4vw,28px)/1.2 Caveat,cursive;margin:14px 0 0;text-wrap:pretty}
 .txt span{opacity:0;display:inline-block;transform:translateY(6px);filter:blur(3px);transition:opacity .45s,transform .45s,filter .45s}
 .txt span.v{opacity:1;transform:none;filter:none}
+.vf{margin:16px 2px 0;text-align:left;background:linear-gradient(180deg,#fff4e0,#fde7c4);border:2px dashed #e2bf73;border-radius:16px;padding:12px 14px;opacity:0;transition:opacity .6s}
+.vf.on,.twist.on{opacity:1}
+.vft{font-size:13px;font-weight:800;color:var(--red2)}
+.vf p{margin:4px 0 0;font-size:15.5px}
+.vf textarea{width:100%;margin-top:10px;font:16px/1.4 Nunito,sans-serif;border:2px solid #e5d6bf;border-radius:12px;padding:10px 12px;background:#fff;color:#2a1a12;resize:vertical}
+.vf textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.3)}
+.vfok{font-size:13px;color:#2f7a52;font-weight:700;min-height:18px}
+.twist{margin:14px 2px 0;text-align:left;background:#efe7fb;border:2px solid #b9a3e3;border-radius:16px;padding:12px 14px;font-size:15.5px;color:#3b2a5c;opacity:0;transition:opacity .6s}
+.notes{list-style:none;padding:0;margin:4px 0 14px;text-align:left;display:grid;gap:8px}
+.notes li{background:#fff4e0;border-radius:12px;padding:10px 12px;font-size:15px}
+.notes b{display:block;font-size:12.5px;color:var(--red2)}
 .recipe{margin:16px 2px 0;text-align:left;background:#f6ecdc;border-radius:14px;padding:4px 14px;opacity:0;transition:opacity .6s}
 .recipe.on{opacity:1}
 .recipe summary{cursor:pointer;font-weight:800;color:var(--red2);padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
@@ -219,8 +230,8 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
     <h2 id="it">Dein Countdown bis zum Wiedersehen</h2>
     <ul class="steps">
       <li><span class="ic">🏠</span><span>Jeden Tag geht in diesem Haus <b>ein Fenster</b> auf – aber erst an seinem Datum. Das von heute <b>leuchtet golden</b>.</span></li>
-      <li><span class="ic">💛</span><span>Hinter jedem Fenster wartet ein kleines <b>Date mit dir selbst</b>: etwas Schönes, das du allein machen kannst, damit die Wartezeit schneller vergeht.</span></li>
-      <li><span class="ic">🍝</span><span>Manchmal gibt's ein <b>Dinner Date</b> – mit Rezept, einfach und trotzdem fancy.</span></li>
+      <li><span class="ic">💛</span><span>Hinter jedem Fenster wartet ein kleines <b>Date mit dir selbst</b> – und eine kleine <b>Vorfreude auf ihn</b>: eine Frage, eine Mini-Aufgabe oder eine Idee für euer Wiedersehen.</span></li>
+      <li><span class="ic">🍝</span><span>Und du planst nebenbei ein <b>Wiedersehens-Dinner</b> für ihn: Die Dinner-Fenster sind dein Testkochen – mit Rezept, einfach und trotzdem fancy.</span></li>
       <li><span class="ic">🚪</span><span>Am <b>23. Dezember</b> geht die Haustür auf – denn dann ist er wieder da.</span></li>
       <li><span class="ic">🎄</span><span>Und am <b>24.</b> wartet oben im Dach noch ein kleiner Weihnachtsgruss.</span></li>
     </ul>
@@ -251,6 +262,8 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
       <canvas id="burst"></canvas>
     </div>
     <div class="note" id="note"><span class="k" id="kat"></span><p class="txt" id="txt"></p></div>
+    <div class="vf" id="vf" hidden><span class="vft">Vorfreude ✨</span><p id="vfText"></p><textarea id="vfIn" rows="3" maxlength="600" hidden></textarea><p class="vfok" id="vfOk"></p></div>
+    <div class="twist" id="twist" hidden></div>
     <details class="recipe" id="recipe" hidden><summary>Rezept für dich</summary><div id="rbody"></div></details>
     <div class="flow" id="flow" hidden></div>
     <div class="hint" id="hint" aria-hidden="true">↓ weiter nach unten</div>
@@ -263,6 +276,56 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 {
 const YEAR = 2026;
 const DATE = "Date mit dir selbst", DINNER = "Dinner Date mit dir selbst 🍽️";
+/* Tägliche Vorfreude auf ihn: v = kleine Aufgabe, ask = Frage mit Eingabefeld (wird auf dem Handy gespeichert und am 23. gezeigt) */
+const VF = {
+ 1:{v:"Ab heute zählst du mit: Jeden Tag ein Fenster – und jeden Tag einen Tag näher bei ihm."},
+ 2:{ask:"freu", v:"Worauf freust du dich am meisten, wenn er wieder da ist? Schreib's hier auf – und schick's ihm auch als kleine Nachricht 💌"},
+ 3:{ask:"zutat", v:"Du planst ein Wiedersehens-Dinner für ihn! Ein paar Ideen verstecken sich schon in den nächsten Fenstern. Welche Zutat darf auf keinen Fall fehlen?", ph:"z. B. Pilze, Feta, Chili, Schoggi …"},
+ 4:{v:"Such euren gemeinsamen Song aus und tanz heute schon mal dazu 💃"},
+ 5:{v:"Kauf auf dem Markt eine Kleinigkeit für ihn – und versteck sie bis zum 23."},
+ 6:{v:"Leg die schönsten Guetzli zur Seite – die sind für ihn reserviert."},
+ 7:{v:"Testkochen fürs Wiedersehens-Dinner: Würde ihm das schmecken? Merk dir, was du anders machen würdest."},
+ 8:{ask:"song", v:"Welcher Song erinnert dich am meisten an ihn?"},
+ 9:{v:"Such schon mal einen Film aus, den ihr nach seiner Rückkehr zusammen schaut – heute gibt's nur den Trailer!"},
+ 10:{v:"Testkochen Nummer zwei: Wäre das was fürs Wiedersehens-Dinner?"},
+ 11:{v:"Häng etwas auf, das er sofort sieht, wenn er reinkommt."},
+ 12:{v:"Mach ein Selfie und schick's ihm – mit «Noch 11 Tage!» 📸"},
+ 13:{ask:"ausflug", v:"Wohin willst du mit ihm als Erstes einen Ausflug machen?"},
+ 14:{v:"Such dein liebstes Foto von euch beiden und mach es zu deinem Handy-Hintergrund."},
+ 15:{v:"Fondue zu zweit wäre auch ein Wiedersehens-Kandidat … oder? 😉"},
+ 16:{ask:"vermiss", v:"Drei Dinge, die du an ihm am meisten vermisst:"},
+ 17:{v:"Der Brief bleibt versiegelt bis zum 23. ✉️"},
+ 18:{v:"Letztes Testkochen vor dem grossen Tag – Risotto gelingt immer, perfekt für zu zweit."},
+ 19:{v:"Mach ein Foto vom schönsten Ort und schick's ihm: «Hier will ich mit dir hin.»"},
+ 20:{ask:"wunsch", v:"Was wünschst du dir für eure Zeit, wenn er wieder da ist?"},
+ 21:{v:"Plan den 23.: Wer holt wen ab? Was steht schon bereit? Ist der Kühlschrank voll?"},
+ 22:{v:"Generalprobe fürs Dessert – und das Outfit für morgen liegt bereit 😍"}
+};
+const NOTE_LABEL = { freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", ausflug:"Unser erster Ausflug", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
+
+/* Wunsch-Zutat: passt die nächsten Menüs an – spooky 👻 */
+const CATS = [
+ ["kaese", /käse|kaese|feta|mozzarella|burrata|parmesan|halloumi|gruy|ziegen|raclette|mascarpone|ricotta|cheddar|brie|camembert|gorgonzola/],
+ ["pilz", /pilz|champignon|trüffel|trueffel|morchel|shiitake|eierschwamm/],
+ ["scharf", /chili|scharf|peperoncino|jalape|sriracha|harissa|tabasco|pfeffer/],
+ ["kraut", /knoblauch|basilikum|koriander|minze|petersilie|thymian|rosmarin|pesto|schnittlauch|dill|ingwer|zwiebel/],
+ ["zitrus", /zitrone|limette|orange|grapefruit|yuzu|zitrus/],
+ ["suess", /schoggi|schokolade|kakao|erdbeer|himbeer|heidelbeer|beere|banane|karamell|caramel|honig|vanille|zimt|mango|apfel|birne|nutella|marshmallow|zucker|glace/],
+ ["nuss", /nuss|nüsse|pinien|mandel|cashew|erdnuss|pistazie|haselnuss|sesam/],
+ ["gemuese", /tomate|spinat|kürbis|kuerbis|aubergine|peperoni|paprika|avocado|rüebli|karotte|brokkoli|zucchetti|zucchini|mais|erbse|süsskartoffel|randen|lauch|blumenkohl|kichererbse|linse|bohne|oliven|tofu/],
+ ["kokos", /kokos/]
+];
+const TWIST = {
+ 7:{kaese:"Feta-Würfel zum Schluss übers Curry – klingt schräg, schmeckt genial.", pilz:"Eine Handvoll Shiitake oder Champignons ins Curry – macht es richtig herzhaft.", scharf:"Doppelte Currypaste und frische Chili obendrauf – für alle, die es heiss mögen 🔥", kraut:"Extra viel frischer Koriander, Knoblauch und Ingwer – das Curry duftet dann bis ins Treppenhaus.", zitrus:"Doppelt Limette und etwas Abrieb – macht das Curry frisch und leicht.", suess:"Ein paar Mangowürfel ins Curry – süss-scharf ist die beste Kombi.", nuss:"Geröstete Cashews obendrauf – der Crunch macht's.", gemuese:"Rein damit ins Curry – mehr Gemüse geht immer.", kokos:"Kokosmilch extra und geröstete Kokosflocken obendrauf.", other:"Rein damit ins Curry – du wirst sehen, es passt."},
+ 10:{kaese:"Halloumi UND deine Zutat? Käse-Overload erlaubt 🧀", pilz:"Pilze mit aufs Blech – die werden im Ofen herrlich aromatisch.", scharf:"Chiliflocken in den Honig rühren – Hot Honey Halloumi!", kraut:"Kräuter und Knoblauch kurz vor Schluss übers Blech – riecht wie Sommer.", zitrus:"Zitronenscheiben mitbacken und am Schluss darüber auspressen.", suess:"Granatapfelkerne oder Feigen zum Halloumi – süss und salzig wie im Restaurant.", nuss:"Geröstete Pinienkerne über das Blech streuen.", gemuese:"Mit aufs Blech damit – je bunter, desto besser.", kokos:"Den Reis mit etwas Kokosmilch kochen – macht ihn cremig.", other:"Probier sie mit aufs Blech – Ofengemüse verträgt fast alles."},
+ 15:{kaese:"Mischt euer Fondue mit deiner Lieblingssorte – dein Käse, deine Regeln.", pilz:"Gebratene Pilze zum Eintunken – Fondue-Upgrade!", scharf:"Ein Schuss Chili ins Fondue oder scharfe Peperoncini zum Tunken.", kraut:"Extra Knoblauch ins Caquelon – beim Fondue gibt's kein Zuviel.", zitrus:"Ein Spritzer Zitrone ins Fondue – macht es cremiger, ehrlich.", suess:"Nach dem Käse-Fondue noch ein Mini-Schoggi-Fondue mit Früchten? 🍫", nuss:"Baumnussbrot statt normalem Brot zum Eintunken.", gemuese:"Ab aufs Brett damit – alles, was man eintunken kann, gehört dazu.", kokos:"Okay, Kokos im Käsefondue lassen wir 😄 – aber als Kokos-Schoggi-Dessert danach?", other:"Ab aufs Fondue-Brett damit – getunkt wird alles!"},
+ 18:{kaese:"Zum Schluss deine Lieblingssorte ins Risotto rühren – cremiger geht's nicht.", pilz:"Doppelte Portion Pilze – ein Pilz-Risotto kann nie zu pilzig sein.", scharf:"Ein Hauch Chili im Risotto – überraschend und richtig gut.", kraut:"Frische Kräuter und Knoblauch unterheben – macht das Risotto grün und frisch.", zitrus:"Zitronenabrieb ins Risotto – das macht es leicht und elegant.", suess:"Süsses im Risotto lassen wir 😄 – dafür gibt's zum Dessert, was du dir wünschst.", nuss:"Geröstete Nüsse über das Risotto – Crunch trifft Cremigkeit.", gemuese:"Mit ins Risotto damit – es nimmt alles dankbar auf.", kokos:"Kokos im Risotto? Mutig! Als Dessert-Variante: Kokos-Milchreis 😉", other:"Mit ins Risotto damit – es nimmt alles dankbar auf."},
+ 22:{kaese:"Käse im Dessert? 😄 Ein Klecks Mascarpone zum Lava-Cake – das geht!", pilz:"Pilze im Dessert lassen wir lieber 😄 – aber als Vorspeise vor dem Lava-Cake?", scharf:"Eine Prise Chili in die Schoggi – heisse Schokolade im wahrsten Sinn 🔥", kraut:"Ein paar Minzblätter zum Lava-Cake – frisch und schön.", zitrus:"Orangenabrieb in den Teig – Schoggi und Orange sind ein Traumpaar.", suess:"Ab auf den Lava-Cake damit – mehr Süsses geht immer.", nuss:"Gehackte Nüsse in den Teig oder obendrauf.", gemuese:"Gemüse im Dessert? Ausnahmsweise nicht 😄 – das kommt dafür in den Hauptgang.", kokos:"Kokosflocken und Kokosglace zum Lava-Cake – Tropen-Schoggi!", other:"Bau sie irgendwie ins Dessert ein – du findest einen Weg 😉"}
+};
+function twistFor(d){ const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (!z || !TWIST[d]) return "";
+  const low = z.toLowerCase(); const cat = (CATS.find(c => c[1].test(low)) || ["other"])[0];
+  return `<b>👻 Spooky … «${esc(z)}» darf ja auf keinen Fall fehlen:</b> ${TWIST[d][cat] || TWIST[d].other}`; }
+
 /* Inhalte – Rezepte jeweils für eine Person */
 const DAYS = [
  {d:1, e:"🫕", k:"Date mit deinen Liebsten", tease:"Heute wird's käsig 🧀", t:"Raclette-Abend mit Freunden – check! ✅ Der perfekte Start in die Wartezeit: Pfännli, geschmolzener Käse und gute Leute um dich herum. Allein muss ja nicht immer sein 😉"},
@@ -281,7 +344,7 @@ const DAYS = [
  {d:14, e:"📸", k:DATE, tease:"Heute gibt's einen Rückblick 📸", t:"Scroll durch die Fotos von diesem Jahr und such dir deine zehn liebsten aus. Welcher Moment war der schönste?"},
  {d:15, e:"🫕", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Mini-Fondue for one! Es gibt nichts Gemütlicheres an einem Winterabend.", r:{n:"Mini-Fondue for one", i:["200 g Fertigfondue","Brotwürfel","Champignons, Cherrytomaten","Gürkli, Birnenschnitze","kleines Caquelon oder kleine Pfanne"], s:["Fondue langsam unter Rühren erhitzen, bis es schön cremig ist.","Brot, Champignons, Tomaten, Gürkli und Birne auf einem Brett anrichten.","Gemütlich eintunken – wer das Brot verliert, muss zur Strafe ein Weihnachtslied singen 😄"]}},
  {d:16, e:"🧩", k:DATE, tease:"Heute wird's gemütlich 🧩", t:"Puzzle-Abend mit einem Podcast oder Hörbuch. Ein Teil nach dem anderen – genau wie die Tage bis zum 23."},
- {d:17, e:"✉️", k:DATE, tease:"Heute wird's nachdenklich ✉️", t:"Schreib einen Brief an dich selbst – zum Öffnen im Dezember 2027. Was wünschst du dir? Was soll die zukünftige Du nicht vergessen?"},
+ {d:17, e:"✉️", k:DATE, tease:"Heute wird's persönlich ✉️", t:"Schreib ihm einen richtigen Brief – von Hand. Alles, was du ihm sagen willst, wenn er zurück ist. Übergeben wird er erst am 23."},
  {d:18, e:"🍄", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Cremiges Pilz-Risotto mit ein paar Tropfen Trüffelöl. Das Rühren ist fast meditativ – mit einem Glas Weisswein in der anderen Hand.", r:{n:"Pilz-Risotto", i:["80 g Risottoreis","½ Zwiebel","150 g Champignons","1 dl Weisswein","3–4 dl heisse Gemüsebouillon","30 g vegetarischer Hartkäse, 1 EL Butter","ein paar Tropfen Trüffelöl"], s:["Zwiebel und Pilze in etwas Butter andünsten.","Reis dazu, kurz glasig werden lassen, mit Weisswein ablöschen.","Nach und nach Bouillon dazugeben und rühren, ca. 18 Minuten.","Butter und Käse unterrühren, mit Trüffelöl beträufeln."]}},
  {d:19, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
  {d:20, e:"🌅", k:DATE, tease:"Heute wird's romantisch – mit dir selbst 🌅", t:"Such dir einen schönen Aussichtspunkt und schau dir den Sonnenuntergang an. Warmer Tee in der Thermosflasche ist erlaubt."},
@@ -411,7 +474,7 @@ function revealText(delay){
   const sp = [...$("txt").querySelectorAll("span")];
   sp.forEach((s,i) => timers.push(setTimeout(() => s.classList.add("v"), delay + i*revealStep)));
   const after = delay + sp.length*revealStep + 300;
-  timers.push(setTimeout(() => { $("recipe").classList.add("on"); if (current && current.flow) renderFlow("start"); }, after));
+  timers.push(setTimeout(() => { $("recipe").classList.add("on"); $("vf").classList.add("on"); $("twist").classList.add("on"); if (current && current.flow) renderFlow("start"); }, after));
 }
 const katFully = () => { const r = $("kat").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight - 40; };
 new IntersectionObserver(en => { if (katReady && !revealed && en.some(x => x.intersectionRatio >= .98)) revealText(450); }, {threshold:[0,.98,1]}).observe($("kat"));
@@ -427,6 +490,9 @@ function show(e){
   const rc = $("recipe"); rc.hidden = !e.r; rc.open = false; rc.classList.remove("on");
   if (e.r) $("rbody").innerHTML = `<h4>${esc(e.r.n)} · für 1 Person</h4><ul>${e.r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>So geht's</h4><ol>${e.r.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
   $("flow").hidden = true; $("flow").innerHTML = "";
+  const V = VF[e.d], vf = $("vf"), vin = $("vfIn"); vf.hidden = !V; vf.classList.remove("on"); $("vfOk").textContent = "";
+  if (V) { $("vfText").textContent = V.v; vin.hidden = !V.ask; if (V.ask) { vin.value = ls.get("cdNotes", {})[V.ask] || ""; vin.placeholder = V.ph || "Schreib's hier auf …"; vin.dataset.key = V.ask; } }
+  const tw = twistFor(e.d), twb = $("twist"); twb.hidden = !tw; twb.classList.remove("on"); if (tw) twb.innerHTML = tw;
   frame.classList.remove("go"); note.classList.remove("on");
   revealed = false; katReady = false; revealStep = fast ? 0 : 55; $("hint").classList.remove("on");
   const i = DAYS.indexOf(e);
@@ -445,14 +511,18 @@ ov.addEventListener("click", ev => { if (ev.target === ov) hide(); });
 $("prev").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i > 0) show(DAYS[i-1]); });
 $("next").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i < 23 && isOpenable(DAYS[i+1].d)) show(DAYS[i+1]); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidden) hide(); });
-{ let sx = null; ov.addEventListener("touchstart", ev => { if (!ev.target.closest(".flow,.recipe")) sx = ev.touches[0].clientX; }, {passive:true});
+{ let sx = null; ov.addEventListener("touchstart", ev => { if (!ev.target.closest(".flow,.recipe,.vf")) sx = ev.touches[0].clientX; }, {passive:true});
   ov.addEventListener("touchend", ev => { if (sx === null || !current) return; const dx = ev.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) (dx < 0 ? $("next") : $("prev")).click(); }); }
+
+{ let st; $("vfIn").addEventListener("input", ev => { const k = ev.target.dataset.key; clearTimeout(st);
+  st = setTimeout(() => { const n = ls.get("cdNotes", {}); n[k] = ev.target.value.trim(); ls.set("cdNotes", n);
+    $("vfOk").textContent = k === "zutat" ? (n[k] ? "Gespeichert ✓ – die nächsten Menüs wissen jetzt Bescheid 👻" : "") : (n[k] ? "Gespeichert ✓ – am 23. siehst du alles wieder" : ""); }, 500); }); }
 
 /* ---------- 23. Dezember: Wasserfall ---------- */
 const DISH = DAYS.filter(x => x.r);
 let trail = [];
 const FLOW = {
-  start: { q:"Wie verbringt ihr euren ersten Abend?", c:[["🏠","Gemütlich zu Hause","home"],["🌃","Raus, auswärts","out"]] },
+  start: { q:"Wie verbringt ihr euren ersten Abend?", notes:true, c:[["🏠","Gemütlich zu Hause","home"],["🌃","Raus, auswärts","out"]] },
   out: { q:"Ab in die Stadt! ✨", html:`<p>Zieh das Outfit von gestern an – es geht auf einen <b>Weihnachtsmarkt-Bummel durch Zürich</b>. Heute ist übrigens der letzte Markttag!</p>
     <ol class="route">
       <li><b>Zürcher Weihnachtsallee</b>Start in der Europaallee: erster Glühwein, erste Umarmung im Lichterglanz.</li>
@@ -472,7 +542,10 @@ function renderFlow(id){
   if (id === "start") trail = []; else trail.push(LABEL[id]);
   let h = `<div class="step">`;
   if (trail.length) h += `<div class="trail">${trail.map(t => `<span>${t}</span>`).join("")}</div>`;
+  if (s.notes) { const n = ls.get("cdNotes", {}), keys = Object.keys(NOTE_LABEL).filter(k => n[k]);
+    if (keys.length) h += `<p class="q" style="font-size:24px">Deine Vorfreude-Notizen 💌</p><p style="font-size:14.5px;color:#6b5a4c">Lies sie ihm heute vor – oder zeig ihm einfach dein Handy.</p><ul class="notes">${keys.map(k => `<li><b>${NOTE_LABEL[k]}</b>${esc(n[k])}</li>`).join("")}</ul>`; }
   h += `<p class="q">${s.q}</p>` + (s.html || "");
+  if (id === "cook") { const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (z) h += `<p>Und natürlich mit <b>«${esc(z)}»</b> – die darf ja auf keinen Fall fehlen 😉</p>`; }
   if (s.c) h += `<div class="choices">${s.c.map(c => `<button type="button" class="choice" data-go="${c[2]}"><span class="e">${c[0]}</span>${c[1]}</button>`).join("")}</div>`;
   if (s.dishes) h += `<div class="dishes">${DISH.map(x => `<button type="button" data-dish="${x.d}">${x.e} ${esc(x.r.n)}</button>`).join("")}</div>`;
   if (s.end) h += `<p class="q" style="margin-top:4px">Viel Spass euch zwei!</p><button type="button" class="restart" data-go="start">Nochmals wählen</button>`;
