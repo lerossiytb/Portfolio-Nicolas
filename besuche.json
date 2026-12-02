@@ -1,43 +1,150 @@
 {
   "geprueft_bis": {
-    "family-views": "202612010650",
-    "family-sound": "202612010650",
-    "family-paywall": "202612010650",
-    "monami-views": "202612010650",
-    "monami-lastpage": "202612010650",
-    "rosarot-views": "202612010650",
+    "family-views": "202612020430",
+    "family-sound": "202612020430",
+    "family-paywall": "202612020430",
+    "monami-views": "202612020430",
+    "monami-lastpage": "202612020430",
+    "rosarot-views": "202612020430",
     "missionpadel-views": "202611180920",
     "home-views": "202611300320",
-    "andy-views": "202612010650",
-    "andy-qr": "202612010650",
-    "andy-beweis": "202612010650",
-    "andy-urteil-andy": "202612010650",
-    "andy-urteil-nicolas": "202612010650",
-    "andy-urteil-beide": "202612010650",
-    "andy-mail": "202611301520",
-    "andy-tel": "202611301520",
-    "andy-video": "202612010650",
-    "family-submit": "202612010650",
-    "monami-submit": "202612010650",
-    "rosarot-geloest": "202612010650",
-    "rosarot-loesung": "202612010650",
-    "rosarot-info-wer": "202612010650",
-    "rosarot-info-social": "202612010650",
-    "rosarot-info-beratung": "202612010650",
-    "rosarot-info-idee": "202612010650",
-    "rosarot-info-erfahrung": "202612010650",
-    "rosarot-info-cv": "202612010650",
-    "thjnk-views": "202612010650",
-    "thjnk-info-wer": "202612010650",
-    "thjnk-info-video": "202612010650",
-    "thjnk-info-stelle": "202612010650",
+    "andy-views": "202612020430",
+    "andy-qr": "202612020430",
+    "andy-beweis": "202612020430",
+    "andy-urteil-andy": "202612020430",
+    "andy-urteil-nicolas": "202612020430",
+    "andy-urteil-beide": "202612020430",
+    "andy-mail": "202612020430",
+    "andy-tel": "202612020430",
+    "andy-video": "202612020430",
+    "family-submit": "202612020430",
+    "monami-submit": "202612020430",
+    "rosarot-geloest": "202612020430",
+    "rosarot-loesung": "202612020430",
+    "rosarot-info-wer": "202612020430",
+    "rosarot-info-social": "202612020430",
+    "rosarot-info-beratung": "202612020430",
+    "rosarot-info-idee": "202612020430",
+    "rosarot-info-erfahrung": "202612020430",
+    "rosarot-info-cv": "202612020430",
+    "thjnk-views": "202612020430",
+    "thjnk-info-wer": "202612020430",
+    "thjnk-info-video": "202612020430",
+    "thjnk-info-stelle": "202612020430",
     "thjnk-info-idee": "202612010650",
     "thjnk-info-cv": "202612010650",
     "thjnk-like": "202611251950",
     "thjnk-sound": "202611251950",
-    "thjnk-tiktok": "202611251950"
+    "thjnk-tiktok": "202611251950",
+    "advent-t13": "202612020430",
+    "advent-t14": "202612020430",
+    "advent-t15": "202612020430",
+    "advent-t16": "202612020430",
+    "advent-t17": "202612020430",
+    "advent-t18": "202612020430",
+    "advent-t19": "202612020430",
+    "advent-t20": "202612020430",
+    "advent-t21": "202612020430",
+    "advent-t22": "202612020430",
+    "advent-t23": "202612020430",
+    "advent-t24": "202612020430",
+    "advent-antwort": "202612020430"
   },
   "besuche": [
+    {
+      "key": "home-views",
+      "slot": "202612020240",
+      "anzahl": 1,
+      "zeit": "2026-12-02 03:40"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612020230",
+      "anzahl": 1,
+      "abschnitte": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dauer": {
+        "10": 0,
+        "30": 0,
+        "60": 0,
+        "120": 0,
+        "300": 0,
+        "600": 0
+      },
+      "zeit": "2026-12-02 03:30"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612020220",
+      "anzahl": 1,
+      "zeit": "2026-12-02 03:20"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612020210",
+      "anzahl": 1,
+      "zeit": "2026-12-02 03:10"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612020100",
+      "anzahl": 1,
+      "abschnitte": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dauer": {
+        "10": 0,
+        "30": 0,
+        "60": 0,
+        "120": 0,
+        "300": 0,
+        "600": 0
+      },
+      "zeit": "2026-12-02 02:00"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612011350",
+      "anzahl": 1,
+      "zeit": "2026-12-01 14:50"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612011320",
+      "anzahl": 1,
+      "zeit": "2026-12-01 14:20"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612011050",
+      "anzahl": 1,
+      "zeit": "2026-12-01 11:50"
+    },
+    {
+      "key": "home-views",
+      "slot": "202612010240",
+      "anzahl": 1,
+      "zeit": "2026-12-01 03:40"
+    },
     {
       "key": "home-views",
       "slot": "202612010020",
@@ -60,7 +167,27 @@
       "key": "home-views",
       "slot": "202611301400",
       "anzahl": 1,
-      "zeit": "2026-11-30 15:00"
+      "zeit": "2026-11-30 15:00",
+      "abschnitte": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dauer": {
+        "10": 0,
+        "30": 0,
+        "60": 0,
+        "120": 0,
+        "300": 0,
+        "600": 0
+      }
     },
     {
       "key": "home-views",
@@ -481,7 +608,7 @@
       "zeit": "2026-11-20 07:20"
     }
   ],
-  "stand": "2026-12-01 07:54",
+  "stand": "2026-12-02 05:31",
   "totale": {
     "family-views": 3,
     "family-sound": 1,
@@ -490,7 +617,7 @@
     "monami-lastpage": 1,
     "rosarot-views": 1,
     "missionpadel-views": 0,
-    "home-views": 31,
+    "home-views": 35,
     "andy-views": 0,
     "andy-qr": 0,
     "andy-beweis": 0,
@@ -518,7 +645,20 @@
     "thjnk-info-cv": 0,
     "thjnk-like": 0,
     "thjnk-sound": 0,
-    "thjnk-tiktok": 0
+    "thjnk-tiktok": 0,
+    "advent-t13": 0,
+    "advent-t14": 0,
+    "advent-t15": 0,
+    "advent-t16": 0,
+    "advent-t17": 0,
+    "advent-t18": 0,
+    "advent-t19": 0,
+    "advent-t20": 0,
+    "advent-t21": 0,
+    "advent-t22": 0,
+    "advent-t23": 0,
+    "advent-t24": 0,
+    "advent-antwort": 0
   },
-  "stand_ms": 1796108061120
+  "stand_ms": 1796185900302
 }
