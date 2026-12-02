@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Countdown">
-<title>Bis du wieder da bist</title>
+<title>Wiedersehens-Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="/zaehler.js" data-page="countdown" defer></script>
@@ -28,6 +28,7 @@ button{font:inherit;color:inherit}
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 14px 40px}
 header{text-align:center;padding:26px 8px 6px}
 h1{font:400 clamp(32px,8.6vw,48px)/1.04 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
+.kick{margin:0 0 6px;font:700 13px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--warm)}
 h1 em{color:var(--warm);font-style:italic}
 .sub{color:var(--mut);margin:8px auto 0;max-width:32ch;font-size:15px}
 .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 2px}
@@ -208,6 +209,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <header>
+    <p class="kick">Wiedersehens-Adventskalender</p>
     <h1>Bis du wieder <em>da</em> bist</h1>
     <p class="sub">23 kleine Dates mit dir selbst – und am 23. geht die Haustür auf.</p>
     <div class="stats">
@@ -241,8 +243,8 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 <div class="screen" id="intro" role="dialog" aria-modal="true" aria-labelledby="it" hidden>
   <div class="sheet">
     <p class="hand">Hello :)</p>
-    <h2 id="it">Dein Countdown bis zum Wiedersehen</h2>
-    <p style="margin:6px 0 4px;font-size:15.5px;color:#4a3a2e">Warten ist halt nicht so ganz einfach – aber es wird umso schöner, wenn man die Zeit mit ein bisschen Planen und ganz viel Vorfreude füllt. Darum gibt's diesen kleinen Adventskalender, damit die Wartezeit so schnell wie möglich vorbeigeht.</p>
+    <h2 id="it">Dein Wiedersehens-Adventskalender</h2>
+    <p style="margin:6px 0 4px;font-size:15.5px;color:#4a3a2e">Warten ist halt nicht so ganz einfach – aber es wird umso schöner, wenn man die Zeit mit ein bisschen Planen und ganz viel Vorfreude füllt. Darum gibt's diesen kleinen Wiedersehens-Adventskalender, damit die Wartezeit so schnell wie möglich vorbeigeht.</p>
     <p style="margin:6px 0 4px;font-size:15.5px;color:#4a3a2e"><b>Wichtig:</b> Alles hier sind nur Ideen – nichts muss, alles darf. Pick dir raus, worauf du Lust hast. 😊</p>
     <ul class="steps">
       <li><span class="ic">🏠</span><span>Jeden Tag geht in diesem Haus <b>ein Fenster</b> auf – aber erst an seinem Datum. Das von heute <b>leuchtet golden</b>.</span></li>
