@@ -204,13 +204,13 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
     <div class="ground" aria-hidden="true"></div>
   </div>
   <div class="legend"><span><i class="t"></i>heute</span><span><i></i>noch zu</span><span><i class="o"></i>schon offen</span></div>
-  <footer>Viel Spass beim Warten ♥</footer>
+  <footer>Viel Spass beim Warten</footer>
 </main>
 
 <!-- Info -->
 <div class="screen" id="intro" role="dialog" aria-modal="true" aria-labelledby="it" hidden>
   <div class="sheet">
-    <p class="hand">Hey du ♥</p>
+    <p class="hand">Hey du</p>
     <h2 id="it">Dein Countdown bis zum Wiedersehen</h2>
     <ul class="steps">
       <li><span class="ic">🏠</span><span>Jeden Tag geht in diesem Haus <b>ein Fenster</b> auf – aber erst an seinem Datum. Das von heute <b>leuchtet golden</b>.</span></li>
@@ -281,7 +281,7 @@ const DAYS = [
  {d:20, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
  {d:21, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
  {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Und danach: das Outfit für morgen aussuchen 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
- {d:23, e:"❤️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪❤️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true}
+ {d:23, e:"☀️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪☀️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true}
 ];
 
 const $ = id => document.getElementById(id);
@@ -320,7 +320,7 @@ ORDER.forEach((d, k) => {
 });
 { const e = DAYS[22], b = document.createElement("button");
   b.type = "button"; b.className = "hdoor"; b.setAttribute("aria-label", "Haustür, 23. Dezember");
-  b.innerHTML = `<span class="pane"><span>❤️</span></span><span class="leaf"></span>
+  b.innerHTML = `<span class="pane"><span>☀️</span></span><span class="leaf"></span>
     <svg class="wreath" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="42" fill="none" stroke="#1f5a3c" stroke-width="15"/><circle cx="60" cy="60" r="42" fill="none" stroke="#3f8f5f" stroke-width="8" stroke-dasharray="3 7"/><g fill="#e8394a"><circle cx="30" cy="40" r="4.5"/><circle cx="92" cy="44" r="4.5"/><circle cx="42" cy="94" r="4.5"/><circle cx="86" cy="90" r="4.5"/></g><path d="M48 102 l12 -8 l12 8 l-4 12 l-8 -6 l-8 6z" fill="#c8202f"/><text x="60" y="73" text-anchor="middle" font-family="DM Serif Display,serif" font-size="34" fill="#fff3d6">23</text></svg>
     <span class="knob"></span><span class="lab">Er kommt heim</span>`;
   b.addEventListener("click", () => tryOpen(e));
@@ -333,7 +333,7 @@ function refresh(){
     b.classList.toggle("locked", !can); b.classList.toggle("open", o); b.classList.toggle("today", isToday(e.d) && !opened.has(e.d)); });
   $("cnt").textContent = c;
   const n = now(), back = new Date(YEAR, 11, 23), days = Math.ceil((back - new Date(n.getFullYear(), n.getMonth(), n.getDate()))/86400000);
-  $("left").textContent = days > 1 ? `Noch ${days} Tage, bis er da ist` : days === 1 ? "Morgen ist er da! ❤️" : "Er ist da! ❤️";
+  $("left").textContent = days > 1 ? `Noch ${days} Tage, bis er da ist` : days === 1 ? "Morgen ist er da! ☀️" : "Er ist da! ☀️";
 }
 refresh();
 
@@ -446,7 +446,7 @@ const FLOW = {
       <li><b>Zürcher Weihnachtsallee</b>Start in der Europaallee: erster Glühwein, erste Umarmung im Lichterglanz.</li>
       <li><b>Hauptbahnhof</b>Rein in die grosse Weihnachtswelt unter dem riesigen Christbaum – und vielleicht ein Raclette-Brot auf die Hand.</li>
       <li><b>Bahnhofstrasse & Altstadt</b>Unter den Lichtern Richtung See schlendern, ein Abstecher durchs Niederdörfli.</li>
-      <li><b>Bellevue Noël</b>Zum Schluss auf den grossen begehbaren Adventskranz – mit Blick über den See. ❤️</li>
+      <li><b>Bellevue Noël</b>Zum Schluss auf den grossen begehbaren Adventskranz – mit Blick über den See. ☀️</li>
     </ol>
     <p style="font-size:14px;color:#6b5a4c">Tipp: Für den Aufstieg auf den Adventskranz braucht es ein Gratis-Zeitfenster-Ticket – am besten vorher online holen.</p>`, end:true },
   home: { q:"Gemütlich zu zweit 🕯️ Und was gibt's zu essen?", c:[["👩‍🍳","Selber kochen","cook"],["🛵","Bestellen","order"]] },
@@ -463,7 +463,7 @@ function renderFlow(id){
   h += `<p class="q">${s.q}</p>` + (s.html || "");
   if (s.c) h += `<div class="choices">${s.c.map(c => `<button type="button" class="choice" data-go="${c[2]}"><span class="e">${c[0]}</span>${c[1]}</button>`).join("")}</div>`;
   if (s.dishes) h += `<div class="dishes">${DISH.map(x => `<button type="button" data-dish="${x.d}">${x.e} ${esc(x.r.n)}</button>`).join("")}</div>`;
-  if (s.end) h += `<p class="q" style="margin-top:4px">Viel Spass euch zwei! ♥</p><button type="button" class="restart" data-go="start">Nochmals wählen</button>`;
+  if (s.end) h += `<p class="q" style="margin-top:4px">Viel Spass euch zwei!</p><button type="button" class="restart" data-go="start">Nochmals wählen</button>`;
   h += `</div>`;
   f.innerHTML = h;
   if (id !== "start") setTimeout(() => f.firstElementChild.scrollIntoView({behavior:"smooth", block:"start"}), 80);
