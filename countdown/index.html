@@ -300,7 +300,7 @@ const VF = {
  8:{ask:"song", v:"Welcher Song erinnert dich am meisten an ihn?"},
  9:{v:"Such schon mal einen Film aus, den ihr nach seiner Rückkehr zusammen schaut – heute gibt's nur den Trailer!"},
  10:{v:"Testkochen Nummer zwei: Wäre das was fürs Wiedersehens-Dinner?"},
- 11:{v:"Häng etwas auf, das er sofort sieht, wenn er reinkommt."},
+ 11:{v:"Die schönste Kerze von heute ist für den 23. reserviert – für euren ersten Abend zu zweit 🕯️"},
  12:{v:"Mach ein Selfie und schick's ihm – mit «Noch 11 Tage!» 📸"},
  13:{ask:"ausflug", v:"Wohin willst du mit ihm als Erstes einen Ausflug machen?"},
  14:{v:"Such dein liebstes Foto von euch beiden und mach es zu deinem Handy-Hintergrund."},
@@ -378,7 +378,7 @@ function menuHTML(){
   const shop = [...new Set([m.vor, m.haupt, m.des].flatMap(c => c.i))];
   let h = `<div class="menu"><p class="mh">Euer Wiedersehens-Menü</p>` + row("Vorspeise", m.vor) + row("Hauptgang", m.haupt) + row("Dessert", m.des);
   if (m.z) h += `<p class="mz">👻 Geheimzutat: <b>«${esc(m.z)}»</b> – ${m.hit ? "steckt schon drin, wie bestellt." : "bau sie einfach mit ein, sie gehört ja dazu."}</p>`;
-  h += `<details class="shop"><summary>🛒 Einkaufsliste für zwei</summary><ul>${shop.map(x => `<li>${esc(x)}</li>`).join("")}${m.z && !m.hit ? `<li><b>${esc(m.z)}</b></li>` : ""}<li>Kerzen 🕯️</li></ul></details></div>`;
+  h += `<details class="shop"><summary>🛒 Einkaufsliste für zwei</summary><ul>${shop.map(x => `<li>${esc(x)}</li>`).join("")}${m.z && !m.hit ? `<li><b>${esc(m.z)}</b></li>` : ""}<li>deine selbstgezogene Kerze vom 11. 🕯️</li></ul></details></div>`;
   return h;
 }
 
@@ -394,7 +394,7 @@ const DAYS = [
  {d:8, e:"🎧", k:DATE, tease:"Heute gibt's Musik 🎧", t:"Stell eine Playlist zusammen: «Wenn du wieder da bist». Lieder für die Autofahrt, fürs Kochen, fürs Tanzen in der Küche."},
  {d:9, e:"🎬", k:DATE, tease:"Heute wird's ein Kuschelabend 🎬", t:"Filmabend! Decke, Popcorn, ein Weihnachtsklassiker oder ein Film, den nur du magst. Handy weg, Licht aus."},
  {d:10, e:"🧀", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Halloumi aus dem Ofen mit Honig und Thymian, buntes Gemüse und duftender Jasminreis. Alles auf ein Blech – kein Stress, nur Genuss.", r:{n:"Halloumi aus dem Ofen", i:["1 Halloumi","1 EL Honig, etwas Thymian","1 Peperoni, 1 Zucchetti, 1 rote Zwiebel","Olivenöl, Salz, Pfeffer","80 g Jasminreis"], s:["Ofen auf 200 °C vorheizen, Reis kochen.","Gemüse in Stücke schneiden, mit Olivenöl, Salz und Pfeffer aufs Blech, 15 Minuten backen.","Halloumi in Scheiben dazulegen, mit Honig beträufeln und Thymian bestreuen, nochmals 10 Minuten.","Mit dem Reis servieren."]}},
- {d:11, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
+ {d:11, e:"🕯️", k:"Date mit deinen Freundinnen", tease:"Heute wird's kreativ – und hell 🕯️", t:"Kerzenziehen! Schnapp dir ein paar Freundinnen und ab nach Wetzikon: Im beheizten Zelt an der Langfurrenstrasse 2 (FEG Wetzikon) kannst du noch bis morgen Kerzen ziehen – heute bis 21 Uhr. Zieh eine besonders schöne für euer Wiedersehens-Dinner 😉"},
  {d:12, e:"⛸️", k:DATE, tease:"Heute wird's sportlich ⛸️", t:"Schlittschuhlaufen! Ein paar Runden drehen, vielleicht ein bisschen wackeln – und danach ein heisser Punsch."},
  {d:13, e:"🖼️", k:DATE, tease:"Heute gibt's etwas für den Kopf 🖼️", t:"Museum oder Ausstellung – geh dorthin, wo du schon lange hinwolltest, und nimm dir alle Zeit der Welt."},
  {d:14, e:"📸", k:DATE, tease:"Heute gibt's einen Rückblick 📸", t:"Scroll durch die Fotos von diesem Jahr und such dir deine zehn liebsten aus. Welcher Moment war der schönste?"},
@@ -404,7 +404,7 @@ const DAYS = [
  {d:18, e:"🍄", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Cremiges Pilz-Risotto mit ein paar Tropfen Trüffelöl. Das Rühren ist fast meditativ – mit einem Glas Weisswein in der anderen Hand.", r:{n:"Pilz-Risotto", i:["80 g Risottoreis","½ Zwiebel","150 g Champignons","1 dl Weisswein","3–4 dl heisse Gemüsebouillon","30 g vegetarischer Hartkäse, 1 EL Butter","ein paar Tropfen Trüffelöl"], s:["Zwiebel und Pilze in etwas Butter andünsten.","Reis dazu, kurz glasig werden lassen, mit Weisswein ablöschen.","Nach und nach Bouillon dazugeben und rühren, ca. 18 Minuten.","Butter und Käse unterrühren, mit Trüffelöl beträufeln."]}},
  {d:19, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
  {d:20, e:"🌅", k:DATE, tease:"Heute wird's romantisch – mit dir selbst 🌅", t:"Such dir einen schönen Aussichtspunkt und schau dir den Sonnenuntergang an. Warmer Tee in der Thermosflasche ist erlaubt."},
- {d:21, e:"📖", k:DATE, tease:"Heute wird's ruhig 📖", t:"Kerzen an, Tee aufsetzen, ein gutes Buch. Lies, bis die Augen zufallen."},
+ {d:21, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
  {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Und danach: das Outfit für morgen aussuchen 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
  {d:23, e:"☀️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪☀️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true},
  {d:24, e:"🎄", k:"Merry Christmas! 🎄", tease:"Heute ist Weihnachten 🎄", t:"Geniess deine Zeit mit deinen Liebsten – vor allem jetzt, wo du alle wieder bei dir hast."}
