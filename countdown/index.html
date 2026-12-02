@@ -147,6 +147,17 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 .notes{list-style:none;padding:0;margin:4px 0 14px;text-align:left;display:grid;gap:8px}
 .notes li{background:#fff4e0;border-radius:12px;padding:10px 12px;font-size:15px}
 .notes b{display:block;font-size:12.5px;color:var(--red2)}
+.menu{margin-top:12px;background:#fffdf8;border:1px solid #e2bf73;border-radius:14px;padding:14px;box-shadow:inset 0 0 0 4px #fffdf8,inset 0 0 0 5px rgba(226,191,115,.5)}
+.mh{font:400 22px/1.1 "DM Serif Display",serif;text-align:center;margin:0 0 10px;color:var(--red2)}
+.mc{text-align:center;padding:10px 0;border-top:1px dashed #e2bf73}
+.mt{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a7360;font-weight:800}
+.mc b{display:block;font:400 18px/1.25 "DM Serif Display",serif;margin:2px 0}
+.wine{font-size:14px;color:#6b2a3a}
+.mz{font-size:14.5px;margin:10px 0 0;text-align:center}
+.shop{margin-top:10px;background:#f6ecdc;border-radius:12px;padding:2px 12px}
+.shop summary{cursor:pointer;font-weight:800;color:var(--red2);padding:10px 0;min-height:42px}
+.shop ul{margin:0 0 10px;padding-left:20px;font-size:15px}
+.letterprev{display:block;width:100%;border-radius:12px;margin-top:10px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
 .recipe{margin:16px 2px 0;text-align:left;background:#f6ecdc;border-radius:14px;padding:4px 14px;opacity:0;transition:opacity .6s}
 .recipe.on{opacity:1}
 .recipe summary{cursor:pointer;font-weight:800;color:var(--red2);padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
@@ -263,7 +274,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
       <canvas id="burst"></canvas>
     </div>
     <div class="note" id="note"><span class="k" id="kat"></span><p class="txt" id="txt"></p></div>
-    <div class="vf" id="vf" hidden><span class="vft">Vorfreude ✨</span><p id="vfText"></p><textarea id="vfIn" rows="3" maxlength="600" hidden></textarea><p id="vfText2" hidden style="margin-top:12px"></p><textarea id="vfIn2" rows="2" maxlength="300" hidden></textarea><button type="button" class="sendbtn" id="vfSend" hidden>💌 Als Notiz an ihn schicken</button><p class="vfok" id="vfOk"></p></div>
+    <div class="vf" id="vf" hidden><span class="vft">Vorfreude ✨</span><p id="vfText"></p><textarea id="vfIn" rows="3" maxlength="600" hidden></textarea><p id="vfText2" hidden style="margin-top:12px"></p><textarea id="vfIn2" rows="2" maxlength="300" hidden></textarea><div id="vfMenu" hidden></div><button type="button" class="sendbtn" id="vfSend" hidden>💌 Als Brief an ihn schicken</button><p class="vfok" id="vfOk"></p></div>
     <div class="twist" id="twist" hidden></div>
     <details class="recipe" id="recipe" hidden><summary>Rezept für dich</summary><div id="rbody"></div></details>
     <div class="flow" id="flow" hidden></div>
@@ -299,9 +310,10 @@ const VF = {
  18:{v:"Letztes Testkochen vor dem grossen Tag – Risotto gelingt immer, perfekt für zu zweit."},
  19:{v:"Mach ein Foto vom schönsten Ort und schick's ihm: «Hier will ich mit dir hin.»"},
  20:{ask:"wunsch", v:"Was wünschst du dir für eure Zeit, wenn er wieder da ist?"},
- 21:{v:"Plan den 23.: Wer holt wen ab? Was steht schon bereit? Ist der Kühlschrank voll?"},
+ 21:{menu:true, v:"Tadaa! 🪄 Aus deinen Wunsch-Zutaten ist dein Wiedersehens-Menü entstanden – mit Weinbegleitung und Einkaufsliste. Übermorgen kochst du es für euch zwei."},
  22:{v:"Generalprobe fürs Dessert – und das Outfit für morgen liegt bereit 😍"}
 };
+const FOOD = ["zutat","nogo"];
 const NOTE_LABEL = { zutat:"Darf beim Wiedersehens-Dinner nicht fehlen", nogo:"Darf auf keinen Fall rein", freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", ausflug:"Unser erster Ausflug", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
 
 /* Wunsch-Zutat: passt die nächsten Menüs an – spooky 👻 */
@@ -327,6 +339,48 @@ function twistFor(d){ const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (
   const low = z.toLowerCase(); const cat = (CATS.find(c => c[1].test(low)) || ["other"])[0];
   const no = (ls.get("cdNotes", {}).nogo || "").trim();
   return `<b>👻 Spooky … «${esc(z)}» darf ja auf keinen Fall fehlen:</b> ${TWIST[d][cat] || TWIST[d].other}` + (no ? `<br><br>🚫 Und keine Sorge: ganz ohne <b>${esc(no)}</b> 😉` : ""); }
+
+/* ---------- Wiedersehens-Menü: aus Wunsch-Zutat und No-Gos zusammengestellt ---------- */
+const COURSES = {
+ vor: [
+  {n:"Burrata mit Ofentomaten & Basilikum", w:"Prosecco oder ein Franciacorta – prickelnd zum Anstossen", i:["2 Burrata","400 g Cherrytomaten","Knoblauch","Basilikum","Focaccia"], cat:["kaese","gemuese","kraut"]},
+  {n:"Bruschetta mit gebratenen Pilzen & Thymian", w:"Ein leichter Pinot Noir – passt perfekt zu Pilzen", i:["Ciabatta","300 g Champignons","Knoblauch","Thymian","Olivenöl"], cat:["pilz","kraut"]},
+  {n:"Ziegenkäse-Crostini mit Honig & Baumnüssen", w:"Ein frischer Sauvignon Blanc", i:["Baguette","Ziegenfrischkäse","Honig","Baumnüsse","Thymian"], cat:["kaese","nuss","suess"]},
+  {n:"Kürbis-Kokos-Suppe mit Ingwer", w:"Ein Glas Chasselas – mild und rund", i:["500 g Kürbis","2 dl Kokosmilch","Ingwer","Zwiebel","Gemüsebouillon"], cat:["gemuese","kokos","scharf"]},
+  {n:"Zitronen-Avocado-Toast mit Chili", w:"Ein spritziger Grüner Veltliner", i:["Sauerteigbrot","2 Avocados","Zitrone","Chiliflocken"], cat:["zitrus","scharf","gemuese"]}
+ ],
+ haupt: [
+  {n:"Cremiges Pilz-Risotto mit Trüffelöl", w:"Ein Pinot Noir aus der Bündner Herrschaft", i:["160 g Risottoreis","300 g Pilze","Zwiebel","2 dl Weisswein","Gemüsebouillon","vegetarischer Hartkäse","Butter","Trüffelöl"], cat:["pilz","kaese"]},
+  {n:"Rotes Thai-Curry mit Jasminreis", w:"Ein Gewürztraminer – blumig gegen die Schärfe", i:["2 EL rote Currypaste","4 dl Kokosmilch","Tofu oder Kichererbsen","Peperoni","Zuckerschoten","Limette","Koriander","Jasminreis"], cat:["scharf","kokos","gemuese","zitrus"]},
+  {n:"Halloumi mit Hot Honey, Ofengemüse & Jasminreis", w:"Ein kühler Rosé aus der Provence", i:["2 Halloumi","Honig","Chiliflocken","Peperoni","Zucchetti","rote Zwiebel","Jasminreis"], cat:["kaese","gemuese","suess"]},
+  {n:"Spinat-Ricotta-Lasagne", w:"Ein Chianti Classico", i:["Lasagneblätter","500 g Spinat","Ricotta","Mozzarella","Tomatensauce","Knoblauch","Muskat"], cat:["kaese","gemuese","kraut"]},
+  {n:"Zitronen-Pasta mit Pinienkernen & Basilikum", w:"Ein Vermentino – frisch wie die Zitrone", i:["Spaghetti","2 Zitronen","Butter","Parmesan (vegetarisch)","Pinienkerne","Basilikum"], cat:["zitrus","nuss","kraut","kaese"]}
+ ],
+ des: [
+  {n:"Schoggi-Lava-Cake mit Vanilleglace & Beeren", w:"Ein Ruby Port – Schoggi liebt Portwein", i:["100 g dunkle Schokolade","80 g Butter","2 Eier","2 EL Zucker","2 EL Mehl","Vanilleglace","Beeren"], cat:["suess","scharf","nuss","zitrus"]},
+  {n:"Panna cotta mit Beerensauce", w:"Ein Moscato d'Asti – leicht und süss", i:["3 dl Rahm","Zucker","Vanille","Gelatine oder Agar-Agar","Beeren"], cat:["suess"]},
+  {n:"Kokos-Milchreis mit Mango", w:"Ein süsser Riesling Spätlese", i:["Milchreis","Kokosmilch","Zucker","Mango","Limette"], cat:["kokos","suess","zitrus"]},
+  {n:"Ofenbirne mit Zimt, Mascarpone & Nüssen", w:"Ein Glas Vin Santo", i:["2 Birnen","Zimt","Honig","Mascarpone","Baumnüsse"], cat:["suess","nuss","kaese"]}
+ ]
+};
+function noGoWords(){ return (ls.get("cdNotes", {}).nogo || "").toLowerCase().split(/,|;|\bund\b|\n|\//).map(s => s.trim().replace(/(en|n|s|e)$/,"")).filter(s => s.length > 2); }
+function zutatCat(){ const z = (ls.get("cdNotes", {}).zutat || "").trim().toLowerCase(); return z ? (CATS.find(c => c[1].test(z)) || ["other"])[0] : null; }
+function buildMenu(){
+  const no = noGoWords(), cat = zutatCat(), z = (ls.get("cdNotes", {}).zutat || "").trim();
+  const pick = list => { const ok = list.filter(c => !no.some(w => (c.n + " " + c.i.join(" ")).toLowerCase().replace(/olivenöl/g, "öl").includes(w)));
+    const pool = ok.length ? ok : list; return pool.find(c => cat && c.cat.includes(cat)) || pool[0]; };
+  const m = { vor: pick(COURSES.vor), haupt: pick(COURSES.haupt), des: pick(COURSES.des) };
+  const hit = cat && [m.vor, m.haupt, m.des].some(c => c.cat.includes(cat));
+  return { ...m, z, hit };
+}
+function menuHTML(){
+  const m = buildMenu(), row = (t, c) => `<div class="mc"><span class="mt">${t}</span><b>${esc(c.n)}</b><span class="wine">🍷 ${esc(c.w)}</span></div>`;
+  const shop = [...new Set([m.vor, m.haupt, m.des].flatMap(c => c.i))];
+  let h = `<div class="menu"><p class="mh">Euer Wiedersehens-Menü</p>` + row("Vorspeise", m.vor) + row("Hauptgang", m.haupt) + row("Dessert", m.des);
+  if (m.z) h += `<p class="mz">👻 Geheimzutat: <b>«${esc(m.z)}»</b> – ${m.hit ? "steckt schon drin, wie bestellt." : "bau sie einfach mit ein, sie gehört ja dazu."}</p>`;
+  h += `<details class="shop"><summary>🛒 Einkaufsliste für zwei</summary><ul>${shop.map(x => `<li>${esc(x)}</li>`).join("")}${m.z && !m.hit ? `<li><b>${esc(m.z)}</b></li>` : ""}<li>Kerzen 🕯️</li></ul></details></div>`;
+  return h;
+}
 
 /* Inhalte – Rezepte jeweils für eine Person */
 const DAYS = [
@@ -493,7 +547,8 @@ function show(e){
   if (e.r) $("rbody").innerHTML = `<h4>${esc(e.r.n)} · für 1 Person</h4><ul>${e.r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>So geht's</h4><ol>${e.r.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
   $("flow").hidden = true; $("flow").innerHTML = "";
   const V = VF[e.d], vf = $("vf"), vin = $("vfIn"); vf.hidden = !V; vf.classList.remove("on"); $("vfOk").textContent = "";
-  if (V) { const N = ls.get("cdNotes", {}); $("vfText").textContent = V.v; vin.hidden = !V.ask; $("vfSend").hidden = !V.ask;
+  const mb = $("vfMenu"); mb.innerHTML = V && V.menu ? menuHTML() : ""; mb.hidden = !(V && V.menu);
+  if (V) { const N = ls.get("cdNotes", {}); $("vfText").textContent = V.v; vin.hidden = !V.ask; $("vfSend").hidden = !V.ask || FOOD.includes(V.ask);
     if (V.ask) { vin.value = N[V.ask] || ""; vin.placeholder = V.ph || "Schreib's hier auf …"; vin.dataset.key = V.ask; }
     const v2 = $("vfIn2"); $("vfText2").hidden = v2.hidden = !V.ask2;
     if (V.ask2) { $("vfText2").textContent = V.v2; v2.value = N[V.ask2] || ""; v2.placeholder = V.ph2 || ""; v2.dataset.key = V.ask2; } }
@@ -521,18 +576,54 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidd
 
 { const st = {}; const save = ev => { const k = ev.target.dataset.key; clearTimeout(st[k]);
   st[k] = setTimeout(() => { const n = ls.get("cdNotes", {}); n[k] = ev.target.value.trim(); ls.set("cdNotes", n);
-    $("vfOk").textContent = (k === "zutat" || k === "nogo") ? (n[k] ? "Gespeichert ✓ – die nächsten Menüs wissen jetzt Bescheid 👻" : "") : (n[k] ? "Gespeichert ✓ – am 23. siehst du alles wieder" : ""); }, 400); };
+    $("vfOk").textContent = FOOD.includes(k) ? (n[k] ? "Gespeichert ✓ – bleibt geheim und landet in deinem Wiedersehens-Menü 👻" : "") : (n[k] ? "Gespeichert ✓ – am 23. siehst du alles wieder" : ""); }, 400); };
   $("vfIn").addEventListener("input", save); $("vfIn2").addEventListener("input", save); }
-/* Notiz an ihn schicken: Teilen-Menü des Handys (WhatsApp & Co.), sonst kopieren */
-async function sendNote(text){
-  try { if (navigator.share) { await navigator.share({ text }); return "Geteilt ✓"; } } catch(e) { if (e && e.name === "AbortError") return ""; }
-  try { await navigator.clipboard.writeText(text); return "Kopiert ✓ – jetzt einfach in den Chat mit ihm einfügen"; } catch(e) { return "Markier den Text und kopier ihn von Hand 🙂"; }
+/* ---------- Brief an ihn: hübsches Bild mit Adventsgruss, direkt übers Teilen-Menü verschicken ---------- */
+function adventGreeting(){
+  const n = now(), d = n.getDate(), left = 23 - d, adv = {6:"2.", 13:"3.", 20:"4."}[d];
+  const head = adv && n.getMonth() === 11 ? `Einen schönen ${adv} Advent! 🕯️` : `Adventsgruss vom ${d}. Dezember ✨`;
+  return [head, left > 1 ? `Noch ${left} Tage, bis du wieder da bist` : left === 1 ? "Morgen bist du wieder da!" : "Endlich bist du da!"];
 }
+function wrap(x, text, maxW){ const out = []; for (const para of String(text).split("\n")) { let line = ""; for (const w of para.split(" ")) { const tst = line ? line + " " + w : w; if (x.measureText(tst).width > maxW && line) { out.push(line); line = w; } else line = tst; } out.push(line); } return out; }
+async function letterBlob(items){
+  try { await Promise.all([document.fonts.load('64px Caveat'), document.fonts.load('48px "DM Serif Display"'), document.fonts.load('700 30px Nunito')]); } catch(e) {}
+  const W = 1080, c = document.createElement("canvas"), x = c.getContext("2d");
+  x.font = '600 54px Caveat, cursive';
+  let blocks = items.map(it => ({ l: it[0], lines: wrap(x, it[1], W - 260) }));
+  const H = Math.max(1080, 520 + blocks.reduce((a,b) => a + 88 + b.lines.length*66, 0) + 230);
+  c.width = W; c.height = H;
+  x.fillStyle = "#0d1b2a"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#fbf5e9"; x.beginPath(); x.roundRect(50,50,W-100,H-100,36); x.fill();
+  x.strokeStyle = "#c8202f"; x.lineWidth = 6; x.setLineDash([22,14]); x.beginPath(); x.roundRect(78,78,W-156,H-156,26); x.stroke(); x.setLineDash([]);
+  for (let i=0;i<46;i++){ x.fillStyle = `rgba(255,255,255,${.4+Math.random()*.5})`; x.beginPath(); x.arc(Math.random()*W, Math.random()*H < 50 ? Math.random()*50 : (Math.random()<.5 ? Math.random()*50 : H-Math.random()*50), 2+Math.random()*4, 0, 7); x.fill(); }
+  const star = (cx,cy,r,col) => { x.fillStyle = col; x.beginPath(); for (let k=0;k<10;k++){ const a = -Math.PI/2 + k*Math.PI/5, rr = k%2 ? r*.45 : r; x.lineTo(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr); } x.fill(); };
+  star(140,150,26,"#f2c14e"); star(W-140,150,26,"#f2c14e"); star(W-190,205,12,"#e8394a"); star(190,205,12,"#e8394a");
+  const g = adventGreeting();
+  x.textAlign = "center"; x.fillStyle = "#931422"; x.font = '400 46px "DM Serif Display", Georgia, serif'; x.fillText(g[0], W/2, 215);
+  x.fillStyle = "#6b5a4c"; x.font = '700 30px Nunito, sans-serif'; x.fillText(g[1], W/2, 270);
+  x.strokeStyle = "#e2bf73"; x.lineWidth = 3; x.beginPath(); x.moveTo(260,320); x.lineTo(W-260,320); x.stroke();
+  x.fillStyle = "#2a1a12"; x.font = '700 64px Caveat, cursive'; x.fillText("Hey du,", W/2, 410);
+  let y = 500; x.textAlign = "left";
+  for (const b of blocks){ x.fillStyle = "#931422"; x.font = '800 30px Nunito, sans-serif'; x.fillText(b.l, 130, y); y += 58;
+    x.fillStyle = "#2a1a12"; x.font = '600 54px Caveat, cursive'; for (const l of b.lines){ x.fillText(l, 130, y); y += 66; } y += 30; }
+  x.textAlign = "right"; x.fillStyle = "#931422"; x.font = '700 60px Caveat, cursive'; x.fillText("Ich freu mich auf dich ♥", W-130, H-150);
+  return await new Promise(r => c.toBlob(r, "image/png"));
+}
+async function sendLetter(items, btn){
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Brief wird geschrieben …";
+  try {
+    const blob = await letterBlob(items), file = new File([blob], "brief-fuer-dich.png", { type:"image/png" });
+    btn.disabled = false; btn.textContent = old;
+    if (navigator.canShare && navigator.canShare({ files:[file] })) { try { await navigator.share({ files:[file] }); return "Verschickt ✓"; } catch(e) { return e && e.name === "AbortError" ? "" : "Teilen hat nicht geklappt – probier es nochmals."; } }
+    const url = URL.createObjectURL(blob); showLetter(url); return "Dein Brief ist bereit – lang drauf drücken zum Speichern, dann an ihn schicken.";
+  } catch(e) { btn.disabled = false; btn.textContent = old; return "Hoppla, das hat nicht geklappt."; }
+}
+function showLetter(url){ let im = document.querySelector(".letterprev"); if (!im) { im = document.createElement("img"); im.className = "letterprev"; im.alt = "Dein Brief an ihn"; }
+  const host = $("vf").hidden ? $("flow") : $("vf"); host.appendChild(im); im.src = url; }
 $("vfSend").addEventListener("click", async () => {
-  const k = $("vfIn").dataset.key, a = $("vfIn").value.trim(), b = $("vfIn2").hidden ? "" : $("vfIn2").value.trim();
-  if (!a && !b) { $("vfOk").textContent = "Schreib zuerst etwas hinein 🙂"; return; }
-  let txt = `${NOTE_LABEL[k]}: ${a}`; if (b) txt += `\n${NOTE_LABEL[$("vfIn2").dataset.key]}: ${b}`;
-  $("vfOk").textContent = await sendNote("💌 " + txt);
+  const k = $("vfIn").dataset.key, a = $("vfIn").value.trim();
+  if (!a) { $("vfOk").textContent = "Schreib zuerst etwas hinein 🙂"; return; }
+  $("vfOk").textContent = await sendLetter([[NOTE_LABEL[k], a]], $("vfSend"));
 });
 
 /* ---------- 23. Dezember: Wasserfall ---------- */
@@ -550,8 +641,8 @@ const FLOW = {
     <p style="font-size:14px;color:#6b5a4c">Tipp: Für den Aufstieg auf den Adventskranz braucht es ein Gratis-Zeitfenster-Ticket – am besten vorher online holen.</p>`, end:true },
   home: { q:"Gemütlich zu zweit 🕯️ Und was gibt's zu essen?", c:[["👩‍🍳","Selber kochen","cook"],["🛵","Bestellen","order"]] },
   order: { q:"Bestellen? 🤨", html:`<p>Bist du dir da <b>ganz</b> sicher? Selbstgemacht schmeckt doch immer am besten…</p>`, c:[["😄","Okay, okay – wir kochen","cook"],["🍕","Ja, wir bestellen!","order2"]] },
-  order2: { q:"Na gut 😄", html:`<p>Pizza, Sushi oder Thai – Hauptsache zusammen auf dem Sofa unter der Decke.</p><p><b>Aber</b>: Das Dessert wird selbstgemacht. Wie wär's mit dem Schoggi-Lava-Cake von Fenster 22 – einfach doppelte Menge? 🍫</p>`, end:true, party:true },
-  cook: { q:"Beste Wahl! 👩‍🍳", html:`<p>Zusammen kochen ist das schönste Date. Und man sagt ja, <b>selbstgemachtes Essen wirkt aphrodisierend</b>… 😉</p><p>Wie wär's mit einem Gericht aus deinem Kalender – diesmal einfach für zwei?</p>`, dishes:true, end:true, party:true }
+  order2: { q:"Na gut 😄", html:`<p>Pizza, Sushi oder Thai – Hauptsache zusammen auf dem Sofa unter der Decke.</p><p><b>Aber</b>: Das Dessert wird selbstgemacht – das aus deinem Wiedersehens-Menü 🍫</p>`, end:true, party:true },
+  cook: { q:"Beste Wahl! 👩‍🍳", html:`<p>Zusammen kochen ist das schönste Date. Und man sagt ja, <b>selbstgemachtes Essen wirkt aphrodisierend</b>… 😉</p><p>Dein Wiedersehens-Menü steht schon bereit – zusammengestellt aus deinen Wunsch-Zutaten:</p>`, end:true, party:true }
 };
 const LABEL = { home:"Zu Hause", out:"Auswärts", cook:"Selber kochen", order:"Bestellen", order2:"Doch bestellen" };
 function renderFlow(id){
@@ -559,10 +650,10 @@ function renderFlow(id){
   if (id === "start") trail = []; else trail.push(LABEL[id]);
   let h = `<div class="step">`;
   if (trail.length) h += `<div class="trail">${trail.map(t => `<span>${t}</span>`).join("")}</div>`;
-  if (s.notes) { const n = ls.get("cdNotes", {}), keys = Object.keys(NOTE_LABEL).filter(k => n[k]);
-    if (keys.length) h += `<p class="q" style="font-size:24px">Deine Vorfreude-Notizen 💌</p><p style="font-size:14.5px;color:#6b5a4c">Lies sie ihm heute vor – oder zeig ihm einfach dein Handy.</p><ul class="notes">${keys.map(k => `<li><b>${NOTE_LABEL[k]}</b>${esc(n[k])}</li>`).join("")}</ul><button type="button" class="sendbtn" id="sendAll" style="margin-bottom:16px">💌 Alle Notizen an ihn schicken</button>`; }
+  if (s.notes) { const n = ls.get("cdNotes", {}), keys = Object.keys(NOTE_LABEL).filter(k => n[k] && !FOOD.includes(k));
+    if (keys.length) h += `<p class="q" style="font-size:24px">Deine Vorfreude-Notizen 💌</p><p style="font-size:14.5px;color:#6b5a4c">Lies sie ihm heute vor – oder zeig ihm einfach dein Handy.</p><ul class="notes">${keys.map(k => `<li><b>${NOTE_LABEL[k]}</b>${esc(n[k])}</li>`).join("")}</ul><button type="button" class="sendbtn" id="sendAll" style="margin-bottom:16px">💌 Alle als Brief an ihn schicken</button>`; }
   h += `<p class="q">${s.q}</p>` + (s.html || "");
-  if (id === "cook") { const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (z) h += `<p>Und natürlich mit <b>«${esc(z)}»</b> – die darf ja auf keinen Fall fehlen 😉</p>`; }
+  if (id === "cook") h += menuHTML();
   if (s.c) h += `<div class="choices">${s.c.map(c => `<button type="button" class="choice" data-go="${c[2]}"><span class="e">${c[0]}</span>${c[1]}</button>`).join("")}</div>`;
   if (s.dishes) h += `<div class="dishes">${DISH.map(x => `<button type="button" data-dish="${x.d}">${x.e} ${esc(x.r.n)}</button>`).join("")}</div>`;
   if (s.end) h += `<p class="q" style="margin-top:4px">Viel Spass euch zwei!</p><button type="button" class="restart" data-go="start">Nochmals wählen</button>`;
@@ -573,8 +664,8 @@ function renderFlow(id){
   nrTrack("countdown-wahl-" + id);
 }
 $("flow").addEventListener("click", async ev => {
-  if (ev.target.id === "sendAll") { const n = ls.get("cdNotes", {}); const txt = Object.keys(NOTE_LABEL).filter(k => n[k]).map(k => `${NOTE_LABEL[k]}: ${n[k]}`).join("\n\n");
-    const r = await sendNote("💌 Meine Vorfreude auf dich:\n\n" + txt); if (r) toast(r); return; }
+  if (ev.target.id === "sendAll") { const n = ls.get("cdNotes", {}); const items = Object.keys(NOTE_LABEL).filter(k => n[k] && !FOOD.includes(k)).map(k => [NOTE_LABEL[k], n[k]]);
+    const r = await sendLetter(items, ev.target); if (r) toast(r); return; }
   const g = ev.target.closest("[data-go]"); if (g) { renderFlow(g.dataset.go); return; }
   const d = ev.target.closest("[data-dish]"); if (d) { const e = DAYS[+d.dataset.dish - 1]; show(e); setTimeout(() => { $("recipe").open = true; }, 900); }
 });
