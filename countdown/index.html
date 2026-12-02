@@ -141,6 +141,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 .vf p{margin:4px 0 0;font-size:15.5px}
 .vf textarea{width:100%;margin-top:10px;font:16px/1.4 Nunito,sans-serif;border:2px solid #e5d6bf;border-radius:12px;padding:10px 12px;background:#fff;color:#2a1a12;resize:vertical}
 .vf textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.3)}
+.sendbtn{display:block;width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:#25603f;color:#fff;font-weight:800;font-size:15.5px;cursor:pointer}
 .vfok{font-size:13px;color:#2f7a52;font-weight:700;min-height:18px}
 .twist{margin:14px 2px 0;text-align:left;background:#efe7fb;border:2px solid #b9a3e3;border-radius:16px;padding:12px 14px;font-size:15.5px;color:#3b2a5c;opacity:0;transition:opacity .6s}
 .notes{list-style:none;padding:0;margin:4px 0 14px;text-align:left;display:grid;gap:8px}
@@ -262,7 +263,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
       <canvas id="burst"></canvas>
     </div>
     <div class="note" id="note"><span class="k" id="kat"></span><p class="txt" id="txt"></p></div>
-    <div class="vf" id="vf" hidden><span class="vft">Vorfreude ✨</span><p id="vfText"></p><textarea id="vfIn" rows="3" maxlength="600" hidden></textarea><p class="vfok" id="vfOk"></p></div>
+    <div class="vf" id="vf" hidden><span class="vft">Vorfreude ✨</span><p id="vfText"></p><textarea id="vfIn" rows="3" maxlength="600" hidden></textarea><p id="vfText2" hidden style="margin-top:12px"></p><textarea id="vfIn2" rows="2" maxlength="300" hidden></textarea><button type="button" class="sendbtn" id="vfSend" hidden>💌 Als Notiz an ihn schicken</button><p class="vfok" id="vfOk"></p></div>
     <div class="twist" id="twist" hidden></div>
     <details class="recipe" id="recipe" hidden><summary>Rezept für dich</summary><div id="rbody"></div></details>
     <div class="flow" id="flow" hidden></div>
@@ -280,7 +281,7 @@ const DATE = "Date mit dir selbst", DINNER = "Dinner Date mit dir selbst 🍽️
 const VF = {
  1:{v:"Ab heute zählst du mit: Jeden Tag ein Fenster – und jeden Tag einen Tag näher bei ihm."},
  2:{ask:"freu", v:"Worauf freust du dich am meisten, wenn er wieder da ist? Schreib's hier auf – und schick's ihm auch als kleine Nachricht 💌"},
- 3:{ask:"zutat", v:"Du planst ein Wiedersehens-Dinner für ihn! Ein paar Ideen verstecken sich schon in den nächsten Fenstern. Welche Zutat darf auf keinen Fall fehlen?", ph:"z. B. Pilze, Feta, Chili, Schoggi …"},
+ 3:{ask:"zutat", v:"Du planst ein Wiedersehens-Dinner für ihn! Ein paar Ideen verstecken sich schon in den nächsten Fenstern. Welche Zutat darf auf keinen Fall fehlen?", ph:"z. B. Pilze, Feta, Chili, Schoggi …", ask2:"nogo", v2:"Und welche 3 Zutaten dürfen auf keinen Fall rein?", ph2:"z. B. Kartoffeln, Koriander, Oliven"},
  4:{v:"Such euren gemeinsamen Song aus und tanz heute schon mal dazu 💃"},
  5:{v:"Kauf auf dem Markt eine Kleinigkeit für ihn – und versteck sie bis zum 23."},
  6:{v:"Leg die schönsten Guetzli zur Seite – die sind für ihn reserviert."},
@@ -301,7 +302,7 @@ const VF = {
  21:{v:"Plan den 23.: Wer holt wen ab? Was steht schon bereit? Ist der Kühlschrank voll?"},
  22:{v:"Generalprobe fürs Dessert – und das Outfit für morgen liegt bereit 😍"}
 };
-const NOTE_LABEL = { freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", ausflug:"Unser erster Ausflug", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
+const NOTE_LABEL = { zutat:"Darf beim Wiedersehens-Dinner nicht fehlen", nogo:"Darf auf keinen Fall rein", freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", ausflug:"Unser erster Ausflug", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
 
 /* Wunsch-Zutat: passt die nächsten Menüs an – spooky 👻 */
 const CATS = [
@@ -324,7 +325,8 @@ const TWIST = {
 };
 function twistFor(d){ const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (!z || !TWIST[d]) return "";
   const low = z.toLowerCase(); const cat = (CATS.find(c => c[1].test(low)) || ["other"])[0];
-  return `<b>👻 Spooky … «${esc(z)}» darf ja auf keinen Fall fehlen:</b> ${TWIST[d][cat] || TWIST[d].other}`; }
+  const no = (ls.get("cdNotes", {}).nogo || "").trim();
+  return `<b>👻 Spooky … «${esc(z)}» darf ja auf keinen Fall fehlen:</b> ${TWIST[d][cat] || TWIST[d].other}` + (no ? `<br><br>🚫 Und keine Sorge: ganz ohne <b>${esc(no)}</b> 😉` : ""); }
 
 /* Inhalte – Rezepte jeweils für eine Person */
 const DAYS = [
@@ -491,7 +493,10 @@ function show(e){
   if (e.r) $("rbody").innerHTML = `<h4>${esc(e.r.n)} · für 1 Person</h4><ul>${e.r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>So geht's</h4><ol>${e.r.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
   $("flow").hidden = true; $("flow").innerHTML = "";
   const V = VF[e.d], vf = $("vf"), vin = $("vfIn"); vf.hidden = !V; vf.classList.remove("on"); $("vfOk").textContent = "";
-  if (V) { $("vfText").textContent = V.v; vin.hidden = !V.ask; if (V.ask) { vin.value = ls.get("cdNotes", {})[V.ask] || ""; vin.placeholder = V.ph || "Schreib's hier auf …"; vin.dataset.key = V.ask; } }
+  if (V) { const N = ls.get("cdNotes", {}); $("vfText").textContent = V.v; vin.hidden = !V.ask; $("vfSend").hidden = !V.ask;
+    if (V.ask) { vin.value = N[V.ask] || ""; vin.placeholder = V.ph || "Schreib's hier auf …"; vin.dataset.key = V.ask; }
+    const v2 = $("vfIn2"); $("vfText2").hidden = v2.hidden = !V.ask2;
+    if (V.ask2) { $("vfText2").textContent = V.v2; v2.value = N[V.ask2] || ""; v2.placeholder = V.ph2 || ""; v2.dataset.key = V.ask2; } }
   const tw = twistFor(e.d), twb = $("twist"); twb.hidden = !tw; twb.classList.remove("on"); if (tw) twb.innerHTML = tw;
   frame.classList.remove("go"); note.classList.remove("on");
   revealed = false; katReady = false; revealStep = fast ? 0 : 55; $("hint").classList.remove("on");
@@ -514,9 +519,21 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidd
 { let sx = null; ov.addEventListener("touchstart", ev => { if (!ev.target.closest(".flow,.recipe,.vf")) sx = ev.touches[0].clientX; }, {passive:true});
   ov.addEventListener("touchend", ev => { if (sx === null || !current) return; const dx = ev.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) (dx < 0 ? $("next") : $("prev")).click(); }); }
 
-{ let st; $("vfIn").addEventListener("input", ev => { const k = ev.target.dataset.key; clearTimeout(st);
-  st = setTimeout(() => { const n = ls.get("cdNotes", {}); n[k] = ev.target.value.trim(); ls.set("cdNotes", n);
-    $("vfOk").textContent = k === "zutat" ? (n[k] ? "Gespeichert ✓ – die nächsten Menüs wissen jetzt Bescheid 👻" : "") : (n[k] ? "Gespeichert ✓ – am 23. siehst du alles wieder" : ""); }, 500); }); }
+{ const st = {}; const save = ev => { const k = ev.target.dataset.key; clearTimeout(st[k]);
+  st[k] = setTimeout(() => { const n = ls.get("cdNotes", {}); n[k] = ev.target.value.trim(); ls.set("cdNotes", n);
+    $("vfOk").textContent = (k === "zutat" || k === "nogo") ? (n[k] ? "Gespeichert ✓ – die nächsten Menüs wissen jetzt Bescheid 👻" : "") : (n[k] ? "Gespeichert ✓ – am 23. siehst du alles wieder" : ""); }, 400); };
+  $("vfIn").addEventListener("input", save); $("vfIn2").addEventListener("input", save); }
+/* Notiz an ihn schicken: Teilen-Menü des Handys (WhatsApp & Co.), sonst kopieren */
+async function sendNote(text){
+  try { if (navigator.share) { await navigator.share({ text }); return "Geteilt ✓"; } } catch(e) { if (e && e.name === "AbortError") return ""; }
+  try { await navigator.clipboard.writeText(text); return "Kopiert ✓ – jetzt einfach in den Chat mit ihm einfügen"; } catch(e) { return "Markier den Text und kopier ihn von Hand 🙂"; }
+}
+$("vfSend").addEventListener("click", async () => {
+  const k = $("vfIn").dataset.key, a = $("vfIn").value.trim(), b = $("vfIn2").hidden ? "" : $("vfIn2").value.trim();
+  if (!a && !b) { $("vfOk").textContent = "Schreib zuerst etwas hinein 🙂"; return; }
+  let txt = `${NOTE_LABEL[k]}: ${a}`; if (b) txt += `\n${NOTE_LABEL[$("vfIn2").dataset.key]}: ${b}`;
+  $("vfOk").textContent = await sendNote("💌 " + txt);
+});
 
 /* ---------- 23. Dezember: Wasserfall ---------- */
 const DISH = DAYS.filter(x => x.r);
@@ -543,7 +560,7 @@ function renderFlow(id){
   let h = `<div class="step">`;
   if (trail.length) h += `<div class="trail">${trail.map(t => `<span>${t}</span>`).join("")}</div>`;
   if (s.notes) { const n = ls.get("cdNotes", {}), keys = Object.keys(NOTE_LABEL).filter(k => n[k]);
-    if (keys.length) h += `<p class="q" style="font-size:24px">Deine Vorfreude-Notizen 💌</p><p style="font-size:14.5px;color:#6b5a4c">Lies sie ihm heute vor – oder zeig ihm einfach dein Handy.</p><ul class="notes">${keys.map(k => `<li><b>${NOTE_LABEL[k]}</b>${esc(n[k])}</li>`).join("")}</ul>`; }
+    if (keys.length) h += `<p class="q" style="font-size:24px">Deine Vorfreude-Notizen 💌</p><p style="font-size:14.5px;color:#6b5a4c">Lies sie ihm heute vor – oder zeig ihm einfach dein Handy.</p><ul class="notes">${keys.map(k => `<li><b>${NOTE_LABEL[k]}</b>${esc(n[k])}</li>`).join("")}</ul><button type="button" class="sendbtn" id="sendAll" style="margin-bottom:16px">💌 Alle Notizen an ihn schicken</button>`; }
   h += `<p class="q">${s.q}</p>` + (s.html || "");
   if (id === "cook") { const z = (ls.get("cdNotes", {}).zutat || "").trim(); if (z) h += `<p>Und natürlich mit <b>«${esc(z)}»</b> – die darf ja auf keinen Fall fehlen 😉</p>`; }
   if (s.c) h += `<div class="choices">${s.c.map(c => `<button type="button" class="choice" data-go="${c[2]}"><span class="e">${c[0]}</span>${c[1]}</button>`).join("")}</div>`;
@@ -555,7 +572,9 @@ function renderFlow(id){
   if (s.party) setTimeout(burst, 200);
   nrTrack("countdown-wahl-" + id);
 }
-$("flow").addEventListener("click", ev => {
+$("flow").addEventListener("click", async ev => {
+  if (ev.target.id === "sendAll") { const n = ls.get("cdNotes", {}); const txt = Object.keys(NOTE_LABEL).filter(k => n[k]).map(k => `${NOTE_LABEL[k]}: ${n[k]}`).join("\n\n");
+    const r = await sendNote("💌 Meine Vorfreude auf dich:\n\n" + txt); if (r) toast(r); return; }
   const g = ev.target.closest("[data-go]"); if (g) { renderFlow(g.dataset.go); return; }
   const d = ev.target.closest("[data-dish]"); if (d) { const e = DAYS[+d.dataset.dish - 1]; show(e); setTimeout(() => { $("recipe").open = true; }, 900); }
 });
