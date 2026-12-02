@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Countdown">
+<title>Bis du wieder da bist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script src="/zaehler.js" data-page="countdown" defer></script>
+<style>
+/* VOICE: warm, verspielt, ein Geschenk unter Freundinnen – kurze Sätze, viel Gemütlichkeit
+   IDEA: ein verschneites Haus in der Winternacht; jeden Tag geht ein Fenster auf, am 23. die Haustür – er kommt heim
+   PICTURE: das Haus selbst, gross: Schneedach, 22 Fenster mit roten Fensterläden, grüne Haustür mit Kranz
+   COLOUR and TYPE: Nachtblau, warmes Fensterlicht, Weihnachtsrot, Tannengrün, Schneeweiss; DM Serif Display, Caveat, Nunito
+   LAYOUT: Handy zuerst – Titel, Fortschritt, Haus; Fenster öffnen sich als Karte darüber */
+:root{color-scheme:dark;--bg:#0d1b2a;--ink:#f6f1e7;--mut:#a9bccb;--red:#c8202f;--red2:#931422;--gold:#f2c14e;--warm:#ffcf73;--paper:#fbf7ef;--fir:#1f5a3c;--wall:#24384a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,#1d3a55 0%,var(--bg) 55%,#070f18 100%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 14px 40px}
+header{text-align:center;padding:26px 8px 6px}
+h1{font:400 clamp(32px,8.6vw,48px)/1.04 "DM Serif Display",Georgia,serif;margin:0;text-wrap:balance}
+h1 em{color:var(--warm);font-style:italic}
+.sub{color:var(--mut);margin:8px auto 0;max-width:32ch;font-size:15px}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 2px}
+.pill{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill b{color:var(--warm)}
+.help{background:none;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px}
+
+/* Haus */
+.house{position:relative;margin:34px auto 0;width:100%}
+.roof{position:relative;height:clamp(90px,26vw,140px);margin:0 -4%}
+.roof svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.facade{position:relative;background:linear-gradient(180deg,#2a4257,var(--wall));border-radius:0 0 10px 10px;padding:18px 16px 0;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.05)}
+.facade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);border-radius:inherit;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;position:relative}
+.ground{height:26px;margin:0 -8%;background:radial-gradient(120% 100% at 50% 0%,#f4f8fb,#d7e3ec 60%,#b9cbd8);border-radius:50% 50% 0 0/100% 100% 0 0;position:relative;z-index:2;margin-top:-6px}
+
+.win{position:relative;aspect-ratio:4/5;border:0;padding:0;cursor:pointer;background:#1a1006;border-radius:6px;perspective:300px;box-shadow:0 0 0 3px #f3ead9,0 0 0 5px #8b6a43,0 6px 12px rgba(0,0,0,.45);opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.win.ready{animation:none;opacity:1}
+.win .pane{position:absolute;inset:0;border-radius:5px;display:grid;place-items:center;font-size:clamp(22px,7vw,34px);background:radial-gradient(circle at 50% 45%,#fff2c9,var(--warm) 45%,#e79b3a);overflow:hidden}
+.win .pane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(80,50,20,.45)}
+.win .pane::after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:rgba(80,50,20,.45)}
+.win .pane span{position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.sh{position:absolute;z-index:2;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#e02d3c,var(--red) 50%,var(--red2));transition:transform .8s cubic-bezier(.3,.7,.2,1);display:grid;place-items:center;backface-visibility:hidden}
+.sh::before{content:"";position:absolute;inset:4px;border:1px solid rgba(246,217,140,.55);border-radius:2px;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0,0,.12) 5px 6px)}
+.sh.l{left:0;transform-origin:0 50%;border-radius:5px 0 0 5px}
+.sh.r{right:0;transform-origin:100% 50%;border-radius:0 5px 5px 0}
+.num{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font:400 clamp(18px,5.4vw,26px)/1 "DM Serif Display",serif;color:#fff3d6;text-shadow:0 1px 2px rgba(0,0,0,.4);pointer-events:none;transition:opacity .3s}
+.win.open .sh.l{transform:rotateY(-100deg)}.win.open .sh.r{transform:rotateY(100deg)}
+.win.open .num{opacity:0}
+.win.locked .sh{filter:saturate(.6) brightness(.7)}
+.win.locked .pane{filter:brightness(.25)}
+.win.today{box-shadow:0 0 0 3px #f3ead9,0 0 0 5px var(--gold),0 0 22px 7px rgba(242,193,78,.7)}
+.win.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px) rotate(-2deg)}40%,80%{transform:translateX(5px) rotate(2deg)}}
+.win.open::after{content:"";position:absolute;inset:-6px;border-radius:9px;box-shadow:0 0 18px 4px rgba(255,207,115,.45);pointer-events:none}
+
+/* Haustür */
+.doorrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin-top:14px;align-items:end}
+.hdoor{grid-column:2/4;position:relative;aspect-ratio:3/3.4;border:0;padding:0;cursor:pointer;background:#1a1006;border-radius:60px 60px 4px 4px;perspective:600px;box-shadow:0 0 0 4px #f3ead9,0 0 0 7px #8b6a43,0 8px 16px rgba(0,0,0,.5);overflow:visible;opacity:0;animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:1s;margin-bottom:-2px}
+.hdoor.ready{animation:none;opacity:1}
+.hdoor .pane{border-radius:58px 58px 3px 3px;font-size:clamp(34px,10vw,52px)}
+.hdoor .pane::before,.hdoor .pane::after{display:none}
+.hdoor .leaf{position:absolute;z-index:2;inset:0;border-radius:58px 58px 3px 3px;background:linear-gradient(160deg,#2f7a52,var(--fir));transform-origin:0 50%;transition:transform 1s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12)}
+.hdoor .leaf::before{content:"";position:absolute;inset:14% 14% 8%;border:2px solid rgba(246,217,140,.45);border-radius:40px 40px 3px 3px}
+.hdoor .wreath{position:absolute;left:50%;top:18%;width:42%;transform:translateX(-50%);z-index:3;pointer-events:none;transition:opacity .3s}
+.hdoor .knob{position:absolute;right:14%;top:58%;width:9px;height:9px;border-radius:50%;background:var(--gold);z-index:3}
+.hdoor .lab{position:absolute;left:0;right:0;bottom:14%;text-align:center;z-index:3;font:700 clamp(15px,4.4vw,19px)/1.1 Caveat,cursive;color:#fff3d6;pointer-events:none}
+.hdoor.open .leaf{transform:rotateY(-105deg)}
+.hdoor.open .wreath,.hdoor.open .knob,.hdoor.open .lab{opacity:0}
+.hdoor.locked .leaf{filter:brightness(.8)}
+.hdoor.today{box-shadow:0 0 0 4px #f3ead9,0 0 0 7px var(--gold),0 0 30px 10px rgba(242,193,78,.75)}
+.lamp{justify-self:center;width:22px;height:60px;position:relative}
+.lamp::before{content:"";position:absolute;left:50%;bottom:0;width:4px;height:36px;margin-left:-2px;background:#141b22}
+.lamp::after{content:"";position:absolute;left:50%;top:0;width:18px;height:22px;margin-left:-9px;border-radius:4px;background:radial-gradient(circle,#fff2c9,var(--warm));box-shadow:0 0 24px 8px rgba(255,207,115,.55)}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:18px}
+.legend i{display:inline-block;width:12px;height:14px;border-radius:2px;background:var(--red);vertical-align:-2px;margin-right:6px}
+.legend i.t{box-shadow:0 0 0 2px var(--gold)}.legend i.o{background:var(--warm)}
+footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:22px 16px 6px}
+
+/* Screens */
+.screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;background:rgba(5,12,20,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.screen.on{opacity:1}
+.sheet{width:min(440px,100%);background:var(--paper);color:#2a1a12;border-radius:22px;padding:22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.55);position:relative;margin:auto;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
+.screen.on .sheet{transform:none}
+.sheet h2{font:400 30px/1.1 "DM Serif Display",serif;margin:0 0 6px;text-wrap:balance}
+.hand{font:700 26px/1.15 Caveat,cursive;color:var(--red2);margin:0 0 6px}
+.steps{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;font-size:15.5px}
+.steps .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f4e6d1}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(160deg,#d9283a,var(--red2));color:var(--paper);font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(147,20,34,.35)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:#fff;color:#5a4334;border:2px solid #e5d6bf;box-shadow:none}
+
+/* Fenster-Karte */
+.card{padding:14px 14px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 12px}
+.top b{font:400 26px/1 "DM Serif Display",serif;display:block}
+.top small{color:#6b5a4c;font-size:13.5px}
+.x{border:0;background:#efe4d2;width:44px;height:44px;flex:none;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;color:#2a1a12}
+.frame{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;perspective:1200px;background:#160e08}
+.scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#fff6d8,#ffd98a 40%,#f0a24a 75%,#c46a2a)}
+.scene .big{font-size:clamp(78px,26vw,120px);transform:scale(.6);transition:transform 1s cubic-bezier(.3,1.5,.5,1) .4s;filter:drop-shadow(0 8px 10px rgba(80,30,0,.3))}
+.frame.go .scene .big{transform:none}
+.scene .ray{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.22) 0 8deg,transparent 8deg 22deg);animation:spin 40s linear infinite;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lv{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#e02d3c,var(--red) 50%,var(--red2));border:5px solid #ecd3a6;transition:transform 1.3s cubic-bezier(.45,.05,.2,1);z-index:2;box-shadow:inset 0 0 0 9px rgba(0,0,0,.07)}
+.lv::before{content:"";position:absolute;inset:14px;background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(0,0,0,.12) 12px 14px);border:2px solid rgba(255,235,210,.35);border-radius:4px}
+.lv.l{left:0;transform-origin:0 50%;border-radius:14px 0 0 14px;border-right-width:2px}
+.lv.r{right:0;transform-origin:100% 50%;border-radius:0 14px 14px 0;border-left-width:2px}
+.frame.go .lv.l{transform:rotateY(-112deg)}.frame.go .lv.r{transform:rotateY(112deg)}
+.bn{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font:400 clamp(56px,18vw,84px)/1 "DM Serif Display",serif;color:#fff3d6;text-shadow:0 3px 0 rgba(0,0,0,.2);transition:opacity .4s,transform .6s;pointer-events:none}
+.frame.go .bn{opacity:0;transform:scale(1.3)}
+#burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.note{padding:22px 4px 0;text-align:center}
+.k{display:block;position:relative;font:400 clamp(21px,5.8vw,25px)/1.2 "DM Serif Display",Georgia,serif;color:var(--red2);background:linear-gradient(180deg,#fff8ec,#f6e8d2);border:2px solid #e2bf73;box-shadow:inset 0 0 0 4px #fff8ec,inset 0 0 0 5px rgba(226,191,115,.6),0 6px 16px rgba(147,20,34,.12);border-radius:16px;padding:20px 18px 16px;margin:4px 2px 0;text-wrap:balance;opacity:0;transform:translateY(14px) scale(.96);transition:.6s cubic-bezier(.3,1.4,.5,1)}
+.k::before{content:"✦";position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:26px;height:26px;line-height:24px;border-radius:50%;background:var(--paper);border:2px solid #e2bf73;color:var(--gold);font-size:13px;font-family:Nunito,sans-serif}
+.note.on .k{opacity:1;transform:none}
+.txt{font:700 clamp(23px,6.4vw,28px)/1.2 Caveat,cursive;margin:14px 0 0;text-wrap:pretty}
+.txt span{opacity:0;display:inline-block;transform:translateY(6px);filter:blur(3px);transition:opacity .45s,transform .45s,filter .45s}
+.txt span.v{opacity:1;transform:none;filter:none}
+.recipe{margin:16px 2px 0;text-align:left;background:#f6ecdc;border-radius:14px;padding:4px 14px;opacity:0;transition:opacity .6s}
+.recipe.on{opacity:1}
+.recipe summary{cursor:pointer;font-weight:800;color:var(--red2);padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.recipe summary::-webkit-details-marker{display:none}
+.recipe summary::after{content:"＋";font-size:18px}.recipe[open] summary::after{content:"－"}
+.recipe h4{margin:6px 0 4px;font-size:14px;color:#6b5a4c;text-transform:none}
+.recipe ul,.recipe ol{margin:0 0 10px;padding-left:20px;font-size:15px}
+.recipe li{margin:3px 0}
+.hint{position:sticky;bottom:6px;margin:10px auto 0;width:max-content;background:var(--red2);color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:8px 14px;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .4s;animation:hb 1.4s ease-in-out infinite;z-index:5}
+.hint.on{opacity:1}@keyframes hb{50%{transform:translateY(4px)}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.nav button{flex:1;min-height:44px;border-radius:12px;border:1px solid #e5d6bf;background:#fff;font-weight:700;color:#5a4334;cursor:pointer}
+.nav button:disabled{opacity:.35}
+
+/* Tag 23: Wasserfall */
+.flow{margin-top:14px;text-align:center}
+.step{animation:stepin .5s cubic-bezier(.3,1.3,.5,1)}
+@keyframes stepin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.step .q{font:700 clamp(25px,7vw,30px)/1.15 Caveat,cursive;margin:6px 0 14px;text-wrap:balance}
+.step p{font-size:16px;margin:0 0 12px;text-wrap:pretty}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:2px solid #e5d6bf;background:#fff;border-radius:16px;padding:14px 8px;cursor:pointer;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;color:#2a1a12;transition:transform .15s,border-color .2s}
+.choice:active{transform:scale(.97)}
+.choice .e{font-size:34px}
+.choice.wide{grid-column:1/-1;min-height:56px;flex-direction:row}
+.trail{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.trail span{font-size:12.5px;font-weight:800;color:#6b5a4c;background:#f4e6d1;border-radius:99px;padding:3px 10px}
+.route{list-style:none;padding:0;margin:4px 0 14px;text-align:left;counter-reset:r}
+.route li{position:relative;padding:0 0 14px 40px;font-size:15.5px}
+.route li::before{counter-increment:r;content:counter(r);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.route li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:repeating-linear-gradient(180deg,#e2bf73 0 4px,transparent 4px 8px)}
+.route li:last-child::after{display:none}
+.route b{display:block}
+.dishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 14px}
+.dishes button{border:2px solid #e2bf73;background:#fff8ec;border-radius:99px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:42px;color:#5a4334}
+.restart{border:0;background:none;color:var(--red2);font-weight:700;text-decoration:underline;padding:10px;cursor:pointer;min-height:44px}
+
+.tdoor{width:76px;height:96px;margin:-60px auto 10px;border-radius:8px;background:linear-gradient(160deg,#e02d3c,var(--red2));box-shadow:0 0 0 3px #f3ead9,0 0 0 5px var(--gold),0 0 26px 8px rgba(242,193,78,.6);display:grid;place-items:center;color:#fff3d6;font:400 40px/1 "DM Serif Display",serif}
+.tline{font:700 clamp(24px,6.6vw,30px)/1.2 Caveat,cursive;color:var(--red2);margin:6px 0 8px;text-wrap:balance}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--paper);color:#2a1a12;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transition:.35s;z-index:40;width:max-content;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1>Bis du wieder <em>da</em> bist</h1>
+    <p class="sub">23 kleine Dates mit dir selbst – und am 23. geht die Haustür auf.</p>
+    <div class="stats">
+      <span class="pill" id="left"></span>
+      <span class="pill"><b id="cnt">0</b> von 23 offen</span>
+      <button class="help" id="helpBtn" type="button">So geht's</button>
+    </div>
+  </header>
+
+  <div class="house" id="house">
+    <div class="roof" aria-hidden="true">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+        <path d="M200 4 L396 112 H4 Z" fill="#7a2b2b"/>
+        <path d="M200 4 L396 112 H4 Z" fill="none" stroke="#5a1e1e" stroke-width="3"/>
+        <path d="M200 0 L400 110 Q380 124 360 108 Q340 122 318 104 Q296 118 274 98 Q252 112 230 92 Q210 104 200 86 Q190 104 170 92 Q148 112 126 98 Q104 118 82 104 Q60 122 40 108 Q20 124 0 110 Z" fill="#f4f8fb"/>
+        <rect x="290" y="22" width="26" height="50" fill="#5a1e1e"/><rect x="286" y="16" width="34" height="10" rx="3" fill="#f4f8fb"/>
+        <circle cx="200" cy="62" r="13" fill="#ffcf73" stroke="#8b6a43" stroke-width="3"/><path d="M200 49v26M187 62h26" stroke="#8b6a43" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="facade">
+      <div class="grid" id="grid"></div>
+      <div class="doorrow" id="doorrow">
+      </div>
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+  </div>
+  <div class="legend"><span><i class="t"></i>heute</span><span><i></i>noch zu</span><span><i class="o"></i>schon offen</span></div>
+  <footer>Viel Spass beim Warten ♥</footer>
+</main>
+
+<!-- Info -->
+<div class="screen" id="intro" role="dialog" aria-modal="true" aria-labelledby="it" hidden>
+  <div class="sheet">
+    <p class="hand">Hey du ♥</p>
+    <h2 id="it">Dein Countdown bis zum Wiedersehen</h2>
+    <ul class="steps">
+      <li><span class="ic">🏠</span><span>Jeden Tag geht in diesem Haus <b>ein Fenster</b> auf – aber erst an seinem Datum. Das von heute <b>leuchtet golden</b>.</span></li>
+      <li><span class="ic">💛</span><span>Hinter jedem Fenster wartet ein kleines <b>Date mit dir selbst</b>: etwas Schönes, das du allein machen kannst, damit die Wartezeit schneller vergeht.</span></li>
+      <li><span class="ic">🍝</span><span>Manchmal gibt's ein <b>Dinner Date</b> – mit Rezept, einfach und trotzdem fancy.</span></li>
+      <li><span class="ic">🚪</span><span>Am <b>23. Dezember</b> geht die Haustür auf – denn dann ist er wieder da.</span></li>
+    </ul>
+    <button class="btn" id="introGo" type="button">Los geht's</button>
+  </div>
+</div>
+
+<!-- Tagesvorschau -->
+<div class="screen" id="tease" role="dialog" aria-modal="true" aria-labelledby="tt" hidden>
+  <div class="sheet" style="text-align:center">
+    <div class="tdoor" id="tdoor" aria-hidden="true">1</div>
+    <p class="hand" id="tdate">Heute, 1. Dezember</p>
+    <h2 id="tt">Fenster 1 wartet auf dich</h2>
+    <p class="tline" id="tline"></p>
+    <p style="margin:0 0 16px;color:#6b5a4c;font-size:14.5px">Tipp im Haus auf dein Fenster, um es zu öffnen.</p>
+    <button class="btn" id="teaseGo" type="button">Zum Fenster</button>
+  </div>
+</div>
+
+<!-- Fenster -->
+<div class="screen" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
+  <div class="sheet card">
+    <div class="top"><div><b id="dt">1. Dezember</b><small id="sub"></small></div><button class="x" id="close" type="button" aria-label="Schliessen">×</button></div>
+    <div class="frame" id="frame">
+      <div class="scene"><div class="ray"></div><div class="big" id="big">☕</div></div>
+      <div class="lv l"></div><div class="lv r"></div>
+      <div class="bn" id="bn">1</div>
+      <canvas id="burst"></canvas>
+    </div>
+    <div class="note" id="note"><span class="k" id="kat"></span><p class="txt" id="txt"></p></div>
+    <details class="recipe" id="recipe" hidden><summary>Rezept für dich</summary><div id="rbody"></div></details>
+    <div class="flow" id="flow" hidden></div>
+    <div class="hint" id="hint" aria-hidden="true">↓ weiter nach unten</div>
+    <div class="nav"><button type="button" id="prev">‹ Vorheriges</button><button type="button" id="next">Nächstes ›</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const YEAR = 2026;
+const DATE = "Date mit dir selbst", DINNER = "Dinner Date mit dir selbst 🍽️";
+/* Inhalte – Rezepte jeweils für eine Person */
+const DAYS = [
+ {d:1, e:"☕", k:DATE, tease:"Heute wird's gemütlich ☕", t:"Such dir ein Café aus, in dem du noch nie warst. Nimm ein Buch oder ein Notizbuch mit, bestell dir etwas Feines – und bleib so lange sitzen, wie du magst."},
+ {d:2, e:"❄️", k:DATE, tease:"Heute geht's an die frische Luft ❄️", t:"Winterspaziergang ohne Handy: einfach rausgehen, die kalte Luft einatmen, schauen, hören. Nur du und der Winter."},
+ {d:3, e:"🍅", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Burrata mit Ofentomaten – wie in Italien, nur bei dir zu Hause. Kerze an, Musik an, ein Glas Wein dazu.", r:{n:"Burrata mit Ofentomaten", i:["250 g Cherrytomaten","1 Knoblauchzehe","Olivenöl, Salz, Pfeffer","1 Burrata","frisches Basilikum","Brot oder Focaccia"], s:["Ofen auf 200 °C vorheizen.","Tomaten mit gehacktem Knoblauch, Olivenöl, Salz und Pfeffer in eine kleine Form geben und 20 Minuten schmoren.","Burrata in die Mitte legen, Basilikum drüber, nochmals ein Schuss Olivenöl.","Mit Brot auftunken – fertig."]}},
+ {d:4, e:"🎬", k:DATE, tease:"Heute wird's ein Kuschelabend 🎬", t:"Filmabend! Decke, Popcorn, ein Weihnachtsklassiker oder ein Film, den nur du magst. Handy weg, Licht aus."},
+ {d:5, e:"🎄", k:DATE, tease:"Heute wird's weihnachtlich 🎄", t:"Ab auf den Weihnachtsmarkt: bummeln, schauen, einen Glühwein in der Hand – und vielleicht ein kleines Geschenk für dich selbst."},
+ {d:6, e:"🍪", k:DATE, tease:"Heute wird's süss 🍪", t:"Guetzli backen mit deiner Lieblingsmusik. Ein paar darfst du sofort essen – und ein paar versteckst du für den 23."},
+ {d:7, e:"🍛", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Rotes Thai-Curry mit Jasminreis – würzig, cremig, in 20 Minuten fertig. Und es duftet die ganze Wohnung nach Ferien.", r:{n:"Rotes Thai-Curry", i:["80 g Jasminreis","1 EL rote Currypaste","200 ml Kokosmilch","150 g Tofu oder ½ Dose Kichererbsen","1 Peperoni, 1 Handvoll Zuckerschoten oder Brokkoli","½ Limette, 1 TL Sojasauce","frischer Koriander"], s:["Reis nach Packung kochen.","Currypaste in etwas Öl 1 Minute anrösten.","Kokosmilch dazu, Gemüse und Tofu oder Kichererbsen 8–10 Minuten köcheln lassen.","Mit Limettensaft und Sojasauce abschmecken, mit Koriander und Reis servieren."]}},
+ {d:8, e:"🌅", k:DATE, tease:"Heute wird's romantisch – mit dir selbst 🌅", t:"Such dir einen schönen Aussichtspunkt und schau dir den Sonnenuntergang an. Warmer Tee in der Thermosflasche ist erlaubt."},
+ {d:9, e:"🖼️", k:DATE, tease:"Heute gibt's etwas für den Kopf 🖼️", t:"Museum oder Ausstellung – geh dorthin, wo du schon lange hinwolltest, und nimm dir alle Zeit der Welt."},
+ {d:10, e:"🎧", k:DATE, tease:"Heute gibt's Musik 🎧", t:"Stell eine Playlist zusammen: «Wenn du wieder da bist». Lieder für die Autofahrt, fürs Kochen, fürs Tanzen in der Küche."},
+ {d:11, e:"🧀", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Halloumi aus dem Ofen mit Honig und Thymian, buntes Gemüse und duftender Jasminreis. Alles auf ein Blech – kein Stress, nur Genuss.", r:{n:"Halloumi aus dem Ofen", i:["1 Halloumi","1 EL Honig, etwas Thymian","1 Peperoni, 1 Zucchetti, 1 rote Zwiebel","Olivenöl, Salz, Pfeffer","80 g Jasminreis"], s:["Ofen auf 200 °C vorheizen, Reis kochen.","Gemüse in Stücke schneiden, mit Olivenöl, Salz und Pfeffer aufs Blech, 15 Minuten backen.","Halloumi in Scheiben dazulegen, mit Honig beträufeln und Thymian bestreuen, nochmals 10 Minuten.","Mit dem Reis servieren."]}},
+ {d:12, e:"⛸️", k:DATE, tease:"Heute wird's sportlich ⛸️", t:"Schlittschuhlaufen! Ein paar Runden drehen, vielleicht ein bisschen wackeln – und danach ein heisser Punsch."},
+ {d:13, e:"📸", k:DATE, tease:"Heute gibt's einen Rückblick 📸", t:"Scroll durch die Fotos von diesem Jahr und such dir deine zehn liebsten aus. Welcher Moment war der schönste?"},
+ {d:14, e:"🧩", k:DATE, tease:"Heute wird's gemütlich 🧩", t:"Puzzle-Abend mit einem Podcast oder Hörbuch. Ein Teil nach dem anderen – genau wie die Tage bis zum 23."},
+ {d:15, e:"🫕", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Mini-Fondue for one! Es gibt nichts Gemütlicheres an einem Winterabend.", r:{n:"Mini-Fondue for one", i:["200 g Fertigfondue","Brotwürfel","Champignons, Cherrytomaten","Gürkli, Birnenschnitze","kleines Caquelon oder kleine Pfanne"], s:["Fondue langsam unter Rühren erhitzen, bis es schön cremig ist.","Brot, Champignons, Tomaten, Gürkli und Birne auf einem Brett anrichten.","Gemütlich eintunken – wer das Brot verliert, muss zur Strafe ein Weihnachtslied singen 😄"]}},
+ {d:16, e:"✉️", k:DATE, tease:"Heute wird's nachdenklich ✉️", t:"Schreib einen Brief an dich selbst – zum Öffnen im Dezember 2027. Was wünschst du dir? Was soll die zukünftige Du nicht vergessen?"},
+ {d:17, e:"🍿", k:DATE, tease:"Heute geht's ins Kino 🍿", t:"Allein ins Kino – mit dem grossen Popcorn und dem besten Platz. Niemand redet rein, niemand klaut dir Popcorn."},
+ {d:18, e:"📖", k:DATE, tease:"Heute wird's ruhig 📖", t:"Kerzen an, Tee aufsetzen, ein gutes Buch. Lies, bis die Augen zufallen."},
+ {d:19, e:"🍄", k:DINNER, tease:"Heute gibt's ein Dinner Date 🍽️", t:"Cremiges Pilz-Risotto mit ein paar Tropfen Trüffelöl. Das Rühren ist fast meditativ – mit einem Glas Weisswein in der anderen Hand.", r:{n:"Pilz-Risotto", i:["80 g Risottoreis","½ Zwiebel","150 g Champignons","1 dl Weisswein","3–4 dl heisse Gemüsebouillon","30 g vegetarischer Hartkäse, 1 EL Butter","ein paar Tropfen Trüffelöl"], s:["Zwiebel und Pilze in etwas Butter andünsten.","Reis dazu, kurz glasig werden lassen, mit Weisswein ablöschen.","Nach und nach Bouillon dazugeben und rühren, ca. 18 Minuten.","Butter und Käse unterrühren, mit Trüffelöl beträufeln."]}},
+ {d:20, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
+ {d:21, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
+ {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Und danach: das Outfit für morgen aussuchen 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
+ {d:23, e:"❤️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪❤️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true}
+];
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const preview = location.hash === "#vorschau";
+const ls = { get(k,d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v) }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} } };
+let opened = new Set(ls.get("cdOpened", []));
+const now = () => new Date();
+const isOpenable = d => preview || now() >= new Date(YEAR, 11, d);
+const isToday = d => { const n = now(); return n.getFullYear()===YEAR && n.getMonth()===11 && n.getDate()===d };
+function nrTrack(k){ try { if (window.nrHit && window.nrHit.toString().length > 20) window.nrHit(k); else (window.nrQ = window.nrQ || []).push(k); } catch(e) {} }
+function nrSection(i){ try { if (window.nrSec && window.nrSec.toString().length > 20) window.nrSec(i); else (window.nrS = window.nrS || []).push(i); } catch(e) {} }
+
+/* Schnee */
+{ const c = $("snow"), x = c.getContext("2d"); let W, H; const fl = [];
+  const size = () => { W = c.width = innerWidth*devicePixelRatio; H = c.height = innerHeight*devicePixelRatio; }; size(); addEventListener("resize", size);
+  for (let i=0;i<(innerWidth<600?60:95);i++) fl.push({x:Math.random(), y:Math.random(), r:Math.random()*2+.6, s:Math.random()*.4+.15, w:Math.random()*6});
+  const tick = t => { x.clearRect(0,0,W,H); x.fillStyle = "rgba(255,255,255,.8)";
+    for (const f of fl){ f.y += f.s/innerHeight*3.2; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); }
+      x.beginPath(); x.arc((f.x + Math.sin(t/1600 + f.w)*.012)*W, f.y*H, f.r*devicePixelRatio, 0, 7); x.fill(); }
+    if (!reduce) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); }
+
+/* Haus bauen: Fenster in gemischter Reihenfolge */
+const ORDER = [7,14,2,19, 11,4,22,9, 16,1,13,20, 5,18,8,3, 21,12,6,17, 10,15];
+const wins = {};
+ORDER.forEach((d, k) => {
+  const e = DAYS[d-1], b = document.createElement("button");
+  b.type = "button"; b.className = "win"; b.style.setProperty("--dl", (k*.04)+"s");
+  b.setAttribute("aria-label", `Fenster ${d}`);
+  b.innerHTML = `<span class="pane"><span>${e.e}</span></span><span class="sh l"></span><span class="sh r"></span><span class="num">${d}</span>`;
+  b.addEventListener("click", () => tryOpen(e));
+  b.addEventListener("animationend", ev => { if (ev.animationName === "pop") b.classList.add("ready"); });
+  if (k < 20) $("grid").appendChild(b); else { b.style.gridColumn = k === 20 ? "1" : "4"; b.style.alignSelf = "center"; $("doorrow").appendChild(b); }
+  wins[d] = b;
+});
+{ const e = DAYS[22], b = document.createElement("button");
+  b.type = "button"; b.className = "hdoor"; b.setAttribute("aria-label", "Haustür, 23. Dezember");
+  b.innerHTML = `<span class="pane"><span>❤️</span></span><span class="leaf"></span>
+    <svg class="wreath" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="42" fill="none" stroke="#1f5a3c" stroke-width="15"/><circle cx="60" cy="60" r="42" fill="none" stroke="#3f8f5f" stroke-width="8" stroke-dasharray="3 7"/><g fill="#e8394a"><circle cx="30" cy="40" r="4.5"/><circle cx="92" cy="44" r="4.5"/><circle cx="42" cy="94" r="4.5"/><circle cx="86" cy="90" r="4.5"/></g><path d="M48 102 l12 -8 l12 8 l-4 12 l-8 -6 l-8 6z" fill="#c8202f"/><text x="60" y="73" text-anchor="middle" font-family="DM Serif Display,serif" font-size="34" fill="#fff3d6">23</text></svg>
+    <span class="knob"></span><span class="lab">Er kommt heim</span>`;
+  b.addEventListener("click", () => tryOpen(e));
+  b.addEventListener("animationend", ev => { if (ev.animationName === "pop") b.classList.add("ready"); });
+  $("doorrow").insertBefore(b, $("doorrow").children[1]); wins[23] = b; }
+
+function refresh(){
+  let c = 0;
+  DAYS.forEach(e => { const b = wins[e.d], can = isOpenable(e.d), o = can && opened.has(e.d); if (o) c++;
+    b.classList.toggle("locked", !can); b.classList.toggle("open", o); b.classList.toggle("today", isToday(e.d) && !opened.has(e.d)); });
+  $("cnt").textContent = c;
+  const n = now(), back = new Date(YEAR, 11, 23), days = Math.ceil((back - new Date(n.getFullYear(), n.getMonth(), n.getDate()))/86400000);
+  $("left").textContent = days > 1 ? `Noch ${days} Tage, bis er da ist` : days === 1 ? "Morgen ist er da! ❤️" : "Er ist da! ❤️";
+}
+refresh();
+
+let toastT;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2800); }
+
+/* Screens */
+function showScreen(el){ el.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on"))); }
+function hideScreen(el){ el.classList.remove("on"); setTimeout(() => { el.hidden = true }, 350); }
+$("introGo").addEventListener("click", () => { ls.set("cdIntro", true); hideScreen($("intro")); setTimeout(maybeTease, 450); });
+$("helpBtn").addEventListener("click", () => showScreen($("intro")));
+function maybeTease(){
+  const n = now(); if (n.getFullYear() !== YEAR || n.getMonth() !== 11 || n.getDate() > 23) return;
+  const d = n.getDate(), key = "cdTease-" + d; if (opened.has(d) || ls.get(key, false)) return;
+  ls.set(key, true);
+  $("tdoor").textContent = d; $("tdate").textContent = `Heute, ${d}. Dezember`;
+  $("tt").textContent = d === 23 ? "Die Haustür wartet auf dich" : `Fenster ${d} wartet auf dich`;
+  $("tline").textContent = DAYS[d-1].tease; showScreen($("tease"));
+}
+$("tease").addEventListener("click", ev => { if (ev.target === $("tease")) hideScreen($("tease")); });
+$("teaseGo").addEventListener("click", () => { hideScreen($("tease")); const b = wins[now().getDate()]; if (b) setTimeout(() => b.scrollIntoView({behavior:"smooth", block:"center"}), 380); });
+nrSection(0);
+if (!ls.get("cdIntro", false)) setTimeout(() => showScreen($("intro")), 900); else setTimeout(maybeTease, 1200);
+
+/* Öffnen */
+function tryOpen(e){
+  const b = wins[e.d];
+  if (!isOpenable(e.d)){
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 500);
+    const diff = Math.ceil((new Date(YEAR,11,e.d) - now())/86400000);
+    toast(diff <= 1 ? `Fenster ${e.d} geht morgen auf – noch einmal schlafen!` : `Psst… dieses Fenster bleibt noch ${diff} Tage zu 😉`);
+    return;
+  }
+  if (!opened.has(e.d) && !reduce){ b.classList.add("open"); setTimeout(() => show(e), 520); } else show(e);
+}
+
+/* Konfetti */
+function burst(){
+  if (reduce) return;
+  const c = $("burst"), x = c.getContext("2d"), r = c.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  c.width = r.width*dpr; c.height = r.height*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+  const cols = ["#f2c14e","#ff4d5e","#ffffff","#5fd39a","#ffd98a"], P = [];
+  for (let i=0;i<70;i++){ const a = Math.random()*Math.PI*2, v = Math.random()*5+2;
+    P.push({x:r.width/2, y:r.height/2, vx:Math.cos(a)*v, vy:Math.sin(a)*v-2, s:Math.random()*4+2, c:cols[i%5], rot:Math.random()*6, star:i%3===0, life:1}); }
+  let t0 = performance.now();
+  const step = t => { const dt = Math.min(2,(t-t0)/16); t0 = t; x.clearRect(0,0,r.width,r.height); let alive = false;
+    for (const p of P){ p.vy += .12*dt; p.vx *= .985; p.x += p.vx*dt; p.y += p.vy*dt; p.rot += .1*dt; p.life -= .012*dt;
+      if (p.life <= 0) continue; alive = true; x.save(); x.globalAlpha = Math.max(0,p.life); x.translate(p.x,p.y); x.rotate(p.rot); x.fillStyle = p.c;
+      if (p.star){ x.beginPath(); for (let k=0;k<5;k++){ const a = k*1.2566; x.lineTo(Math.cos(a)*p.s, Math.sin(a)*p.s); x.lineTo(Math.cos(a+.628)*p.s*.45, Math.sin(a+.628)*p.s*.45); } x.fill(); }
+      else x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); x.restore(); }
+    if (alive) requestAnimationFrame(step); else x.clearRect(0,0,r.width,r.height); };
+  requestAnimationFrame(step);
+}
+
+/* Karte */
+const ov = $("ov"), frame = $("frame"), note = $("note");
+let timers = [], current = null, revealed = false, katReady = false, revealStep = 55;
+const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function words(el, text){ el.innerHTML = ""; for (const w of text.split(/(\s+)/)){ if (/^\s+$/.test(w)) { el.appendChild(document.createTextNode(w)); continue; } const s = document.createElement("span"); s.textContent = w; el.appendChild(s); } }
+function revealText(delay){
+  if (revealed) return; revealed = true; $("hint").classList.remove("on");
+  const sp = [...$("txt").querySelectorAll("span")];
+  sp.forEach((s,i) => timers.push(setTimeout(() => s.classList.add("v"), delay + i*revealStep)));
+  const after = delay + sp.length*revealStep + 300;
+  timers.push(setTimeout(() => { $("recipe").classList.add("on"); if (current && current.flow) renderFlow("start"); }, after));
+}
+const katFully = () => { const r = $("kat").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight - 40; };
+new IntersectionObserver(en => { if (katReady && !revealed && en.some(x => x.intersectionRatio >= .98)) revealText(450); }, {threshold:[0,.98,1]}).observe($("kat"));
+ov.addEventListener("scroll", () => { if (katReady && !revealed && katFully()) revealText(350); }, {passive:true});
+
+function show(e){
+  clearT(); current = e; nrTrack("countdown-t" + e.d);
+  const again = opened.has(e.d), fast = again || reduce;
+  $("dt").textContent = `${e.d}. Dezember`;
+  $("sub").textContent = e.d === 23 ? "Die Haustür" : `Fenster ${e.d}`;
+  $("bn").textContent = e.d; $("big").textContent = e.e;
+  $("kat").textContent = e.k; words($("txt"), e.t);
+  const rc = $("recipe"); rc.hidden = !e.r; rc.open = false; rc.classList.remove("on");
+  if (e.r) $("rbody").innerHTML = `<h4>${esc(e.r.n)} · für 1 Person</h4><ul>${e.r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>So geht's</h4><ol>${e.r.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+  $("flow").hidden = true; $("flow").innerHTML = "";
+  frame.classList.remove("go"); note.classList.remove("on");
+  revealed = false; katReady = false; revealStep = fast ? 0 : 55; $("hint").classList.remove("on");
+  const i = DAYS.indexOf(e);
+  $("prev").disabled = i === 0 || !isOpenable(DAYS[i-1].d);
+  $("next").disabled = i === 22 || !isOpenable(DAYS[i+1].d);
+  if (ov.hidden) showScreen(ov); ov.scrollTop = 0;
+  timers.push(setTimeout(() => { frame.classList.add("go"); if (!fast) timers.push(setTimeout(burst, 350)); }, fast ? 120 : 650));
+  timers.push(setTimeout(() => { note.classList.add("on"); katReady = true;
+    if (fast) revealText(0); else timers.push(setTimeout(() => { if (katFully()) revealText(500); else $("hint").classList.add("on"); }, 700)); }, fast ? 380 : 1900));
+  opened.add(e.d); ls.set("cdOpened", [...opened]);
+  timers.push(setTimeout(refresh, 500));
+}
+function hide(){ hideScreen(ov); clearT(); current = null; refresh(); }
+$("close").addEventListener("click", hide);
+ov.addEventListener("click", ev => { if (ev.target === ov) hide(); });
+$("prev").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i > 0) show(DAYS[i-1]); });
+$("next").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i < 22 && isOpenable(DAYS[i+1].d)) show(DAYS[i+1]); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidden) hide(); });
+{ let sx = null; ov.addEventListener("touchstart", ev => { if (!ev.target.closest(".flow,.recipe")) sx = ev.touches[0].clientX; }, {passive:true});
+  ov.addEventListener("touchend", ev => { if (sx === null || !current) return; const dx = ev.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) (dx < 0 ? $("next") : $("prev")).click(); }); }
+
+/* ---------- 23. Dezember: Wasserfall ---------- */
+const DISH = DAYS.filter(x => x.r);
+let trail = [];
+const FLOW = {
+  start: { q:"Wie verbringt ihr euren ersten Abend?", c:[["🏠","Gemütlich zu Hause","home"],["🌃","Raus, auswärts","out"]] },
+  out: { q:"Ab in die Stadt! ✨", html:`<p>Zieh das Outfit von gestern an – es geht auf einen <b>Weihnachtsmarkt-Bummel durch Zürich</b>. Heute ist übrigens der letzte Markttag!</p>
+    <ol class="route">
+      <li><b>Zürcher Weihnachtsallee</b>Start in der Europaallee: erster Glühwein, erste Umarmung im Lichterglanz.</li>
+      <li><b>Hauptbahnhof</b>Rein in die grosse Weihnachtswelt unter dem riesigen Christbaum – und vielleicht ein Raclette-Brot auf die Hand.</li>
+      <li><b>Bahnhofstrasse & Altstadt</b>Unter den Lichtern Richtung See schlendern, ein Abstecher durchs Niederdörfli.</li>
+      <li><b>Bellevue Noël</b>Zum Schluss auf den grossen begehbaren Adventskranz – mit Blick über den See. ❤️</li>
+    </ol>
+    <p style="font-size:14px;color:#6b5a4c">Tipp: Für den Aufstieg auf den Adventskranz braucht es ein Gratis-Zeitfenster-Ticket – am besten vorher online holen.</p>`, end:true },
+  home: { q:"Gemütlich zu zweit 🕯️ Und was gibt's zu essen?", c:[["👩‍🍳","Selber kochen","cook"],["🛵","Bestellen","order"]] },
+  order: { q:"Bestellen? 🤨", html:`<p>Bist du dir da <b>ganz</b> sicher? Selbstgemacht schmeckt doch immer am besten…</p>`, c:[["😄","Okay, okay – wir kochen","cook"],["🍕","Ja, wir bestellen!","order2"]] },
+  order2: { q:"Na gut 😄", html:`<p>Pizza, Sushi oder Thai – Hauptsache zusammen auf dem Sofa unter der Decke.</p><p><b>Aber</b>: Das Dessert wird selbstgemacht. Wie wär's mit dem Schoggi-Lava-Cake von Fenster 22 – einfach doppelte Menge? 🍫</p>`, end:true, party:true },
+  cook: { q:"Beste Wahl! 👩‍🍳", html:`<p>Zusammen kochen ist das schönste Date. Und man sagt ja, <b>selbstgemachtes Essen wirkt aphrodisierend</b>… 😉</p><p>Wie wär's mit einem Gericht aus deinem Kalender – diesmal einfach für zwei?</p>`, dishes:true, end:true, party:true }
+};
+const LABEL = { home:"Zu Hause", out:"Auswärts", cook:"Selber kochen", order:"Bestellen", order2:"Doch bestellen" };
+function renderFlow(id){
+  const f = $("flow"), s = FLOW[id]; f.hidden = false;
+  if (id === "start") trail = []; else trail.push(LABEL[id]);
+  let h = `<div class="step">`;
+  if (trail.length) h += `<div class="trail">${trail.map(t => `<span>${t}</span>`).join("")}</div>`;
+  h += `<p class="q">${s.q}</p>` + (s.html || "");
+  if (s.c) h += `<div class="choices">${s.c.map(c => `<button type="button" class="choice" data-go="${c[2]}"><span class="e">${c[0]}</span>${c[1]}</button>`).join("")}</div>`;
+  if (s.dishes) h += `<div class="dishes">${DISH.map(x => `<button type="button" data-dish="${x.d}">${x.e} ${esc(x.r.n)}</button>`).join("")}</div>`;
+  if (s.end) h += `<p class="q" style="margin-top:4px">Viel Spass euch zwei! ♥</p><button type="button" class="restart" data-go="start">Nochmals wählen</button>`;
+  h += `</div>`;
+  f.innerHTML = h;
+  if (id !== "start") setTimeout(() => f.firstElementChild.scrollIntoView({behavior:"smooth", block:"start"}), 80);
+  if (s.party) setTimeout(burst, 200);
+  nrTrack("countdown-wahl-" + id);
+}
+$("flow").addEventListener("click", ev => {
+  const g = ev.target.closest("[data-go]"); if (g) { renderFlow(g.dataset.go); return; }
+  const d = ev.target.closest("[data-dish]"); if (d) { const e = DAYS[+d.dataset.dish - 1]; show(e); setTimeout(() => { $("recipe").open = true; }, 900); }
+});
+window.addEventListener("hashchange", () => location.reload());
+setInterval(refresh, 60000);
+}
+</script>
+</body>
+</html>

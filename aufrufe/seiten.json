@@ -173,6 +173,43 @@
         "advent-t24": "Türchen 24 geöffnet",
         "advent-antwort": "Türchen 8: Antwort abgeschickt"
       }
+    },
+    {
+      "id": "countdown",
+      "name": "Countdown (Kollegin)",
+      "url": "/countdown/",
+      "manuell": true,
+      "abschnitte": [
+        "Kalender geöffnet"
+      ],
+      "events": {
+        "countdown-t1": "Fenster 1 geöffnet",
+        "countdown-t2": "Fenster 2 geöffnet",
+        "countdown-t3": "Fenster 3 geöffnet",
+        "countdown-t4": "Fenster 4 geöffnet",
+        "countdown-t5": "Fenster 5 geöffnet",
+        "countdown-t6": "Fenster 6 geöffnet",
+        "countdown-t7": "Fenster 7 geöffnet",
+        "countdown-t8": "Fenster 8 geöffnet",
+        "countdown-t9": "Fenster 9 geöffnet",
+        "countdown-t10": "Fenster 10 geöffnet",
+        "countdown-t11": "Fenster 11 geöffnet",
+        "countdown-t12": "Fenster 12 geöffnet",
+        "countdown-t13": "Fenster 13 geöffnet",
+        "countdown-t14": "Fenster 14 geöffnet",
+        "countdown-t15": "Fenster 15 geöffnet",
+        "countdown-t16": "Fenster 16 geöffnet",
+        "countdown-t17": "Fenster 17 geöffnet",
+        "countdown-t18": "Fenster 18 geöffnet",
+        "countdown-t19": "Fenster 19 geöffnet",
+        "countdown-t20": "Fenster 20 geöffnet",
+        "countdown-t21": "Fenster 21 geöffnet",
+        "countdown-t22": "Fenster 22 geöffnet",
+        "countdown-t23": "Haustür (23.) geöffnet",
+        "countdown-wahl-out": "23.: Auswärts gewählt",
+        "countdown-wahl-cook": "23.: Selber kochen gewählt",
+        "countdown-wahl-order2": "23.: Bestellen gewählt"
+      }
     }
   ],
   "dauer": [
