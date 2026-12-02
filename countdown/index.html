@@ -163,6 +163,8 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
 .recipe summary{cursor:pointer;font-weight:800;color:var(--red2);padding:10px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .recipe summary::-webkit-details-marker{display:none}
 .recipe summary::after{content:"＋";font-size:18px}.recipe[open] summary::after{content:"－"}
+.adapt{font-size:14px;background:#eef6ef;border-radius:10px;padding:8px 10px;margin:6px 0 10px;color:#25603f}
+.recipe s{opacity:.55}
 .recipe h4{margin:6px 0 4px;font-size:14px;color:#6b5a4c;text-transform:none}
 .recipe ul,.recipe ol{margin:0 0 10px;padding-left:20px;font-size:15px}
 .recipe li{margin:3px 0}
@@ -298,24 +300,24 @@ const VF = {
  4:{v:"Erzähl deiner Freundin, worauf du dich am meisten freust – Vorfreude teilen macht sie doppelt so gross ✨"},
  5:{v:"Kauf auf dem Markt eine Kleinigkeit für ihn – und versteck sie bis zum 23."},
  6:{v:"Leg die schönsten Guetzli zur Seite – die sind für ihn reserviert."},
- 7:{v:"Testkochen fürs Wiedersehens-Dinner: Würde ihm das schmecken? Merk dir, was du anders machen würdest."},
+ 7:{v:"Testkochen fürs Wiedersehens-Dinner: Würde ihm das schmecken? Merk dir, was du anders machen würdest. Welche 3 Zutaten magst du besonders?", ask:"like7", ph:"z. B. Kokos, Limette, Erdnüsse", ask2:"dis7", v2:"Und welche 3 magst du gar nicht?", ph2:"z. B. Koriander, Tofu, Zwiebeln"},
  8:{ask:"song", v:"Welcher Song erinnert dich am meisten an ihn?"},
  9:{v:"Such schon mal einen Film aus, den ihr nach seiner Rückkehr zusammen schaut – heute gibt's nur den Trailer!"},
- 10:{v:"Testkochen Nummer zwei: Wäre das was fürs Wiedersehens-Dinner?"},
+ 10:{v:"Testkochen Nummer zwei: Wäre das was fürs Wiedersehens-Dinner? Welche 3 Zutaten magst du besonders?", ask:"like10", ph:"z. B. Feta, Honig, Zucchetti", ask2:"dis10", v2:"Und welche 3 magst du gar nicht?", ph2:"z. B. Peperoni, Auberginen, Oliven"},
  11:{v:"Die schönste Kerze von heute ist für den 23. reserviert – für euren ersten Abend zu zweit 🕯️"},
  12:{v:"Mach ein Selfie und schick's ihm – mit «Noch 11 Tage!» 📸"},
  13:{ask:"date", v:"Wie sieht euer erstes Date nach seiner Rückkehr aus? Schreib deinen Plan hier rein:", ph:"Wo, wann, was …"},
  14:{v:"Such dein liebstes Foto von euch beiden und mach es zu deinem Handy-Hintergrund."},
- 15:{v:"Fondue zu zweit wäre auch ein Wiedersehens-Kandidat … oder? 😉"},
+ 15:{v:"Fondue zu zweit wäre auch ein Wiedersehens-Kandidat … oder? 😉 Welche 3 Zutaten magst du besonders?", ask:"like15", ph:"z. B. Birne, Champignons, Brot", ask2:"dis15", v2:"Und welche 3 magst du gar nicht?", ph2:"z. B. Knoblauch, Gürkli, Zwiebeln"},
  16:{ask:"vermiss", v:"Drei Dinge, die du an ihm am meisten vermisst:"},
  17:{v:"Der Brief bleibt versiegelt bis zum 23. ✉️"},
- 18:{v:"Letztes Testkochen vor dem grossen Tag – Risotto gelingt immer, perfekt für zu zweit."},
+ 18:{v:"Letztes Testkochen vor dem grossen Tag – Risotto gelingt immer, perfekt für zu zweit. Welche 3 Zutaten magst du besonders?", ask:"like18", ph:"z. B. Parmesan, Spinat, Zitrone", ask2:"dis18", v2:"Und welche 3 magst du gar nicht?", ph2:"z. B. Pilze, Erbsen, Trüffel"},
  19:{v:"Mach ein Foto vom schönsten Ort und schick's ihm: «Hier will ich mit dir hin.»"},
  20:{ask:"wunsch", v:"Was wünschst du dir für eure Zeit, wenn er wieder da ist?"},
  21:{menu:true, v:"Tadaa! 🪄 Aus deinen Wunsch-Zutaten ist dein Wiedersehens-Menü entstanden – mit Weinbegleitung und Einkaufsliste. Übermorgen kochst du es für euch zwei."},
- 22:{v:"Generalprobe fürs Dessert – morgen ist es so weit 😍"}
+ 22:{v:"Generalprobe fürs Dessert – morgen ist es so weit 😍 Welche 3 Zutaten magst du besonders?", ask:"like22", ph:"z. B. Himbeeren, Vanille, Nüsse", ask2:"dis22", v2:"Und welche 3 magst du gar nicht?", ph2:"z. B. Zimt, Rosinen, Kokos"}
 };
-const FOOD = ["zutat","nogo"];
+const FOOD = { includes: k => k === "zutat" || k === "nogo" || /^(like|dis)\d+$/.test(k) };
 const NOTE_LABEL = { zutat:"Darf beim Wiedersehens-Dinner nicht fehlen", nogo:"Darf auf keinen Fall rein", freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", date:"Unser erstes Date, wenn du zurück bist", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
 
 /* Wunsch-Zutat: passt die nächsten Menüs an – spooky 👻 */
@@ -365,12 +367,16 @@ const COURSES = {
   {n:"Ofenbirne mit Zimt, Mascarpone & Nüssen", w:"Ein Glas Vin Santo", i:["2 Birnen","Zimt","Honig","Mascarpone","Baumnüsse"], cat:["suess","nuss","kaese"]}
  ]
 };
-function noGoWords(){ return (ls.get("cdNotes", {}).nogo || "").toLowerCase().split(/,|;|\bund\b|\n|\//).map(s => s.trim().replace(/(en|n|s|e)$/,"")).filter(s => s.length > 2); }
+function allOf(prefix){ const n = ls.get("cdNotes", {}); return Object.keys(n).filter(k => k.startsWith(prefix) && n[k]).map(k => n[k]).join(", "); }
+function noGoWords(){ const n = ls.get("cdNotes", {}); return [n.nogo || "", allOf("dis")].join(", ").toLowerCase().split(/,|;|\bund\b|\n|\//).map(s => s.trim().replace(/(en|n|s|e)$/,"")).filter(s => s.length > 2); }
 function zutatCat(){ const z = (ls.get("cdNotes", {}).zutat || "").trim().toLowerCase(); return z ? (CATS.find(c => c[1].test(z)) || ["other"])[0] : null; }
+function likeCats(){ const w = {}; allOf("like").toLowerCase().split(/,|;|\bund\b|\n|\//).map(s => s.trim()).filter(Boolean)
+  .forEach(s => { const c = (CATS.find(x => x[1].test(s)) || [null])[0]; if (c) w[c] = (w[c] || 0) + 1; }); return w; }
 function buildMenu(){
-  const no = noGoWords(), cat = zutatCat(), z = (ls.get("cdNotes", {}).zutat || "").trim();
+  const no = noGoWords(), cat = zutatCat(), z = (ls.get("cdNotes", {}).zutat || "").trim(), lk = likeCats();
+  const score = c => (cat && c.cat.includes(cat) ? 10 : 0) + c.cat.reduce((a, k) => a + (lk[k] || 0), 0);
   const pick = list => { const ok = list.filter(c => !no.some(w => (c.n + " " + c.i.join(" ")).toLowerCase().replace(/olivenöl/g, "öl").includes(w)));
-    const pool = ok.length ? ok : list; return pool.find(c => cat && c.cat.includes(cat)) || pool[0]; };
+    const pool = ok.length ? ok : list; return pool.reduce((best, c) => score(c) > score(best) ? c : best, pool[0]); };
   const m = { vor: pick(COURSES.vor), haupt: pick(COURSES.haupt), des: pick(COURSES.des) };
   const hit = cat && [m.vor, m.haupt, m.des].some(c => c.cat.includes(cat));
   return { ...m, z, hit };
@@ -379,8 +385,26 @@ function menuHTML(){
   const m = buildMenu(), row = (t, c) => `<div class="mc"><span class="mt">${t}</span><b>${esc(c.n)}</b><span class="wine">🍷 ${esc(c.w)}</span></div>`;
   const shop = [...new Set([m.vor, m.haupt, m.des].flatMap(c => c.i))];
   let h = `<div class="menu"><p class="mh">Euer Wiedersehens-Menü</p>` + row("Vorspeise", m.vor) + row("Hauptgang", m.haupt) + row("Dessert", m.des);
+  const likes = allOf("like"); if (likes) h += `<p class="mz">💚 Abgestimmt auf deine Lieblingszutaten: ${esc(likes)}</p>`;
   if (m.z) h += `<p class="mz">👻 Geheimzutat: <b>«${esc(m.z)}»</b> – ${m.hit ? "steckt schon drin, wie bestellt." : "bau sie einfach mit ein, sie gehört ja dazu."}</p>`;
   h += `<details class="shop"><summary>🛒 Einkaufsliste für zwei</summary><ul>${shop.map(x => `<li>${esc(x)}</li>`).join("")}${m.z && !m.hit ? `<li><b>${esc(m.z)}</b></li>` : ""}<li>deine selbstgezogene Kerze vom 11. 🕯️</li></ul></details></div>`;
+  return h;
+}
+
+/* Rezepte passen sich an: Zutaten, die sie nicht mag, werden ersetzt; Lieblingszutaten werden vorgeschlagen */
+const SUBS = [[/pilz|champignon/,"Zucchetti"],[/koriander/,"Petersilie oder Basilikum"],[/zwiebel/,"Lauch"],[/knoblauch/,"mehr frische Kräuter"],[/tomat/,"Peperoni"],[/oliv/,"Kapern"],[/kokos/,"Rahm"],[/tofu/,"Kichererbsen"],[/halloumi/,"Feta"],[/peperoni/,"Zucchetti"],[/zucchetti|zucchini/,"Peperoni"],[/honig/,"Ahornsirup"],[/beere/,"Mango"],[/birne/,"Apfel"],[/trüffel/,"ein Klecks Pesto"],[/wein/,"mehr Bouillon"],[/basilikum/,"Rucola"],[/thymian/,"Rosmarin"],[/limette/,"Zitrone"],[/gürkli/,"Silberzwiebeln oder Cherrytomaten"],[/ziegen/,"Frischkäse"],[/burrata/,"Mozzarella"],[/zuckerschot|brokkoli/,"Zucchetti"]];
+function recipeHTML(r){
+  const no = noGoWords(), swaps = [];
+  const clean = s => s.replace(/^[\d½¼ ]+(g|dl|ml|EL|TL)?\s*/i, "").replace(/^(etwas|1 Handvoll|ein paar Tropfen)\s+/i, "");
+  const items = r.i.map(x => `<li>${x.split(/,\s*/).map(part => { const lp = part.toLowerCase().replace(/olivenöl/g, "öl"); const w = no.find(w => lp.includes(w));
+    if (!w) return esc(part); const s = (SUBS.find(p => p[0].test(lp)) || [0, null])[1]; swaps.push([clean(part), s]);
+    return `<s>${esc(part)}</s> ${s ? `→ <b>${esc(s)}</b>` : "<i>(weglassen)</i>"}`; }).join(", ")}</li>`);
+  let h = `<h4>${esc(r.n)} · für 1 Person</h4>`;
+  if (swaps.length) h += `<p class="adapt">✨ Für dich angepasst – ohne ${swaps.map(s => esc(s[0])).join(", ")}</p>`;
+  h += `<ul>${items.join("")}</ul><h4>So geht's</h4><ol>${r.s.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+  if (swaps.some(s => s[1])) h += `<p class="adapt">In den Schritten einfach ${swaps.filter(s => s[1]).map(s => `«${esc(s[0])}» durch «${esc(s[1])}»`).join(", ")} ersetzen.</p>`;
+  const likes = [allOf("like"), (ls.get("cdNotes", {}).zutat || "")].filter(Boolean).join(", ");
+  if (likes) h += `<p class="adapt">💚 Deine Lieblingszutaten – nimm rein, was passt: ${esc(likes)}</p>`;
   return h;
 }
 
@@ -546,7 +570,7 @@ function show(e){
   $("bn").textContent = e.d; $("big").textContent = e.e;
   $("kat").textContent = e.k; words($("txt"), e.t);
   const rc = $("recipe"); rc.hidden = !e.r; rc.open = false; rc.classList.remove("on");
-  if (e.r) $("rbody").innerHTML = `<h4>${esc(e.r.n)} · für 1 Person</h4><ul>${e.r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>So geht's</h4><ol>${e.r.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
+  if (e.r) $("rbody").innerHTML = recipeHTML(e.r);
   $("flow").hidden = true; $("flow").innerHTML = "";
   const V = VF[e.d], vf = $("vf"), vin = $("vfIn"); vf.hidden = !V; vf.classList.remove("on"); $("vfOk").textContent = "";
   const mb = $("vfMenu"); mb.innerHTML = V && V.menu ? menuHTML() : ""; mb.hidden = !(V && V.menu);
