@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de Mama Sissi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, simple, chaleureux – une lettre de petit-fils
+   IDEA: un vrai calendrier de l'Avent en carton, fenêtre du jour déjà ouverte
+   PICTURE: la photo du jour, très grande, sous un titre court
+   COLOUR and TYPE: sapin profond, neige, rouge de Noël; Young Serif + Nunito en grand
+   LAYOUT: une colonne; la fenêtre du jour en haut, les 24 portes dessous */
+:root{color-scheme:light dark;
+ --bg:light-dark(#14432f,#0c2a1e);--card:light-dark(#fffdf8,#f7f3ea);--ink:#1d2420;
+ --snow:#f4f1ea;--red:#c8102e;--gold:#e8b84a;--door:light-dark(#1d5a40,#143d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;touch-action:manipulation}
+img{pointer-events:none;-webkit-user-drag:none}
+body{margin:0;background:var(--bg);color:var(--snow);font:20px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 12% 8%,#ffffff14 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff10 0 2px,transparent 3px);background-size:90px 110px,130px 150px}
+main{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 60px}
+h1{font:400 clamp(30px,7vw,46px)/1.05 "Young Serif",Georgia,serif;margin:0 0 6px;text-align:center;text-wrap:balance}
+.sub{text-align:center;margin:0 0 24px;font-size:19px;opacity:.9}
+.today{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #0006;animation:pop .6s ease-out}
+.today .ph{background:#0d1f17;display:flex;justify-content:center}
+.today img{display:block;width:100%;max-height:72vh;object-fit:contain}
+.today .txt{padding:22px 24px 26px}
+.date{font:400 30px/1.1 "Young Serif",Georgia,serif;color:var(--red);margin:0 0 10px}
+.msg{font-size:23px;line-height:1.45;margin:0}
+.greet{margin:18px 0 0;font:400 24px/1.35 "Young Serif",Georgia,serif;color:#1d5a40}
+.big{padding:56px 24px;text-align:center;font:400 clamp(40px,12vw,72px)/1 "Young Serif",Georgia,serif;color:var(--red);background:linear-gradient(#fff4f0,#ffe3dc)}
+h2{font:400 26px/1.2 "Young Serif",Georgia,serif;text-align:center;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid button{aspect-ratio:1;border-radius:14px;border:3px solid var(--gold);background:var(--door);color:var(--snow);
+ font:400 clamp(26px,7vw,38px)/1 "Young Serif",Georgia,serif;cursor:pointer;position:relative;padding:0;overflow:hidden}
+.grid button.open{background:var(--snow) center/cover no-repeat;color:#fff;text-shadow:0 2px 6px #000c;border-color:var(--snow)}
+.grid button.now{outline:5px solid var(--red);outline-offset:3px}
+.grid button.lock{opacity:.55;border-style:dashed}
+.grid button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.note{min-height:34px;text-align:center;margin:14px 0 0;font-size:20px;font-weight:700;color:var(--gold)}
+.top{display:block;margin:30px auto 0;font:800 20px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 26px;min-height:54px;cursor:pointer}
+footer{text-align:center;margin-top:40px;opacity:.8;font-size:18px}
+.today .ph{cursor:zoom-in}
+.ph-hint{display:block;text-align:center;font-size:17px;color:#fff;background:#0d1f17;padding:4px 0 10px}
+#full{position:fixed;inset:0;background:#000;z-index:9;display:none;align-items:center;justify-content:center;overflow:auto}
+#full.on{display:flex}
+#full img{max-width:100%;max-height:100%;object-fit:contain}
+#full span{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--snow);color:#14432f;font:800 20px Nunito,sans-serif;padding:12px 22px;border-radius:999px}
+#intro{position:fixed;inset:0;z-index:20;perspective:1400px;display:flex;pointer-events:none}
+#intro .d{flex:1;background:#1d5a40;border:6px solid var(--gold);display:flex;align-items:center;transform-style:preserve-3d;transition:transform 4.5s cubic-bezier(.45,0,.2,1)}
+#intro .l{transform-origin:left center;justify-content:flex-end;border-right-width:3px}
+#intro .r{transform-origin:right center;justify-content:flex-start;border-left-width:3px}
+#intro .n{font:400 clamp(90px,30vw,200px)/1 "Young Serif",Georgia,serif;color:var(--snow);text-shadow:0 4px 18px #0008}
+#intro .l .n{transform:translateX(50%)}#intro .r .n{transform:translateX(-50%);visibility:hidden}
+#intro p{position:fixed;left:0;right:0;top:12%;text-align:center;font:400 clamp(28px,8vw,44px)/1.15 "Young Serif",Georgia,serif;color:var(--gold);margin:0;padding:0 16px;transition:opacity 1.5s}
+#intro.go .l{transform:rotateY(-105deg)}#intro.go .r{transform:rotateY(105deg)}#intro.go p{opacity:0}
+#intro.end{opacity:0;transition:opacity 1.5s}
+@media(prefers-reduced-motion:reduce){#intro .d{transition-duration:1.5s}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.today{animation:none}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.msg{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Joyeux Noël, Mama Sissi !</h1>
+ <p class="sub">Chaque jour, une petite fenêtre s'ouvre pour toi.</p>
+ <section class="today" id="today" aria-live="polite"></section>
+ <h2>Tous les jours</h2>
+ <div class="grid" id="grid"></div>
+ <p class="note" id="note"></p>
+ <button class="top" id="top" type="button">Revenir à aujourd'hui</button>
+ <footer>Avec tout mon amour, Nicolas</footer>
+</main>
+<div id="intro" hidden><div class="d l"><span class="n" id="in1"></span></div><div class="d r"><span class="n"></span></div><p>Bonjour, Mama Sissi !</p></div>
+<div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
+<script>
+{
+const D=[
+ ["p08","Bonjour Mama Sissi ! Voici ton calendrier de l'Avent. Chaque jour, reviens ici pour découvrir une nouvelle photo. On commence avec des crêpes, bien sûr !"],
+ ["p15","Un kangourou en Australie ! Il m'a regardé longtemps, je crois qu'il voulait une crêpe lui aussi."],
+ ["p02","Lynne se repose sur un tronc d'arbre pendant une belle promenade d'automne. Le chien attend la suite de la balade."],
+ ["p13","Un coucher de soleil sur la rivière à Bangkok, en Thaïlande. Il faisait très chaud, même le soir."],
+ ["p01","Des huîtres au soleil sur une terrasse en France. Un vrai bonheur !"],
+ ["p18","Un cacatoès en Australie. Ils sont partout là-bas, et ils crient très fort le matin !"],
+ [null,"Aujourd'hui, pas de photo… juste un gros bisou de Suisse pour toi !","Bisous !"],
+ ["p11","Une plage magnifique en Thaïlande, avec une eau turquoise et de grandes falaises. On dirait une carte postale."],
+ ["p03","Lynne devant un énorme bagel. Elle a l'air très heureuse, non ?"],
+ ["p19","Moi dans les Blue Mountains, en Australie. La forêt est immense, à perte de vue."],
+ ["p10","Un petit singe sur la plage en Thaïlande. Il mangeait tranquillement son fruit, sans se soucier de nous."],
+ ["p05","Lynne et moi, tout en haut d'une tour en France, avec une jolie vue sur la ville."],
+ ["p17","La mer en Australie, près de Sydney. Le bleu était incroyable ce jour-là."],
+ [null,"Petite question pour toi : quel est ton plus beau souvenir de Noël ? Raconte-le-moi au téléphone !","Une question"],
+ ["p07","Un petit visiteur tout frisé. Regarde ce regard, impossible de lui dire non !"],
+ ["p16","Après le surf en Australie. Les vagues étaient fortes, mais j'ai survécu !"],
+ ["p04","Un coucher de soleil sur la mer, avec un petit croissant de lune. Un moment très calme."],
+ ["p12","Des bateaux de pêche en Thaïlande. Toutes les couleurs sont un peu usées par la mer."],
+ ["p20","Un arbre géant dans un jardin à Sydney, avec des feuilles toutes roses devant. Une vraie forêt de conte."],
+ ["p06","Un verre de Saint-Émilion au coucher du soleil, au milieu des vignes. Santé, Mama Sissi !"],
+ [null,"Plus que 4 dodos avant Noël ! J'espère que tu vas bien et que tu as bien chaud.","Plus que 4 !"],
+ ["p14","Une rivière calme en Australie, entourée de grands eucalyptus. Tout est si tranquille."],
+ [null,"Demain, c'est la dernière fenêtre… et c'est déjà Noël ! Je pense très fort à toi.","Demain !"],
+ ["p09","Le numéro 24, ce n'est pas un hasard ! Joyeux Noël, Mama Sissi. Je t'embrasse très, très fort."]
+];
+const G=["Passe une douce journée, Mama Sissi !","Je t'embrasse fort !","Prends bien soin de toi.","Un gros câlin de Suisse !","Bonne journée, ma chère Mama Sissi.","Je pense à toi aujourd'hui.","Mille bisous !","Que ta journée soit pleine de soleil.","Tu me manques, à très vite !","Un sourire pour toi ce matin.","Bonne journée, et un bon café !","Je t'envoie plein de tendresse.","Gros bisous de nous deux !","Profite bien de ta journée.","Un petit coucou plein d'amour.","Je suis si content de t'avoir.","Bonne journée, ma Mama Sissi adorée.","Couvre-toi bien, il fait froid !","Un bisou sur chaque joue !","Tu es la meilleure, Mama Sissi.","Je t'embrasse très tendrement.","Plein d'amour pour toi aujourd'hui.","À demain pour la dernière fenêtre !","Joyeux Noël, je t'aime fort !"];
+const M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const now=new Date();
+let max=now.getMonth()===11?Math.min(now.getDate(),24):(now.getMonth()===0&&now.getDate()<15?24:0);
+const t=/^#jour-(\d+)$/.exec(location.hash);if(t)max=Math.max(max,Math.min(24,Math.max(1,+t[1])));
+const start=max||0;
+["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+const el=id=>document.getElementById(id);
+function show(n){
+ const [img,txt,big]=D[n-1],T=el("today");
+ T.style.animation="none";void T.offsetWidth;T.style.animation="";
+ T.innerHTML=(img?`<div class="ph" data-img="${img}"><img src="img/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l\'agrandir</span>`:`<div class="big">${big}</div>`)+
+  `<div class="txt"><p class="date">${n} décembre</p><p class="msg">${txt}</p><p class="greet">${G[n-1]}<br>Nicolas</p></div>`;
+ document.querySelectorAll(".grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===n));
+}
+el("grid").innerHTML=D.map((d,i)=>{const n=i+1,o=n<=max;
+ return `<button type="button" data-n="${n}" class="${o?"open":"lock"}" ${o&&d[0]?`style="background-image:url(img/${d[0]}.jpg)"`:""} aria-label="${n} décembre">${n}</button>`}).join("");
+el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;
+ if(n<=max){el("note").textContent="";show(n);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
+ else el("note").textContent=`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${n} décembre.`});
+el("top").addEventListener("click",()=>{el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="img/"+p.dataset.img+".jpg";el("full").classList.add("on")});
+el("full").addEventListener("click",()=>el("full").classList.remove("on"));
+if(start){const I=el("intro");el("in1").textContent=start;I.hidden=false;
+ setTimeout(()=>I.classList.add("go"),1800);
+ setTimeout(()=>I.classList.add("end"),6000);
+ setTimeout(()=>I.remove(),7600);}
+window.addEventListener("hashchange",()=>location.reload());
+if(start)show(start);el("today").scrollIntoView({behavior:"smooth"})});
+if(start)show(start);
+else{el("today").innerHTML=`<div class="big">1er décembre</div><div class="txt"><p class="msg">Ton calendrier commence le 1er décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
+}
+</script>
+</body>
+</html>
