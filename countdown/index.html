@@ -39,6 +39,12 @@ h1 em{color:var(--warm);font-style:italic}
 .house{position:relative;margin:34px auto 0;width:100%}
 .roof{position:relative;height:clamp(90px,26vw,140px);margin:0 -4%}
 .roof svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rwin{position:absolute;left:50%;top:50%;width:clamp(54px,17vw,78px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;border-radius:50%;background:#1a1006;perspective:300px;box-shadow:0 0 0 3px #f3ead9,0 0 0 5px #8b6a43,0 6px 12px rgba(0,0,0,.45);z-index:2}
+.rwin .pane{border-radius:50%}.rwin .sh.l{border-radius:99px 0 0 99px}.rwin .sh.r{border-radius:0 99px 99px 0}
+.rwin.open .sh.l{transform:rotateY(-100deg)}.rwin.open .sh.r{transform:rotateY(100deg)}.rwin.open .num{opacity:0}
+.rwin.locked .sh{filter:saturate(.6) brightness(.7)}.rwin.locked .pane{filter:brightness(.25)}
+.rwin.today{box-shadow:0 0 0 3px #f3ead9,0 0 0 5px var(--gold),0 0 22px 7px rgba(242,193,78,.7)}
+.rwin.shake{animation:shake .45s}
 .facade{position:relative;background:linear-gradient(180deg,#2a4257,var(--wall));border-radius:0 0 10px 10px;padding:18px 16px 0;box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.05)}
 .facade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 26px);border-radius:inherit;pointer-events:none}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;position:relative}
@@ -181,7 +187,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
     <p class="sub">23 kleine Dates mit dir selbst – und am 23. geht die Haustür auf.</p>
     <div class="stats">
       <span class="pill" id="left"></span>
-      <span class="pill"><b id="cnt">0</b> von 23 offen</span>
+      <span class="pill"><b id="cnt">0</b> von 24 offen</span>
       <button class="help" id="helpBtn" type="button">So geht's</button>
     </div>
   </header>
@@ -193,7 +199,6 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
         <path d="M200 4 L396 112 H4 Z" fill="none" stroke="#5a1e1e" stroke-width="3"/>
         <path d="M200 0 L400 110 Q380 124 360 108 Q340 122 318 104 Q296 118 274 98 Q252 112 230 92 Q210 104 200 86 Q190 104 170 92 Q148 112 126 98 Q104 118 82 104 Q60 122 40 108 Q20 124 0 110 Z" fill="#f4f8fb"/>
         <rect x="290" y="22" width="26" height="50" fill="#5a1e1e"/><rect x="286" y="16" width="34" height="10" rx="3" fill="#f4f8fb"/>
-        <circle cx="200" cy="62" r="13" fill="#ffcf73" stroke="#8b6a43" stroke-width="3"/><path d="M200 49v26M187 62h26" stroke="#8b6a43" stroke-width="2"/>
       </svg>
     </div>
     <div class="facade">
@@ -217,6 +222,7 @@ footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:2
       <li><span class="ic">💛</span><span>Hinter jedem Fenster wartet ein kleines <b>Date mit dir selbst</b>: etwas Schönes, das du allein machen kannst, damit die Wartezeit schneller vergeht.</span></li>
       <li><span class="ic">🍝</span><span>Manchmal gibt's ein <b>Dinner Date</b> – mit Rezept, einfach und trotzdem fancy.</span></li>
       <li><span class="ic">🚪</span><span>Am <b>23. Dezember</b> geht die Haustür auf – denn dann ist er wieder da.</span></li>
+      <li><span class="ic">🎄</span><span>Und am <b>24.</b> wartet oben im Dach noch ein kleiner Weihnachtsgruss.</span></li>
     </ul>
     <button class="btn" id="introGo" type="button">Los geht's</button>
   </div>
@@ -281,7 +287,8 @@ const DAYS = [
  {d:20, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
  {d:21, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
  {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Und danach: das Outfit für morgen aussuchen 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
- {d:23, e:"☀️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪☀️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true}
+ {d:23, e:"☀️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪☀️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true},
+ {d:24, e:"🎄", k:"Merry Christmas! 🎄", tease:"Heute ist Weihnachten 🎄", t:"Geniess deine Zeit mit deinen Liebsten – vor allem jetzt, wo du alle wieder bei dir hast."}
 ];
 
 const $ = id => document.getElementById(id);
@@ -326,6 +333,11 @@ ORDER.forEach((d, k) => {
   b.addEventListener("click", () => tryOpen(e));
   b.addEventListener("animationend", ev => { if (ev.animationName === "pop") b.classList.add("ready"); });
   $("doorrow").insertBefore(b, $("doorrow").children[1]); wins[23] = b; }
+{ const e = DAYS[23], b = document.createElement("button");
+  b.type = "button"; b.className = "rwin"; b.setAttribute("aria-label", "Dachfenster, 24. Dezember");
+  b.innerHTML = `<span class="pane"><span>${e.e}</span></span><span class="sh l"></span><span class="sh r"></span><span class="num">24</span>`;
+  b.addEventListener("click", () => tryOpen(e));
+  document.querySelector(".roof").appendChild(b); wins[24] = b; }
 
 function refresh(){
   let c = 0;
@@ -346,11 +358,11 @@ function hideScreen(el){ el.classList.remove("on"); setTimeout(() => { el.hidden
 $("introGo").addEventListener("click", () => { ls.set("cdIntro", true); hideScreen($("intro")); setTimeout(maybeTease, 450); });
 $("helpBtn").addEventListener("click", () => showScreen($("intro")));
 function maybeTease(){
-  const n = now(); if (n.getFullYear() !== YEAR || n.getMonth() !== 11 || n.getDate() > 23) return;
+  const n = now(); if (n.getFullYear() !== YEAR || n.getMonth() !== 11 || n.getDate() > 24) return;
   const d = n.getDate(), key = "cdTease-" + d; if (opened.has(d) || ls.get(key, false)) return;
   ls.set(key, true);
   $("tdoor").textContent = d; $("tdate").textContent = `Heute, ${d}. Dezember`;
-  $("tt").textContent = d === 23 ? "Die Haustür wartet auf dich" : `Fenster ${d} wartet auf dich`;
+  $("tt").textContent = d === 23 ? "Die Haustür wartet auf dich" : d === 24 ? "Das Dachfenster wartet auf dich" : `Fenster ${d} wartet auf dich`;
   $("tline").textContent = DAYS[d-1].tease; showScreen($("tease"));
 }
 $("tease").addEventListener("click", ev => { if (ev.target === $("tease")) hideScreen($("tease")); });
@@ -409,7 +421,7 @@ function show(e){
   clearT(); current = e; nrTrack("countdown-t" + e.d);
   const again = opened.has(e.d), fast = again || reduce;
   $("dt").textContent = `${e.d}. Dezember`;
-  $("sub").textContent = e.d === 23 ? "Die Haustür" : `Fenster ${e.d}`;
+  $("sub").textContent = e.d === 23 ? "Die Haustür" : e.d === 24 ? "Das Dachfenster" : `Fenster ${e.d}`;
   $("bn").textContent = e.d; $("big").textContent = e.e;
   $("kat").textContent = e.k; words($("txt"), e.t);
   const rc = $("recipe"); rc.hidden = !e.r; rc.open = false; rc.classList.remove("on");
@@ -419,7 +431,7 @@ function show(e){
   revealed = false; katReady = false; revealStep = fast ? 0 : 55; $("hint").classList.remove("on");
   const i = DAYS.indexOf(e);
   $("prev").disabled = i === 0 || !isOpenable(DAYS[i-1].d);
-  $("next").disabled = i === 22 || !isOpenable(DAYS[i+1].d);
+  $("next").disabled = i === 23 || !isOpenable(DAYS[i+1].d);
   if (ov.hidden) showScreen(ov); ov.scrollTop = 0;
   timers.push(setTimeout(() => { frame.classList.add("go"); if (!fast) timers.push(setTimeout(burst, 350)); }, fast ? 120 : 650));
   timers.push(setTimeout(() => { note.classList.add("on"); katReady = true;
@@ -431,7 +443,7 @@ function hide(){ hideScreen(ov); clearT(); current = null; refresh(); }
 $("close").addEventListener("click", hide);
 ov.addEventListener("click", ev => { if (ev.target === ov) hide(); });
 $("prev").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i > 0) show(DAYS[i-1]); });
-$("next").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i < 22 && isOpenable(DAYS[i+1].d)) show(DAYS[i+1]); });
+$("next").addEventListener("click", () => { const i = DAYS.indexOf(current); if (i < 23 && isOpenable(DAYS[i+1].d)) show(DAYS[i+1]); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !ov.hidden) hide(); });
 { let sx = null; ov.addEventListener("touchstart", ev => { if (!ev.target.closest(".flow,.recipe")) sx = ev.touches[0].clientX; }, {passive:true});
   ov.addEventListener("touchend", ev => { if (sx === null || !current) return; const dx = ev.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70) (dx < 0 ? $("next") : $("prev")).click(); }); }
