@@ -313,7 +313,7 @@ const VF = {
  19:{v:"Mach ein Foto vom schönsten Ort und schick's ihm: «Hier will ich mit dir hin.»"},
  20:{ask:"wunsch", v:"Was wünschst du dir für eure Zeit, wenn er wieder da ist?"},
  21:{menu:true, v:"Tadaa! 🪄 Aus deinen Wunsch-Zutaten ist dein Wiedersehens-Menü entstanden – mit Weinbegleitung und Einkaufsliste. Übermorgen kochst du es für euch zwei."},
- 22:{v:"Generalprobe fürs Dessert – und das Outfit für morgen liegt bereit 😍"}
+ 22:{v:"Generalprobe fürs Dessert – morgen ist es so weit 😍"}
 };
 const FOOD = ["zutat","nogo"];
 const NOTE_LABEL = { zutat:"Darf beim Wiedersehens-Dinner nicht fehlen", nogo:"Darf auf keinen Fall rein", freu:"Darauf freue ich mich am meisten", song:"Der Song, der mich an dich erinnert", date:"Unser erstes Date, wenn du zurück bist", vermiss:"Was ich an dir vermisst habe", wunsch:"Das wünsche ich mir für uns" };
@@ -407,7 +407,7 @@ const DAYS = [
  {d:19, e:"🚆", k:DATE, tease:"Heute gibt's ein kleines Abenteuer 🚆", t:"Steig in einen Zug und fahr in eine Stadt oder ein Dorf, in dem du noch nie warst. Einfach schauen, wohin dich der Tag bringt."},
  {d:20, e:"🌅", k:DATE, tease:"Heute wird's romantisch – mit dir selbst 🌅", t:"Such dir einen schönen Aussichtspunkt und schau dir den Sonnenuntergang an. Warmer Tee in der Thermosflasche ist erlaubt."},
  {d:21, e:"✨", k:DATE, tease:"Heute wird's festlich ✨", t:"Mach deine Wohnung weihnächtlich: Lichterkette, Kerzen, ein paar Tannenzweige – damit alles bereit ist, wenn er heimkommt."},
- {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Und danach: das Outfit für morgen aussuchen 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
+ {d:22, e:"🍫", k:DINNER, tease:"Heute gibt's ein süsses Dinner Date 🍫", t:"Schoggi-Lava-Cake mit flüssigem Kern – das Dessert-Date als Abschluss der Wartezeit. Morgen ist er wieder da 😍", r:{n:"Schoggi-Lava-Cake", i:["50 g dunkle Schokolade","40 g Butter","1 Ei","1 EL Zucker","1 EL Mehl","Vanilleglace und Beeren"], s:["Ofen auf 220 °C vorheizen, eine Tasse oder ein Förmchen einfetten.","Schokolade und Butter schmelzen.","Ei und Zucker schaumig schlagen, Schoggi und Mehl unterrühren.","In die Form füllen und 8–9 Minuten backen – die Mitte muss noch wackeln.","Stürzen, mit Glace und Beeren servieren."]}},
  {d:23, e:"☀️", k:"Heute ist es so weit!", tease:"Heute geht die Haustür auf 🚪☀️", t:"Er ist wieder da! 🎉 Die Wartezeit ist vorbei – und jetzt darfst du entscheiden.", flow:true},
  {d:24, e:"🎄", k:"Merry Christmas! 🎄", tease:"Heute ist Weihnachten 🎄", t:"Geniess deine Zeit mit deinen Liebsten – vor allem jetzt, wo du alle wieder bei dir hast."}
 ];
@@ -633,7 +633,7 @@ const DISH = DAYS.filter(x => x.r);
 let trail = [];
 const FLOW = {
   start: { q:"Wie verbringt ihr euren ersten Abend?", notes:true, c:[["🏠","Gemütlich zu Hause","home"],["🌃","Raus, auswärts","out"]] },
-  out: { q:"Ab in die Stadt! ✨", html:`<p>Zieh das Outfit von gestern an – es geht auf einen <b>Weihnachtsmarkt-Bummel durch Zürich</b>. Heute ist übrigens der letzte Markttag!</p>
+  out: { q:"Ab in die Stadt! ✨", html:`<p>Es geht auf einen <b>Weihnachtsmarkt-Bummel durch Zürich</b>. Heute ist übrigens der letzte Markttag!</p>
     <ol class="route">
       <li><b>Zürcher Weihnachtsallee</b>Start in der Europaallee: erster Glühwein, erste Umarmung im Lichterglanz.</li>
       <li><b>Hauptbahnhof</b>Rein in die grosse Weihnachtswelt unter dem riesigen Christbaum – und vielleicht ein Raclette-Brot auf die Hand.</li>
