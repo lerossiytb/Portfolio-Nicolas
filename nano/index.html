@@ -67,8 +67,8 @@ footer{text-align:center;margin-top:40px;opacity:.8;font-size:18px}
 </head>
 <body>
 <main>
- <h1>Adventskalender Nano</h1>
- <p class="sub">Jeden Tag öffnet sich ein kleines Türchen für dich.</p>
+ <h1>Hallo Nanna und Nonno!</h1>
+ <p class="sub">Euer Adventskalender: Jeden Tag öffnet sich ein kleines Türchen für euch.</p>
  <section class="today" id="today" aria-live="polite"></section>
  <h2>Alle Tage</h2>
  <div class="grid" id="grid"></div>
@@ -76,47 +76,47 @@ footer{text-align:center;margin-top:40px;opacity:.8;font-size:18px}
  <button class="top" id="top" type="button">Zurück zu heute</button>
  <footer>Mit ganz viel Liebe, Nicolas</footer>
 </main>
-<div id="intro" hidden><div class="d l"><span class="n" id="in1"></span></div><div class="d r"><span class="n"></span></div><p>Hallo, Nano!</p></div>
+<div id="intro" hidden><div class="d l"><span class="n" id="in1"></span></div><div class="d r"><span class="n"></span></div><p>Hallo, Nanna und Nonno!</p></div>
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Antippen zum Schliessen</span></div>
 <script>
 {
 const D=[
- ["p08","Hallo Nano! Das ist dein Adventskalender. Jeden Tag kannst du hier ein neues Foto entdecken. Wir starten mit Crêpes, natürlich!"],
+ ["p08", "Hallo Nanna und Nonno! Das ist euer Adventskalender. Jeden Tag könnt ihr hier ein neues Foto entdecken. Wir starten mit Crêpes, natürlich!"],
  ["n07", "Im Kino! Die Stimmung war schon vor dem Film super."],
- ["p02","Lynne macht eine Pause auf einem Baumstamm, auf einem schönen Herbstspaziergang. Der Hund wartet schon auf den Rest der Runde."],
+ ["p02", "Lynne macht eine Pause auf einem Baumstamm, auf einem schönen Herbstspaziergang. Der Hund wartet schon auf den Rest der Runde."],
  ["n04", "Ein Ferienfoto zu viert, mit Palmen und ganz viel Wind in den Haaren."],
- ["p01","Austern an der Sonne auf einer Terrasse in Frankreich. Ein richtiger Genuss!"],
- ["p23","Ein schöner Spaziergang in Barcelona, unter den Palmen der Plaça Reial."],
- ["n11", "Ein sonniger Wintertag in Zürich, alle zusammen. Und dazu ein dicker Kuss aus der Schweiz für dich!"],
+ ["p01", "Austern an der Sonne auf einer Terrasse in Frankreich. Ein richtiger Genuss!"],
+ ["p23", "Ein schöner Spaziergang in Barcelona, unter den Palmen der Plaça Reial."],
+ ["n11", "Ein sonniger Wintertag in Zürich, alle zusammen. Und dazu ein dicker Kuss aus der Schweiz für euch!"],
  ["n05", "Ein Ausflug nach Paris, mit Blick über die ganze Stadt."],
- ["p03","Lynne vor einem riesigen Bagel. Sie sieht sehr glücklich aus, oder?"],
- ["p19","Ich in den Blue Mountains in Australien. Der Wald ist riesig, so weit das Auge reicht."],
+ ["p03", "Lynne vor einem riesigen Bagel. Sie sieht sehr glücklich aus, oder?"],
+ ["p19", "Ich in den Blue Mountains in Australien. Der Wald ist riesig, so weit das Auge reicht."],
  ["n02", "Huckepack in der Ferienwohnung. Hier wird viel gelacht!"],
- ["p22","Bei der Arbeit an einem Stand diesen Sommer, an einem grossen Event in der Schweiz. Schau dir unsere schönen Tattoos an… zum Glück gehen sie mit Wasser wieder weg!"],
+ ["p22", "Bei der Arbeit an einem Stand diesen Sommer, an einem grossen Event in der Schweiz. Schaut euch unsere schönen Tattoos an… zum Glück gehen sie mit Wasser wieder weg!"],
  ["n09", "Im Tessin nach einem Lauf, mit Finisher-Medaille. Bravo!"],
- ["n12", "Gemütlich zusammen vor dem Weihnachtsbaum. Kleine Frage an dich: Was ist deine schönste Weihnachtserinnerung? Erzähl sie mir am Telefon!"],
+ ["n12", "Gemütlich zusammen vor dem Weihnachtsbaum. Kleine Frage an euch: Was ist eure schönste Weihnachtserinnerung? Erzählt sie mir am Telefon!"],
  ["n01", "Abendessen auf der Terrasse in den Ferien. Die scharfe Sauce musste natürlich probiert werden!"],
- ["p16","Nach dem Surfen in Australien. Die Wellen waren stark, aber ich habe überlebt!"],
+ ["p16", "Nach dem Surfen in Australien. Die Wellen waren stark, aber ich habe überlebt!"],
  ["n03", "Nach dem Strand, noch ganz salzig vom Meer."],
- ["p21","Ein feines Abendessen mit Freunden auf der Terrasse: Älplermagronen mit Apfelmus. Ein echtes Schweizer Gericht!"],
+ ["p21", "Ein feines Abendessen mit Freunden auf der Terrasse: Älplermagronen mit Apfelmus. Ein echtes Schweizer Gericht!"],
  ["n10", "Ein lustiger Abend mit Freunden. Eine Grimasse muss sein!"],
- ["p06","Ein Glas Saint-Émilion bei Sonnenuntergang, mitten in den Reben. Prost, Nano!"],
+ ["p06", "Ein Glas Saint-Émilion bei Sonnenuntergang, mitten in den Reben. Prost, Nanna und Nonno!"],
  ["n08", "Ein gemütlicher Abend zusammen bei Kerzenlicht. Nur noch 4 Mal schlafen bis Weihnachten!"],
- ["p05","Lynne und ich, ganz oben in einem Turm in Frankreich, mit einer schönen Aussicht auf die Stadt."],
+ ["p05", "Lynne und ich, ganz oben in einem Turm in Frankreich, mit einer schönen Aussicht auf die Stadt."],
  ["n06", "Alle zusammen vor dem Weihnachtsbaum, sogar der Hund hat sich schick gemacht. Morgen ist Weihnachten!"],
- ["p09","Die Nummer 24 ist kein Zufall! Frohe Weihnachten, Nano. Ich drücke dich ganz, ganz fest."]
+ ["p09", "Die Nummer 24 ist kein Zufall! Frohe Weihnachten, Nanna und Nonno. Ich drücke euch ganz, ganz fest."]
 ];
-const G=["Hab einen schönen Tag, Nano!", "Ich drücke dich fest!", "Pass gut auf dich auf.", "Eine dicke Umarmung aus der Schweiz!", "Einen schönen Tag, Nano.", "Ich denke heute an dich.", "Tausend Küsse!", "Hoffentlich scheint heute die Sonne für dich.", "Du fehlst mir, bis bald!", "Ein Lächeln für dich am Morgen.", "Schönen Tag und einen feinen Kaffee!", "Ich schicke dir ganz viel Liebe.", "Liebe Grüsse von uns beiden!", "Geniess deinen Tag.", "Ein kleines Hallo voller Liebe.", "Ich bin so froh, dass es dich gibt.", "Einen wunderschönen Tag, Nano.", "Zieh dich warm an, es ist kalt!", "Ein Küssli auf jede Wange!", "Du bist einfach super, Nano.", "Ich umarme dich ganz herzlich.", "Ganz viel Liebe für dich heute.", "Bis morgen zum letzten Türchen!", "Frohe Weihnachten, ich hab dich lieb!"];
+const G=["Habt einen schönen Tag, Nanna und Nonno!", "Ich drücke euch fest!", "Passt gut auf euch auf.", "Eine dicke Umarmung aus der Schweiz!", "Einen schönen Tag euch beiden.", "Ich denke heute an euch.", "Tausend Küsse!", "Hoffentlich scheint heute die Sonne für euch.", "Ihr fehlt mir, bis bald!", "Ein Lächeln für euch am Morgen.", "Schönen Tag und einen feinen Kaffee!", "Ich schicke euch ganz viel Liebe.", "Liebe Grüsse von uns beiden!", "Geniesst euren Tag.", "Ein kleines Hallo voller Liebe.", "Ich bin so froh, dass es euch gibt.", "Einen wunderschönen Tag, Nanna und Nonno.", "Zieht euch warm an, es ist kalt!", "Ein Küssli auf jede Wange!", "Ihr seid die Besten!", "Ich umarme euch ganz herzlich.", "Ganz viel Liebe für euch heute.", "Bis morgen zum letzten Türchen!", "Frohe Weihnachten, ich hab euch lieb!"];
 const now=new Date();
 let max=now.getMonth()===11?Math.min(now.getDate(),24):(now.getMonth()===0&&now.getDate()<15?24:0);
-const t=/^#jour-(\d+)$/.exec(location.hash);if(t)max=Math.max(max,Math.min(24,Math.max(1,+t[1])));
+const t=/^#(?:tag|jour)-(\d+)$/.exec(location.hash);if(t)max=Math.max(max,Math.min(24,Math.max(1,+t[1])));
 const start=max||0;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
 const el=id=>document.getElementById(id);
 function show(n){
  const [img,txt,big]=D[n-1],T=el("today");
  T.style.animation="none";void T.offsetWidth;T.style.animation="";
- T.innerHTML=(img?`<div class="ph" data-img="${img}"><img src="img/${img}.jpg" alt=""></div><span class="ph-hint">Tippe auf das Foto, um es gross zu sehen</span>`:`<div class="big">${big}</div>`)+
+ T.innerHTML=(img?`<div class="ph" data-img="${img}"><img src="img/${img}.jpg" alt=""></div><span class="ph-hint">Tippt auf das Foto, um es gross zu sehen</span>`:`<div class="big">${big}</div>`)+
   `<div class="txt"><p class="date">${n}. Dezember</p><p class="msg">${txt}</p><p class="greet">${G[n-1]}<br>Nicolas</p></div>`;
  document.querySelectorAll(".grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===n));
 }
@@ -124,7 +124,7 @@ el("grid").innerHTML=D.map((d,i)=>{const n=i+1,o=n<=max;
  return `<button type="button" data-n="${n}" class="${o?"open":"lock"}" ${o&&d[0]?`style="background-image:url(img/${d[0]}.jpg)"`:""} aria-label="${n}. Dezember">${n}</button>`}).join("");
 el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;
  if(n<=max){el("note").textContent="";show(n);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
- else el("note").textContent=`Geduld, Nano! Dieses Türchen geht am ${n}. Dezember auf.`});
+ else el("note").textContent=`Geduld, Nanna und Nonno! Dieses Türchen geht am ${n}. Dezember auf.`});
 el("top").addEventListener("click",()=>{el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="img/"+p.dataset.img+".jpg";el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 if(start){const I=el("intro");el("in1").textContent=start;I.hidden=false;
@@ -134,7 +134,7 @@ if(start){const I=el("intro");el("in1").textContent=start;I.hidden=false;
 window.addEventListener("hashchange",()=>location.reload());
 if(start)show(start);el("today").scrollIntoView({behavior:"smooth"})});
 if(start)show(start);
-else{el("today").innerHTML=`<div class="big">1. Dezember</div><div class="txt"><p class="msg">Dein Kalender beginnt am 1. Dezember. Bis bald, Nano!</p></div>`;el("top").hidden=true}
+else{el("today").innerHTML=`<div class="big">1. Dezember</div><div class="txt"><p class="msg">Euer Kalender beginnt am 1. Dezember. Bis bald, Nanna und Nonno!</p></div>`;el("top").hidden=true}
 }
 </script>
 </body>
