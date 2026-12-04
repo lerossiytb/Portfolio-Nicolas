@@ -50,6 +50,7 @@ footer{text-align:center;margin-top:40px;opacity:.8;font-size:18px}
 #full.on{display:flex}
 #full img{max-width:100%;max-height:100%;object-fit:contain}
 #full span{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--snow);color:#14432f;font:800 20px Nunito,sans-serif;padding:12px 22px;border-radius:999px}
+#intro[hidden]{display:none}
 #intro{position:fixed;inset:0;z-index:20;perspective:1400px;display:flex;pointer-events:none}
 #intro .d{flex:1;background:#1d5a40;border:6px solid var(--gold);display:flex;align-items:center;transform-style:preserve-3d;transition:transform 4.5s cubic-bezier(.45,0,.2,1)}
 #intro .l{transform-origin:left center;justify-content:flex-end;border-right-width:3px}
@@ -126,14 +127,14 @@ el("grid").innerHTML=D.map((d,i)=>{const n=i+1,o=n<=max;
 el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=+b.dataset.n;
  if(n<=max){el("note").textContent="";show(n);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
  else el("note").textContent=`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${n} décembre.`});
-el("top").addEventListener("click",()=>{el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="img/"+p.dataset.img+".jpg";el("full").classList.add("on")});
+el("top").addEventListener("click",()=>{if(start)show(start);el("today").scrollIntoView({behavior:"smooth"})});
+el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="img/"+p.dataset.img+".jpg";el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 if(start){const I=el("intro");el("in1").textContent=start;I.hidden=false;
  setTimeout(()=>I.classList.add("go"),1800);
  setTimeout(()=>I.classList.add("end"),6000);
  setTimeout(()=>I.remove(),7600);}
 window.addEventListener("hashchange",()=>location.reload());
-if(start)show(start);el("today").scrollIntoView({behavior:"smooth"})});
 if(start)show(start);
 else{el("today").innerHTML=`<div class="big">1er décembre</div><div class="txt"><p class="msg">Ton calendrier commence le 1er décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
 }
