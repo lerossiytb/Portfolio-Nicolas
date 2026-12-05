@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Countdown">
 <title>Wiedersehens-Adventskalender</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caveat:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="/zaehler.js" data-page="countdown" defer></script>
 <style>
@@ -74,7 +75,7 @@ h1 em{color:var(--warm);font-style:italic}
 
 /* Haustür */
 .doorrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px;margin-top:14px;align-items:end}
-.hdoor{grid-column:2/4;position:relative;aspect-ratio:3/3.4;border:0;padding:0;cursor:pointer;background:#1a1006;border-radius:60px 60px 4px 4px;perspective:600px;box-shadow:0 0 0 4px #f3ead9,0 0 0 7px #8b6a43,0 8px 16px rgba(0,0,0,.5);overflow:visible;opacity:0;animation:pop .6s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:1s;margin-bottom:-2px}
+.hdoor{grid-column:2/4;position:relative;aspect-ratio:3/3.4;border:0;padding:0;cursor:pointer;background:#1a1006;border-radius:60px 60px 4px 4px;perspective:600px;box-shadow:0 0 0 4px #f3ead9,0 0 0 7px #8b6a43,0 8px 16px rgba(0,0,0,.5);overflow:visible;opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:.3s;margin-bottom:-2px}
 .hdoor.ready{animation:none;opacity:1}
 .hdoor .pane{border-radius:58px 58px 3px 3px;font-size:clamp(34px,10vw,52px)}
 .hdoor .pane::before,.hdoor .pane::after{display:none}
@@ -96,7 +97,7 @@ h1 em{color:var(--warm);font-style:italic}
 footer{text-align:center;color:var(--mut);font:600 21px Caveat,cursive;padding:22px 16px 6px}
 
 /* Screens */
-.screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;background:rgba(5,12,20,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+.screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;background:rgba(5,12,20,.88);opacity:0;transition:opacity .35s}
 .screen.on{opacity:1}
 .sheet{width:min(440px,100%);background:var(--paper);color:#2a1a12;border-radius:22px;padding:22px 20px;box-shadow:0 24px 70px rgba(0,0,0,.55);position:relative;margin:auto;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
 .screen.on .sheet{transform:none}
@@ -452,7 +453,7 @@ function nrSection(i){ try { if (window.nrSec && window.nrSec.toString().length 
 /* Schnee */
 { const c = $("snow"), x = c.getContext("2d"); let W, H; const fl = [];
   const size = () => { W = c.width = innerWidth*devicePixelRatio; H = c.height = innerHeight*devicePixelRatio; }; size(); addEventListener("resize", size);
-  for (let i=0;i<(innerWidth<600?60:95);i++) fl.push({x:Math.random(), y:Math.random(), r:Math.random()*2+.6, s:Math.random()*.4+.15, w:Math.random()*6});
+  for (let i=0;i<(innerWidth<600?38:80);i++) fl.push({x:Math.random(), y:Math.random(), r:Math.random()*2+.6, s:Math.random()*.4+.15, w:Math.random()*6});
   const tick = t => { x.clearRect(0,0,W,H); x.fillStyle = "rgba(255,255,255,.8)";
     for (const f of fl){ f.y += f.s/innerHeight*3.2; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); }
       x.beginPath(); x.arc((f.x + Math.sin(t/1600 + f.w)*.012)*W, f.y*H, f.r*devicePixelRatio, 0, 7); x.fill(); }
@@ -464,7 +465,7 @@ const ORDER = [7,14,2,19, 11,4,22,9, 16,1,13,20, 5,18,8,3, 21,12,6,17, 10,15];
 const wins = {};
 ORDER.forEach((d, k) => {
   const e = DAYS[d-1], b = document.createElement("button");
-  b.type = "button"; b.className = "win"; b.style.setProperty("--dl", (k*.04)+"s");
+  b.type = "button"; b.className = "win"; b.style.setProperty("--dl", (k*.015)+"s");
   b.setAttribute("aria-label", `Fenster ${d}`);
   b.innerHTML = `<span class="pane"><span>${e.e}</span></span><span class="sh l"></span><span class="sh r"></span><span class="num">${d}</span>`;
   b.addEventListener("click", () => tryOpen(e));
@@ -515,7 +516,7 @@ function maybeTease(){
 $("tease").addEventListener("click", ev => { if (ev.target === $("tease")) hideScreen($("tease")); });
 $("teaseGo").addEventListener("click", () => { hideScreen($("tease")); const b = wins[now().getDate()]; if (b) setTimeout(() => b.scrollIntoView({behavior:"smooth", block:"center"}), 380); });
 nrSection(0);
-if (!ls.get("cdIntro", false)) setTimeout(() => showScreen($("intro")), 900); else setTimeout(maybeTease, 1200);
+if (!ls.get("cdIntro", false)) setTimeout(() => showScreen($("intro")), 350); else setTimeout(maybeTease, 500);
 
 /* Öffnen */
 function tryOpen(e){
