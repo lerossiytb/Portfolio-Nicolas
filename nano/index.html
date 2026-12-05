@@ -118,7 +118,7 @@ function show(n){
  const [img,txt,big]=D[n-1],T=el("today");
  T.style.animation="none";void T.offsetWidth;T.style.animation="";
  T.innerHTML=(img?`<div class="ph" data-img="${img}"><img src="img/${img}.jpg" alt=""></div><span class="ph-hint">Tippt auf das Foto, um es gross zu sehen</span>`:`<div class="big">${big}</div>`)+
-  `<div class="txt"><p class="date">${n}. Dezember</p><p class="msg">${txt}</p><p class="greet">${G[n-1]}<br>Nicolas</p></div>`;
+  `<div class="txt"><p class="date">${n}. Dezember</p>${img?"":`<p class="msg">${txt}</p>`}<p class="greet">${G[n-1]}<br>Nicolas</p></div>`;
  document.querySelectorAll(".grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===n));
 }
 el("grid").innerHTML=D.map((d,i)=>{const n=i+1,o=n<=max;
