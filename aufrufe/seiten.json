@@ -173,8 +173,11 @@
         "advent-t24": "Türchen 24 geöffnet",
         "advent-antwort": "Türchen 8: Antwort abgeschickt",
         "advent-antwort9": "Türchen 9: Antwort abgeschickt",
-        "advent-rad15-ueberraschung": "Türchen 15: Glücksrad – Überraschung",
-        "advent-rad15-spruch": "Türchen 15: Glücksrad – Spruch"
+        "advent-rad15-dreh1": "Türchen 15: 1. Drehung (Niete)",
+        "advent-rad15-dreh2": "Türchen 15: 2. Drehung (Niete)",
+        "advent-rad15-joker": "Türchen 15: Telefonjoker benutzt",
+        "advent-rad15-jahrestag": "Türchen 15: Jahrestag richtig",
+        "advent-rad15-dreh3": "Türchen 15: Überraschung gewonnen"
       }
     },
     {
