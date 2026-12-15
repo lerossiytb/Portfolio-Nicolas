@@ -1,0 +1,46 @@
+name: Album Mama Sissi
+
+# Liest das geteilte Google-Fotos-Album (Link in der Repo-Variable SISSI_ALBUM_URL)
+# und schreibt photos.json auf den Branch "sissi-album". Die Website (main) bleibt unberührt.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sissi-album
+
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Branch "sissi-album" holen
+        run: |
+          git init -q daten && cd daten
+          git config user.name "sissi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin sissi-album 2>/dev/null; then
+            git checkout -q -b sissi-album FETCH_HEAD
+          else
+            git checkout -q --orphan sissi-album
+          fi
+
+      - name: Album lesen
+        env:
+          ALBUM_URL: ${{ vars.SISSI_ALBUM_URL }}
+        run: node .github/scripts/sissi-album.mjs daten
+
+      - name: Speichern
+        run: |
+          cd daten
+          git add photos.json
+          git diff --cached --quiet && { echo "unverändert"; exit 0; }
+          git commit -q -m "Album $(TZ=Europe/Zurich date '+%d.%m. %H:%M')"
+          git push -q origin sissi-album

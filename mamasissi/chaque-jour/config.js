@@ -1,9 +1,9 @@
 /* Réglages du calendrier de Mama Sissi.
-   url et key : « Project URL » et « Publishable key » (ou « anon public ») de Supabase,
-   sous Project Settings → API. Tant qu'ils sont vides, la page montre les photos de l'Avent. */
+   Les photos viennent de l'album partagé Google Photos « Pour Mama Sissi » :
+   une action GitHub le lit chaque heure et écrit photos.json sur la branche sissi-album.
+   fetes : phrases spéciales pour des jours précis, par ex. "03-14": "Joyeux anniversaire !" */
 window.SISSI = {
-  url: "",
-  key: "",
-  bucket: "sissi",
-  start: "2026-12-26"
+  album: "https://raw.githubusercontent.com/lerossiytb/portfolio-nicolas/sissi-album/photos.json",
+  start: "2026-12-26",
+  fetes: {}
 };

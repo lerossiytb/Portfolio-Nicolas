@@ -78,7 +78,7 @@ footer a{color:inherit;opacity:.6;font-size:15px}
   <button type="button" id="now" class="today">Aujourd'hui</button>
   <button type="button" id="next">Suivant ▶</button>
  </div>
- <footer>Avec tout notre amour, ta famille ♥<br><a href="famille/">Ajouter une photo</a></footer>
+ <footer>Avec tout notre amour, ta famille ♥</footer>
 </main>
 <div id="intro" hidden>
  <p id="intro-t">Bonjour, Mama Sissi !</p>
@@ -87,7 +87,6 @@ footer a{color:inherit;opacity:.6;font-size:15px}
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="config.js"></script>
 <script src="citations.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="sissi.js"></script>
 <script>
 (async () => {
@@ -115,12 +114,19 @@ let cur = first;
 const season = iso => { const m = S.parts(iso).m; return m <= 2 || m === 12 ? "hiver" : m <= 5 ? "printemps" : m <= 8 ? "ete" : "automne"; };
 const FX = { hiver: ["❄️","❅","❄️","✨"], printemps: ["🌸","🌼","🌷","🦋"], ete: ["☀️","🌻","🍓","🦋"], automne: ["🍂","🍁","🌰","🍂"] };
 
-/* photos de la famille */
+/* photos de la famille (album Google Photos) */
+const zDay = ms => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
 let rows = [];
-if (S.on) {
+if (S.C.album) {
   try {
-    const { data, error } = await S.db.from("photos").select("*").lte("day", maxDay).order("day", { ascending: false }).order("created_at", { ascending: true });
-    if (!error && data) rows = data.map(r => ({ ...r, src: S.publicUrl(r.path) }));
+    const r = await fetch(S.C.album + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" });
+    const j = await r.json();
+    rows = (j.photos || []).map(p => ({
+      day: zDay(p.added || p.seen),
+      kind: p.video ? "video" : "image",
+      src: p.url + (p.video ? "=dv" : "=w1800-h1800"),
+      poster: p.video ? p.url + "=w1200-h1200" : ""
+    })).filter(p => p.day <= maxDay);
   } catch (e) {}
 }
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -149,7 +155,7 @@ function show(iso) {
   }
   el("media").innerHTML = items.map(r => {
     const media = r.kind === "video"
-      ? `<video src="${esc(r.src)}" controls playsinline preload="metadata"></video>`
+      ? `<video src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ""} controls playsinline preload="none"></video>`
       : `<img src="${esc(r.src)}" alt="" loading="lazy">`;
     const who = r.author ? `De la part de <b>${esc(r.author)}</b>` : "";
     const tag = r.souvenir ? `<span class="tag">Un souvenir</span><br>` : "";
