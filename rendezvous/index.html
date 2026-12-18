@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B2A4A">
+<title>Opération Rendez-vous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#1B2A4A; --navy2:#26385F; --blue:#34497A; --cream:#F3E9D2; --snow:#EEF2F8; --paper:#FBF8F1; --red:#B23A26; --rose:#F0B9AE; --muted:#5C6B8A; --line:#E2E6EF; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--snow); color: var(--navy); font-family: 'Work Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.55; }
+.fr { font-family: Fraunces, Georgia, serif; font-style: italic; color: var(--red); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+/* hero */
+.hero { position: relative; background: var(--navy); color: var(--cream); text-align: center; overflow: hidden; }
+.hero .inner { position: relative; padding: calc(48px + env(safe-area-inset-top)) 22px 0; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); margin: 0; }
+h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(48px, 13vw, 104px); line-height: .95; margin: 14px 0 16px; letter-spacing: -.01em; }
+.hero p.lead { margin: 0 auto; max-width: 30em; font-size: clamp(18px, 4.6vw, 21px); }
+.hero p.lead.fr { color: var(--rose); margin-top: 6px; }
+.scene { display: block; width: 100%; height: auto; margin-top: 28px; }
+
+/* timer bar */
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(27,42,74,.96); color: var(--cream); backdrop-filter: blur(6px); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding-top: env(safe-area-inset-top); }
+.clock { font-family: Fraunces, Georgia, serif; font-size: 28px; font-variant-numeric: tabular-nums; }
+.bar small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.pill { flex: none; max-width: 60%; line-height: 1.2; border: 0; border-radius: 999px; background: var(--cream); color: var(--navy); font: 600 16px 'Work Sans', sans-serif; padding: 12px 20px; min-height: 48px; cursor: pointer; }
+.pill:hover { background: #fff; }
+.hintcount { text-align: right; }
+
+/* sections */
+main { padding: 28px 0 72px; }
+.card { background: #fff; border-radius: 20px; padding: clamp(22px, 5vw, 36px); margin-bottom: 20px; box-shadow: 0 1px 0 rgba(27,42,74,.06), 0 12px 30px -18px rgba(27,42,74,.25); }
+.card h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(28px, 7vw, 38px); line-height: 1.1; margin: 0 0 6px; }
+.card .sub { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin: 0 0 8px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.steps li { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 14px; align-items: start; }
+.num { width: 44px; height: 44px; border-radius: 22px; background: var(--snow); color: var(--navy); font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+.steps p { margin: 0; }
+.steps .fr { font-size: 16px; margin-top: 2px; }
+
+.kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kit div { background: var(--paper); border-radius: 14px; padding: 16px 18px; }
+.kit strong { display: block; font-size: 17px; }
+.kit span { display: block; font-size: 15px; color: var(--muted); }
+.kit .fr { font-size: 15px; }
+
+/* code */
+.code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 2vw, 12px); margin: 8px 0 6px; }
+.code input { width: 100%; aspect-ratio: 3 / 4; max-height: 92px; font-size: clamp(30px, 9vw, 46px); text-align: center; border: 2px solid var(--navy); border-radius: 14px; font-family: Fraunces, Georgia, serif; color: var(--navy); background: var(--snow); padding: 0; }
+.code input:focus { outline: 3px solid var(--red); outline-offset: 2px; background: #fff; }
+.btn { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 14px; background: var(--navy); color: var(--cream); font: 600 19px 'Work Sans', sans-serif; cursor: pointer; margin-top: 16px; }
+.btn:hover { background: var(--blue); }
+.msg { text-align: center; min-height: 1.6em; margin: 12px 0 0; font-weight: 500; }
+.msg.err { color: var(--red); }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+
+/* hints */
+details { border-top: 1px solid var(--line); }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 40px minmax(0,1fr) 20px; gap: 14px; align-items: center; min-height: 64px; padding: 8px 0; }
+summary::-webkit-details-marker { display: none; }
+summary .t { font-weight: 600; font-size: 17px; line-height: 1.3; }
+summary .t .fr { display: block; font-weight: 400; font-size: 15px; }
+summary .chev { transition: transform .2s; color: var(--muted); }
+details[open] summary .chev { transform: rotate(90deg); }
+.badge { width: 40px; height: 40px; border-radius: 20px; background: var(--navy); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+.tiers { display: grid; gap: 10px; padding: 0 0 18px 54px; }
+.tier button { width: 100%; text-align: left; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); border-radius: 12px; padding: 12px 16px; font: 500 16px 'Work Sans', sans-serif; cursor: pointer; min-height: 50px; }
+.tier button:hover { background: var(--snow); }
+.tier .txt { background: var(--snow); border-radius: 12px; padding: 14px 16px; font-size: 16px; }
+.tier .txt p { margin: 0 0 6px; } .tier .txt p:last-child { margin: 0; }
+.tier .lvl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+
+/* reveal */
+#reveal { display: none; }
+#reveal.show { display: block; animation: rise .9s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+.gift { background: var(--navy); color: var(--cream); border-radius: 24px; overflow: hidden; margin-bottom: 20px; text-align: center; }
+.gift .top { padding: clamp(32px, 7vw, 52px) 22px 8px; }
+.gift h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(34px, 9vw, 56px); line-height: 1.05; margin: 10px 0 10px; }
+.gift .fr { color: var(--rose); font-size: clamp(19px, 5vw, 24px); }
+.gift .scene { margin-top: 18px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.facts div { background: var(--paper); border-radius: 14px; padding: 18px; }
+.facts .k { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+.facts .v { font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 1.2; margin: 6px 0 4px; }
+.facts .fr { font-size: 15px; }
+.stats { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 4px 0 0; }
+.stats div { text-align: center; }
+.stats b { display: block; font-family: Fraunces, Georgia, serif; font-size: 34px; }
+.stats span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.sig { text-align: center; margin-top: 18px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 20px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 40px; }
+@media (prefers-reduced-motion: reduce) { #reveal.show, .shake { animation: none; } summary .chev { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <p class="kicker">Für Mama &amp; Papa · Pour Maman &amp; Papa</p>
+    <h1>Opération<br>Rendez-vous</h1>
+    <p class="lead">Jeder von euch hat eine Hälfte. Allein ergibt sie keinen Sinn, zusammen führt sie zu eurem Geschenk.</p>
+    <p class="lead fr">Chacun de vous a une moitié. Seule, elle n’a aucun sens. Ensemble, elle mène à votre cadeau.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1120 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#F3E9D2"><circle cx="120" cy="40" r="2"/><circle cx="300" cy="80" r="1.6"/><circle cx="470" cy="30" r="2.2"/><circle cx="640" cy="70" r="1.6"/><circle cx="1040" cy="50" r="2"/><circle cx="220" cy="120" r="1.4"/></g>
+    <circle cx="905" cy="70" r="30" fill="#F3E9D2"/><circle cx="918" cy="62" r="26" fill="#1B2A4A"/>
+    <polygon points="0,200 90,120 170,160 260,70 340,130 430,60 520,125 610,90 700,150 790,50 880,115 980,65 1060,130 1120,105 1120,300 0,300" fill="#34497A"/>
+    <polygon points="0,240 120,190 230,225 360,175 470,215 560,190 660,225 780,180 900,220 1010,190 1120,215 1120,300 0,300" fill="#26385F"/>
+    <path d="M0,270 Q280,238 560,258 T1120,250 L1120,300 L0,300 Z" fill="#EEF2F8"/>
+    <g><polygon points="372,238 404,216 436,238" fill="#2B1D16"/><rect x="380" y="238" width="48" height="26" fill="#6B4630"/><rect x="388" y="245" width="9" height="9" fill="#F6C35B"/><rect x="411" y="245" width="9" height="9" fill="#F6C35B"/></g>
+    <g><polygon points="532,200 560,146 588,200" fill="#2B1D16"/><rect x="542" y="198" width="36" height="64" fill="#7A5338"/><circle cx="560" cy="214" r="7" fill="#F6C35B"/><polygon points="500,232 560,212 620,232" fill="#3B2A20"/><rect x="508" y="230" width="104" height="30" fill="#F1E6D2"/></g>
+    <g><polygon points="690,236 722,214 754,236" fill="#2B1D16"/><rect x="698" y="236" width="48" height="26" fill="#6B4630"/><rect x="706" y="243" width="9" height="9" fill="#F6C35B"/><rect x="729" y="243" width="9" height="9" fill="#F6C35B"/></g>
+  </svg>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div><small>Zeit · Temps</small><span class="clock" id="clock">00:00</span></div>
+    <button class="pill" id="start" type="button">Mission starten · Démarrer</button>
+    <div class="hintcount" id="hc" hidden><small>Tipps · Indices</small><span class="clock" id="hn">0</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card" id="lock">
+    <p class="label">Der Tresor · Le coffre</p>
+    <h2>Euer Code</h2>
+    <p class="sub">Sechs Ziffern, die ihr nur zusammen findet. <span class="fr">Six chiffres, à trouver ensemble.</span></p>
+    <form id="form" autocomplete="off" novalidate>
+      <div class="code">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 1 · chiffre 1">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 2 · chiffre 2">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 3 · chiffre 3">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 4 · chiffre 4">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 5 · chiffre 5">
+        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 6 · chiffre 6">
+      </div>
+      <button class="btn" type="submit">Tresor öffnen · Ouvrir le coffre</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="reveal" aria-live="polite">
+    <section class="gift">
+      <div class="top">
+        <p class="kicker">Mission erfüllt · Mission accomplie</p>
+        <h2>Ein Wochenende<br>nur für euch zwei</h2>
+        <p class="fr">Un week-end rien que pour vous deux</p>
+      </div>
+      <svg class="scene" viewBox="0 0 1120 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <polygon points="0,150 110,80 200,120 300,40 390,100 480,50 570,110 680,30 780,100 880,55 980,110 1120,70 1120,220 0,220" fill="#34497A"/>
+        <path d="M0,190 Q280,160 560,180 T1120,172 L1120,220 L0,220 Z" fill="#EEF2F8"/>
+        <g><polygon points="532,166 564,144 596,166" fill="#2B1D16"/><rect x="540" y="166" width="48" height="24" fill="#6B4630"/><rect x="548" y="172" width="9" height="9" fill="#F6C35B"/><rect x="571" y="172" width="9" height="9" fill="#F6C35B"/></g>
+      </svg>
+    </section>
+
+    <section class="card">
+      <p class="label">Euer Geschenk · Votre cadeau</p>
+      <div class="facts">
+        <div><div class="k">Wo · Où</div><div class="v">Château-d’Œx, Region Rougemont</div><div class="fr">Là où tout a commencé</div></div>
+        <div><div class="k">Was · Quoi</div><div class="v">Übernachtung für zwei + GoldenPass Express</div><div class="fr">Une nuit pour deux + GoldenPass Express</div></div>
+        <div><div class="k">Wann · Quand</div><div class="v">Datum suchen wir zusammen aus</div><div class="fr">On choisit la date ensemble</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Eure Reise · Votre voyage</p>
+      <ol class="steps">
+        <li><span class="num">★</span><div><p><b>Inklusive:</b> eine Fahrt im GoldenPass Express, dem Panoramazug durchs Saanenland, mit reservierten Plätzen.</p><p class="fr">Inclus : un trajet en GoldenPass Express, le train panoramique du Pays-d’Enhaut, places réservées.</p></div></li>
+        <li><span class="num">→</span><div><p>Den Rest der Anreise gestaltet ihr, wie ihr wollt.</p><p class="fr">Pour le reste du trajet, c’est vous qui décidez.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <p class="label">So geht’s weiter · Et maintenant</p>
+      <ol class="steps">
+        <li><span class="num">1</span><div><p>Wir schauen zusammen, welches Wochenende euch passt.</p><p class="fr">On choisit ensemble le week-end qui vous convient.</p></div></li>
+        <li><span class="num">2</span><div><p>Ich buche die Unterkunft und die Fahrt im GoldenPass Express.</p><p class="fr">Je réserve l’hébergement et le trajet en GoldenPass Express.</p></div></li>
+        <li><span class="num">3</span><div><p>Ihr packt nur noch die Taschen. Kein Programm, kein Stress, nur ihr zwei.</p><p class="fr">Vous n’avez plus qu’à faire vos valises. Pas de programme, pas de stress, juste vous deux.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <p class="label">Eure Mission · Votre mission</p>
+      <div class="stats">
+        <div><b id="sTime">00:00</b><span>Zeit · Temps</span></div>
+        <div><b id="sHints">0</b><span>Tipps · Indices</span></div>
+        <div><b>6/6</b><span>Ziffern · Chiffres</span></div>
+      </div>
+      <p class="sig">Nicolas</p>
+    </section>
+  </div>
+
+  <section class="card" id="how">
+    <p class="label">Briefing</p>
+    <h2>So funktioniert’s</h2>
+    <p class="sub">Comment ça marche</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><p>Drückt oben auf «Mission starten». Die Uhr läuft.</p><p class="fr">Appuyez sur « Démarrer » en haut. Le chrono tourne.</p></div></li>
+      <li><span class="num">2</span><div><p>Legt alles auf den Tisch: beide Karten, Speisekarte und Logbuch. Dreht auch die Karten um.</p><p class="fr">Posez tout sur la table : les deux cartes, le menu et le carnet. Retournez aussi les cartes.</p></div></li>
+      <li><span class="num">3</span><div><p>Lest den Lückentext zusammen. Er verrät, in welcher Reihenfolge die sechs Ziffern kommen.</p><p class="fr">Lisez ensemble le texte à trous. Il révèle l’ordre des six chiffres.</p></div></li>
+      <li><span class="num">4</span><div><p>Löst die Aufgaben A bis F. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les énigmes A à F. Téléphone et internet sont permis.</p></div></li>
+      <li><span class="num">5</span><div><p>Code oben eingeben und den Tresor öffnen.</p><p class="fr">Saisissez le code en haut et ouvrez le coffre.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="card" id="kitCard">
+    <p class="label">Euer Material · Votre matériel</p>
+    <div class="kit">
+      <div><strong>Mamas Karte</strong><span>Lückentext, Aufgaben A und B, Landkarte Teil I</span><span class="fr">Carte de Maman</span></div>
+      <div><strong>Papas Karte</strong><span>Lückentext, Aufgaben C und D, Landkarte Teil II</span><span class="fr">Carte de Papa</span></div>
+      <div><strong>Mamas Speisekarte</strong><span>mit Aufgabe F für Papas Logbuch</span><span class="fr">Le menu de Maman</span></div>
+      <div><strong>Papas Carnet</strong><span>mit Aufgabe E für Mamas Speisekarte</span><span class="fr">Le carnet de patrouille</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="hintsCard">
+    <p class="label">Hilfe · Aide</p>
+    <h2>Hinweise</h2>
+    <p class="sub">Erst nachdenken, dann klicken. Jede Aufgabe hat drei Stufen. <span class="fr">Réfléchissez d’abord. Trois niveaux par énigme.</span></p>
+    <div id="hints"></div>
+  </section>
+</main>
+
+<footer>Opération Rendez-vous · Nicolas</footer>
+
+<script>
+var HINTS = [
+  { k: '?', t: 'Der Lückentext', f: 'Le texte à trous', h: [
+    ['Jede Karte hat nur jedes zweite Wort. Legt die Karten nebeneinander.', 'Chaque carte n’a qu’un mot sur deux. Posez les cartes côte à côte.'],
+    ['Lest abwechselnd: ein Wort von Mama, eines von Papa, wieder eines von Mama … Beide Sätze beginnen auf Mamas Karte.', 'Lisez en alternant : un mot de Maman, un mot de Papa… Les deux phrases commencent chez Maman.'],
+    ['«Der Code hat sechs Ziffern: zuerst die Buchstaben eures Dorfes, dann das Ballondorf, dann die Postleitzahlen, dann alles, was an eure Arbeit von damals erinnert, dann Papas Menü und zuletzt die Lawine.»', '« Le code a six chiffres : d’abord les lettres de votre village, puis le village des ballons, puis les codes postaux, puis tout ce qui rappelle votre travail d’autrefois, puis le menu de Papa et enfin l’avalanche. »']
+  ]},
+  { k: 'A', t: 'Euer Dorf', f: 'Votre village', h: [
+    ['Wo habt ihr euch kennengelernt?', 'Où vous êtes-vous rencontrés ?'],
+    ['Auf der Landkarte ist es das Dorf mit der roten Stecknadel. Zählt die Buchstaben seines Namens.', 'Sur la carte, c’est le village avec l’épingle rouge. Comptez les lettres de son nom.'],
+    ['ROUGEMONT hat 9 Buchstaben. Erste Ziffer: 9', 'ROUGEMONT a 9 lettres. Premier chiffre : 9']
+  ]},
+  { k: 'B', t: 'Das Ballondorf', f: 'Le village des ballons', h: [
+    ['Sucht im Internet nach einem Ballonfestival im Januar ganz in der Nähe.', 'Cherchez un festival de montgolfières en janvier, tout près de là.'],
+    ['Es ist Château-d’Œx, westlich von Rougemont an der Saane. Legt die Rückseiten nebeneinander und folgt der Bahnlinie nach Westen.', 'C’est Château-d’Œx, à l’ouest de Rougemont, au bord de la Sarine. Suivez la ligne de train vers l’ouest.'],
+    ['Château-d’Œx hat auf der Karte die Nummer 4. Zweite Ziffer: 4', 'Château-d’Œx porte le numéro 4. Deuxième chiffre : 4']
+  ]},
+  { k: 'C', t: 'Die Postleitzahlen', f: 'Les codes postaux', h: [
+    ['Sucht die Postleitzahlen eurer beiden Orte: eures Dorfes und des Ballondorfs.', 'Cherchez les codes postaux de vos deux villages.'],
+    ['Rougemont hat 1659, Château-d’Œx hat 1660.', 'Rougemont : 1659, Château-d’Œx : 1660.'],
+    ['1660 − 1659 = 1. Dritte Ziffer: 1', '1660 − 1659 = 1. Troisième chiffre : 1']
+  ]},
+  { k: 'D', t: 'Eure Arbeit von damals', f: 'Votre travail d’autrefois', h: [
+    ['Mama in der Küche, Papa als Patrouilleur. Sucht auf allen Vorder- und Rückseiten nach Dingen aus genau diesen zwei Welten. Gewöhnliche Ski zählen nicht!', 'Maman en cuisine, Papa patrouilleur. Cherchez au recto et au verso des objets de ces deux mondes. Les skis ordinaires ne comptent pas !'],
+    ['Gesucht sind Fondue-Caquelons und Rettungsschlitten (Akjas mit Kreuz). Je 2 im Schnee der Vorderseiten, 3 weitere in den Wäldern der Landkarte.', 'Il s’agit de caquelons et de luges de sauvetage (avec une croix). 2 dans la neige de chaque recto, 3 autres dans les forêts de la carte.'],
+    ['3 Caquelons + 4 Rettungsschlitten = 7. Vierte Ziffer: 7', '3 caquelons + 4 luges de sauvetage = 7. Quatrième chiffre : 7']
+  ]},
+  { k: 'E', t: 'Papas Menü', f: 'Le menu de Papa', h: [
+    ['Die Aufgabe steht in Papas Logbuch, die Antwort auf Mamas Speisekarte. Wie heisst der Gipfel, auf den die Gondel von Rougemont fährt?', 'La question est dans le carnet de Papa, la réponse sur la carte de Maman. Comment s’appelle le sommet où monte la télécabine de Rougemont ?'],
+    ['Die Gondel fährt auf die Videmanette. Sucht ein Gericht mit diesem Namen.', 'La télécabine monte à la Videmanette. Cherchez un plat qui porte ce nom.'],
+    ['Videmanette Burger, Nummer 6 auf der Speisekarte. Fünfte Ziffer: 6', 'Videmanette Burger, numéro 6 sur la carte. Cinquième chiffre : 6']
+  ]},
+  { k: 'F', t: 'Die Lawine', f: 'L’avalanche', h: [
+    ['Die Aufgabe steht auf Mamas Speisekarte, die Antwort in Papas Logbuch. Das Logbuch zeigt nur Gefahrenstufen von 1 bis 5.', 'La question est sur la carte de Maman, la réponse dans le carnet de Papa. Le carnet n’indique que les degrés de 1 à 5.'],
+    ['Sucht die Lawinengefahrenskala: Welche Stufe heisst «erheblich» (auf Französisch «marqué»)?', 'Cherchez l’échelle de danger d’avalanche : quel degré s’appelle « marqué » ?'],
+    ['«Erheblich» ist Stufe 3, das war am Mittwoch. Pisten offen um 8h00. Sechste Ziffer: 8', '« Marqué » est le degré 3 : mercredi, pistes ouvertes à 8h00. Sixième chiffre : 8']
+  ]}
+];
+var LABELS = ['Kleiner Tipp · Petit indice', 'Grosser Tipp · Gros indice', 'Lösung · Solution'];
+
+/* light per-viewer state */
+var S = { start: null, end: null, hints: 0 };
+function load() { try { var v = JSON.parse(localStorage.getItem('rdv') || 'null'); if (v) S = v; } catch (e) {} }
+function save() { try { localStorage.setItem('rdv', JSON.stringify(S)); } catch (e) {} }
+load();
+
+function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)); var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+var clock = document.getElementById('clock'), startBtn = document.getElementById('start'), hc = document.getElementById('hc'), hn = document.getElementById('hn');
+function tick() { if (S.start) clock.textContent = fmt((S.end || Date.now()) - S.start); }
+function startedUI() { startBtn.hidden = true; hc.hidden = false; hn.textContent = S.hints; }
+if (S.start) startedUI();
+tick(); setInterval(tick, 1000);
+startBtn.addEventListener('click', function () { S.start = Date.now(); save(); startedUI(); tick(); });
+
+/* hints */
+var box = document.getElementById('hints');
+HINTS.forEach(function (g) {
+  var d = document.createElement('details');
+  var s = document.createElement('summary');
+  s.innerHTML = '<span class="badge"></span><span class="t"></span><span class="chev" aria-hidden="true">›</span>';
+  s.querySelector('.badge').textContent = g.k;
+  var t = s.querySelector('.t'); t.textContent = g.t;
+  var f = document.createElement('span'); f.className = 'fr'; f.textContent = g.f; t.appendChild(f);
+  d.appendChild(s);
+  var tiers = document.createElement('div'); tiers.className = 'tiers';
+  g.h.forEach(function (h, i) {
+    var tr = document.createElement('div'); tr.className = 'tier';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = LABELS[i];
+    btn.addEventListener('click', function () {
+      if (i === 2 && !confirm('Wirklich die Lösung anzeigen? · Vraiment voir la solution ?')) return;
+      var tx = document.createElement('div'); tx.className = 'txt';
+      var l = document.createElement('span'); l.className = 'lvl'; l.textContent = LABELS[i];
+      var p1 = document.createElement('p'); p1.textContent = h[0];
+      var p2 = document.createElement('p'); p2.className = 'fr'; p2.textContent = h[1];
+      tx.appendChild(l); tx.appendChild(p1); tx.appendChild(p2);
+      tr.replaceChild(tx, btn);
+      S.hints++; save(); hn.textContent = S.hints;
+    });
+    tr.appendChild(btn); tiers.appendChild(tr);
+  });
+  d.appendChild(tiers); box.appendChild(d);
+});
+
+/* code */
+var inputs = Array.prototype.slice.call(document.querySelectorAll('.code input'));
+inputs.forEach(function (el, i) {
+  el.addEventListener('input', function () {
+    var v = el.value.replace(/\D/g, '');
+    if (v.length > 1) { v.split('').forEach(function (c, j) { if (inputs[i + j]) inputs[i + j].value = c; }); var n = inputs[Math.min(i + v.length, inputs.length - 1)]; n.focus(); return; }
+    el.value = v;
+    if (v && inputs[i + 1]) inputs[i + 1].focus();
+  });
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'Backspace' && !el.value && inputs[i - 1]) inputs[i - 1].focus();
+  });
+});
+var K = [57, 52, 49, 55, 54, 56];
+function unlock() {
+  document.getElementById('lock').style.display = 'none';
+  document.getElementById('how').style.display = 'none';
+  document.getElementById('kitCard').style.display = 'none';
+  document.getElementById('hintsCard').style.display = 'none';
+  startBtn.hidden = true;
+  var r = document.getElementById('reveal'); r.className = 'show';
+  document.getElementById('sTime').textContent = S.start ? fmt((S.end || Date.now()) - S.start) : '—';
+  document.getElementById('sHints').textContent = S.hints;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = inputs.map(function (x) { return x.value; }).join('');
+  var ok = v.length === 6 && v.split('').every(function (c, i) { return c.charCodeAt(0) === K[i]; });
+  var msg = document.getElementById('msg');
+  if (ok) {
+    if (S.start && !S.end) { S.end = Date.now(); save(); }
+    msg.textContent = ''; unlock();
+  } else {
+    msg.className = 'msg err';
+    msg.textContent = v.length < 6 ? 'Es fehlen noch Ziffern · Il manque des chiffres' : 'Noch nicht ganz … · Pas encore …';
+    var c = document.querySelector('.code'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  }
+});
+</script>
+</body>
+</html>
