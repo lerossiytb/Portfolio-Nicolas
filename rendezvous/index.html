@@ -110,8 +110,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
   <div class="inner">
     <p class="kicker">Für Mama &amp; Papa · Pour Maman &amp; Papa</p>
     <h1>Opération<br>Rendez-vous</h1>
-    <p class="lead">Jeder von euch hat eine Hälfte. Allein ergibt sie keinen Sinn, zusammen führt sie zu eurem Geschenk.</p>
-    <p class="lead fr">Chacun de vous a une moitié. Seule, elle n’a aucun sens. Ensemble, elle mène à votre cadeau.</p>
+    <p class="lead">Ein Winter in Rougemont, eine Küche, eine Piste. Jeder von euch hat seine Hälfte der Geschichte. Zusammen führt sie zu eurem Geschenk.</p>
+    <p class="lead fr">Un hiver à Rougemont, une cuisine, une piste. Chacun de vous a sa moitié de l’histoire. Ensemble, elle mène à votre cadeau.</p>
   </div>
   <svg class="scene" viewBox="0 0 1120 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <g fill="#F3E9D2"><circle cx="120" cy="40" r="2"/><circle cx="300" cy="80" r="1.6"/><circle cx="470" cy="30" r="2.2"/><circle cx="640" cy="70" r="1.6"/><circle cx="1040" cy="50" r="2"/><circle cx="220" cy="120" r="1.4"/></g>
@@ -155,7 +155,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
   <div id="reveal" aria-live="polite">
     <section class="gift">
       <div class="top">
-        <p class="kicker">Mission erfüllt · Mission accomplie</p>
+        <p class="kicker">Ein neues Kapitel · Un nouveau chapitre</p>
         <h2>Ein Wochenende<br>nur für euch zwei</h2>
         <p class="fr">Un week-end rien que pour vous deux</p>
       </div>
@@ -212,7 +212,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
       <li><span class="num">1</span><div><p>Drückt oben auf «Mission starten». Die Uhr läuft.</p><p class="fr">Appuyez sur « Démarrer » en haut. Le chrono tourne.</p></div></li>
       <li><span class="num">2</span><div><p>Legt alles auf den Tisch: beide Karten, Speisekarte und Logbuch. Dreht auch die Karten um.</p><p class="fr">Posez tout sur la table : les deux cartes, le menu et le carnet. Retournez aussi les cartes.</p></div></li>
       <li><span class="num">3</span><div><p>Setzt die Lückentexte eurer Karten zusammen. Sie verraten, in welcher Reihenfolge die fünf Ziffern kommen.</p><p class="fr">Assemblez les textes à trous de vos cartes. Ils révèlent l’ordre des cinq chiffres.</p></div></li>
-      <li><span class="num">4</span><div><p>Löst die Aufgaben A bis E. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les énigmes A à E. Téléphone et internet sont permis.</p></div></li>
+      <li><span class="num">4</span><div><p>Löst die fünf Kapitel. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les cinq chapitres. Téléphone et internet sont permis.</p></div></li>
       <li><span class="num">5</span><div><p>Code oben eingeben und den Tresor öffnen.</p><p class="fr">Saisissez le code en haut et ouvrez le coffre.</p></div></li>
     </ol>
   </section>
@@ -220,10 +220,10 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
   <section class="card" id="kitCard">
     <p class="label">Euer Material · Votre matériel</p>
     <div class="kit">
-      <div><strong>Mamas Karte</strong><span>Lückentext, Aufgaben A und B, Landkarte Teil I</span><span class="fr">Carte de Maman</span></div>
-      <div><strong>Papas Karte</strong><span>Lückentext, Aufgabe C, Landkarte Teil II</span><span class="fr">Carte de Papa</span></div>
-      <div><strong>Mamas Speisekarte</strong><span>mit Aufgabe E für Papas Carnet</span><span class="fr">Le menu de Maman</span></div>
-      <div><strong>Papas Carnet</strong><span>mit Aufgabe D für Mamas Speisekarte</span><span class="fr">Le carnet de patrouille</span></div>
+      <div><strong>Mamas Karte</strong><span>Lückentext, Kapitel «Der Ort» und «Der Himmel», Landkarte Teil I</span><span class="fr">Carte de Maman</span></div>
+      <div><strong>Papas Karte</strong><span>Texte à trous, chapitre «Le travail», carte partie II</span><span class="fr">Carte de Papa</span></div>
+      <div><strong>Mamas Speisekarte</strong><span>mit dem Kapitel «Der Sturm» für Papas Carnet</span><span class="fr">Le menu de Maman</span></div>
+      <div><strong>Papas Carnet</strong><span>avec le chapitre «La pause de midi» pour le menu de Maman</span><span class="fr">Le carnet de patrouille</span></div>
     </div>
   </section>
 
@@ -242,32 +242,32 @@ var HINTS = [
   { k: '?', t: 'Der Lückentext', f: 'Le texte à trous', h: [
     ['Auf jeder Karte fehlen Teile des Satzes. Genau diese Teile stehen auf der Karte des anderen, in seiner Sprache.', 'Sur chaque carte, il manque des morceaux de la phrase. Ils se trouvent sur la carte de l’autre, dans sa langue.'],
     ['Lest euch die Sätze gegenseitig vor. Mama kennt die Plätze 2 und 4, Papa die Plätze 1, 3 und 5.', 'Lisez-vous les phrases. Maman connaît les places 2 et 4, Papa les places 1, 3 et 5.'],
-    ['Reihenfolge: euer Dorf, Ballondorf, eure Arbeit von damals, Papas Menü, der Tag nach dem Sturm.', 'Ordre : votre village, village des ballons, votre travail d’autrefois, menu de Papa, lendemain de la tempête.']
+    ['Reihenfolge: Der Ort, Der Himmel, Die Arbeit, Die Mittagspause, Der Sturm.', 'Ordre : le lieu, le ciel, le travail, la pause de midi, la tempête.']
   ]},
-  { k: 'A', t: 'Euer Dorf', f: 'Votre village', h: [
+  { k: 'O', t: 'Der Ort', f: 'Le lieu', h: [
     ['Legt beide Rückseiten nebeneinander. Die Nadel steckt in Rougemont. Folgt der Bahnlinie nach links und nach rechts.', 'Posez les deux versos côte à côte. L’épingle est à Rougemont. Suivez la ligne de train à gauche et à droite.'],
     ['Links liegt Flendruz, rechts Saanen.', 'À gauche Flendruz, à droite Saanen.'],
     ['Flendruz 6 + Saanen 3 = 9. Erste Ziffer: 9', 'Flendruz 6 + Saanen 3 = 9. Premier chiffre : 9']
   ]},
-  { k: 'B', t: 'Das Ballondorf', f: 'Le village des ballons', h: [
+  { k: 'H', t: 'Der Himmel', f: 'Le ciel', h: [
     ['Das grosse Ballonfestival im Januar findet in einem Dorf auf Mamas Kartenhälfte statt. Norden ist oben.', 'Le grand festival de montgolfières de janvier a lieu dans un village sur la moitié de carte de Maman. Le nord est en haut.'],
-    ['Es ist Château-d’Œx (Nummer 4). Genau nach Süden heisst: auf der Karte gerade nach unten.', 'C’est Château-d’Œx (numéro 4). Plein sud, c’est tout droit vers le bas de la carte.'],
+    ['Es ist Château-d’Œx (Nummer 4). Genau nach Süden heisst: auf der Karte nach unten, dem Fluss Torneresse entlang.', 'C’est Château-d’Œx (numéro 4). Plein sud, c’est vers le bas de la carte, le long de la Torneresse.'],
     ['Unterhalb von Château-d’Œx liegt L’Etivaz mit der Nummer 8. Zweite Ziffer: 8', 'Sous Château-d’Œx se trouve L’Etivaz, numéro 8. Deuxième chiffre : 8']
   ]},
-  { k: 'C', t: 'Eure Arbeit von damals', f: 'Votre travail d’autrefois', h: [
+  { k: 'S', t: 'Der Sturm', f: 'La tempête', h: [
+    ['Die Aufgabe steht auf Mamas Speisekarte, die Antwort in Papas Carnet. Die Zahlen in den Rauten sind die Lawinengefahr.', 'La question est sur la carte de Maman, la réponse dans le carnet de Papa. Les chiffres dans les losanges sont le danger d’avalanche.'],
+    ['Die höchste Stufe (5) war am Samstag: «domaine fermé, tempête». Der Tag danach ist Sonntag.', 'Le degré le plus haut (5), c’était samedi : « domaine fermé, tempête ». Le lendemain, c’est dimanche.'],
+    ['Sonntag: Pisten offen um 9h00. Fünfte Ziffer: 9', 'Dimanche : pistes ouvertes à 9h00. Cinquième chiffre : 9']
+  ]},
+  { k: 'T', t: 'Die Arbeit', f: 'Le travail', h: [
     ['Mama in der Küche, Papa als Patrouilleur. Sucht auf allen Vorder- und Rückseiten nach Dingen aus genau diesen zwei Welten. Gewöhnliche Ski zählen nicht!', 'Maman en cuisine, Papa patrouilleur. Cherchez au recto et au verso des objets de ces deux mondes. Les skis ordinaires ne comptent pas !'],
     ['Gesucht sind Fondue-Caquelons und Rettungsschlitten (Akjas mit Kreuz). Je 2 im Schnee der Vorderseiten, 3 weitere auf der Landkarte.', 'Il s’agit de caquelons et de luges de sauvetage (avec une croix). 2 dans la neige de chaque recto, 3 autres sur la carte.'],
     ['3 Caquelons + 4 Rettungsschlitten = 7. Dritte Ziffer: 7', '3 caquelons + 4 luges de sauvetage = 7. Troisième chiffre : 7']
   ]},
-  { k: 'D', t: 'Papas Menü', f: 'Le menu de Papa', h: [
+  { k: 'M', t: 'Die Mittagspause', f: 'La pause de midi', h: [
     ['Die Aufgabe steht in Papas Carnet, die Antwort auf Mamas Speisekarte. Wohin fährt die Gondel von Rougemont?', 'La question est dans le carnet de Papa, la réponse sur la carte de Maman. Où monte la télécabine de Rougemont ?'],
     ['Auf die Videmanette. Das Gericht ist der Videmanette Burger. Jetzt die Ziffern des Preises zusammenzählen.', 'À la Videmanette : c’est le Videmanette Burger. Additionnez maintenant les chiffres du prix.'],
     ['31.00 → 3 + 1 + 0 + 0 = 4. Vierte Ziffer: 4', '31.00 → 3 + 1 + 0 + 0 = 4. Quatrième chiffre : 4']
-  ]},
-  { k: 'E', t: 'Der Tag nach dem Sturm', f: 'Le lendemain de la tempête', h: [
-    ['Die Aufgabe steht auf Mamas Speisekarte, die Antwort in Papas Carnet. Die Zahlen in den Rauten sind die Lawinengefahr.', 'La question est sur la carte de Maman, la réponse dans le carnet de Papa. Les chiffres dans les losanges sont le danger d’avalanche.'],
-    ['Die höchste Stufe (5) war am Samstag: «domaine fermé, tempête». Der Tag danach ist Sonntag.', 'Le degré le plus haut (5), c’était samedi : « domaine fermé, tempête ». Le lendemain, c’est dimanche.'],
-    ['Sonntag: Pisten offen um 9h00. Fünfte Ziffer: 9', 'Dimanche : pistes ouvertes à 9h00. Cinquième chiffre : 9']
   ]}
 ];
 var LABELS = ['Kleiner Tipp · Petit indice', 'Grosser Tipp · Gros indice', 'Lösung · Solution'];
