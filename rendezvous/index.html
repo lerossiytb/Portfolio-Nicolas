@@ -54,7 +54,7 @@ main { padding: 28px 0 72px; }
 .kit .fr { font-size: 15px; }
 
 /* code */
-.code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 2vw, 12px); margin: 8px 0 6px; }
+.code { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 2vw, 12px); margin: 8px 0 6px; }
 .code input { width: 100%; aspect-ratio: 3 / 4; max-height: 92px; font-size: clamp(30px, 9vw, 46px); text-align: center; border: 2px solid var(--navy); border-radius: 14px; font-family: Fraunces, Georgia, serif; color: var(--navy); background: var(--snow); padding: 0; }
 .code input:focus { outline: 3px solid var(--red); outline-offset: 2px; background: #fff; }
 .btn { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 14px; background: var(--navy); color: var(--cream); font: 600 19px 'Work Sans', sans-serif; cursor: pointer; margin-top: 16px; }
@@ -138,7 +138,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
   <section class="card" id="lock">
     <p class="label">Der Tresor · Le coffre</p>
     <h2>Euer Code</h2>
-    <p class="sub">Sechs Ziffern, die ihr nur zusammen findet. <span class="fr">Six chiffres, à trouver ensemble.</span></p>
+    <p class="sub">Fünf Ziffern, die ihr nur zusammen findet. Schafft ihr es in 5 Minuten? <span class="fr">Cinq chiffres, à trouver ensemble. En moins de 5 minutes ?</span></p>
     <form id="form" autocomplete="off" novalidate>
       <div class="code">
         <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 1 · chiffre 1">
@@ -146,7 +146,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
         <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 3 · chiffre 3">
         <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 4 · chiffre 4">
         <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 5 · chiffre 5">
-        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Ziffer 6 · chiffre 6">
       </div>
       <button class="btn" type="submit">Tresor öffnen · Ouvrir le coffre</button>
       <p class="msg" id="msg" role="status"></p>
@@ -198,8 +197,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
       <div class="stats">
         <div><b id="sTime">00:00</b><span>Zeit · Temps</span></div>
         <div><b id="sHints">0</b><span>Tipps · Indices</span></div>
-        <div><b>6/6</b><span>Ziffern · Chiffres</span></div>
+        <div><b>5/5</b><span>Ziffern · Chiffres</span></div>
       </div>
+      <p class="sig" id="verdict" style="font-style:normal;font-size:17px"></p>
       <p class="sig">Nicolas</p>
     </section>
   </div>
@@ -211,8 +211,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
     <ol class="steps">
       <li><span class="num">1</span><div><p>Drückt oben auf «Mission starten». Die Uhr läuft.</p><p class="fr">Appuyez sur « Démarrer » en haut. Le chrono tourne.</p></div></li>
       <li><span class="num">2</span><div><p>Legt alles auf den Tisch: beide Karten, Speisekarte und Logbuch. Dreht auch die Karten um.</p><p class="fr">Posez tout sur la table : les deux cartes, le menu et le carnet. Retournez aussi les cartes.</p></div></li>
-      <li><span class="num">3</span><div><p>Setzt die Lückentexte eurer Karten zusammen. Sie verraten, in welcher Reihenfolge die sechs Ziffern kommen.</p><p class="fr">Assemblez les textes à trous de vos cartes. Ils révèlent l’ordre des six chiffres.</p></div></li>
-      <li><span class="num">4</span><div><p>Löst die Aufgaben A bis F. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les énigmes A à F. Téléphone et internet sont permis.</p></div></li>
+      <li><span class="num">3</span><div><p>Setzt die Lückentexte eurer Karten zusammen. Sie verraten, in welcher Reihenfolge die fünf Ziffern kommen.</p><p class="fr">Assemblez les textes à trous de vos cartes. Ils révèlent l’ordre des cinq chiffres.</p></div></li>
+      <li><span class="num">4</span><div><p>Löst die Aufgaben A bis E. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les énigmes A à E. Téléphone et internet sont permis.</p></div></li>
       <li><span class="num">5</span><div><p>Code oben eingeben und den Tresor öffnen.</p><p class="fr">Saisissez le code en haut et ouvrez le coffre.</p></div></li>
     </ol>
   </section>
@@ -221,9 +221,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
     <p class="label">Euer Material · Votre matériel</p>
     <div class="kit">
       <div><strong>Mamas Karte</strong><span>Lückentext, Aufgaben A und B, Landkarte Teil I</span><span class="fr">Carte de Maman</span></div>
-      <div><strong>Papas Karte</strong><span>Lückentext, Aufgaben C und D, Landkarte Teil II</span><span class="fr">Carte de Papa</span></div>
-      <div><strong>Mamas Speisekarte</strong><span>mit Aufgabe F für Papas Logbuch</span><span class="fr">Le menu de Maman</span></div>
-      <div><strong>Papas Carnet</strong><span>mit Aufgabe E für Mamas Speisekarte</span><span class="fr">Le carnet de patrouille</span></div>
+      <div><strong>Papas Karte</strong><span>Lückentext, Aufgabe C, Landkarte Teil II</span><span class="fr">Carte de Papa</span></div>
+      <div><strong>Mamas Speisekarte</strong><span>mit Aufgabe E für Papas Carnet</span><span class="fr">Le menu de Maman</span></div>
+      <div><strong>Papas Carnet</strong><span>mit Aufgabe D für Mamas Speisekarte</span><span class="fr">Le carnet de patrouille</span></div>
     </div>
   </section>
 
@@ -241,38 +241,33 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
 var HINTS = [
   { k: '?', t: 'Der Lückentext', f: 'Le texte à trous', h: [
     ['Auf jeder Karte fehlen Teile des Satzes. Genau diese Teile stehen auf der Karte des anderen, in seiner Sprache.', 'Sur chaque carte, il manque des morceaux de la phrase. Ils se trouvent sur la carte de l’autre, dans sa langue.'],
-    ['Lest euch die Sätze gegenseitig vor und übersetzt. Mama kennt die Plätze 2, 3 und 5, Papa die Plätze 1, 4 und 6.', 'Lisez-vous les phrases et traduisez. Maman connaît les places 2, 3 et 5, Papa les places 1, 4 et 6.'],
-    ['Reihenfolge: Buchstaben eures Dorfes, Ballondorf, Postleitzahlen, eure Arbeit von damals, Papas Menü, Lawine.', 'Ordre : lettres de votre village, village des ballons, codes postaux, votre travail d’autrefois, menu de Papa, avalanche.']
+    ['Lest euch die Sätze gegenseitig vor. Mama kennt die Plätze 2 und 4, Papa die Plätze 1, 3 und 5.', 'Lisez-vous les phrases. Maman connaît les places 2 et 4, Papa les places 1, 3 et 5.'],
+    ['Reihenfolge: Buchstaben eures Dorfes, Ballondorf, eure Arbeit von damals, Papas Menü, der Tag mit Traumwetter.', 'Ordre : lettres de votre village, village des ballons, votre travail d’autrefois, menu de Papa, jour de grand beau.']
   ]},
   { k: 'A', t: 'Euer Dorf', f: 'Votre village', h: [
     ['Wo habt ihr euch kennengelernt?', 'Où vous êtes-vous rencontrés ?'],
-    ['Auf der Landkarte ist es das Dorf mit der roten Stecknadel. Zählt die Buchstaben seines Namens.', 'Sur la carte, c’est le village avec l’épingle rouge. Comptez les lettres de son nom.'],
+    ['Auf der Landkarte steckt dort die rote Stecknadel. Zählt die Buchstaben.', 'Sur la carte, c’est là qu’est l’épingle rouge. Comptez les lettres.'],
     ['ROUGEMONT hat 9 Buchstaben. Erste Ziffer: 9', 'ROUGEMONT a 9 lettres. Premier chiffre : 9']
   ]},
   { k: 'B', t: 'Das Ballondorf', f: 'Le village des ballons', h: [
-    ['Sucht im Internet nach einem Ballonfestival im Januar ganz in der Nähe.', 'Cherchez un festival de montgolfières en janvier, tout près de là.'],
-    ['Es ist Château-d’Œx, westlich von Rougemont an der Saane. Auf der Landkarte liegt es links von Rougemont.', 'C’est Château-d’Œx, à l’ouest de Rougemont, au bord de la Sarine. Sur la carte, il se trouve à gauche de Rougemont.'],
-    ['Château-d’Œx hat auf der Karte die Nummer 4. Zweite Ziffer: 4', 'Château-d’Œx porte le numéro 4. Deuxième chiffre : 4']
+    ['Jeden Januar gibt es dort ein grosses Ballonfestival, ganz in der Nähe von Rougemont.', 'Chaque janvier, il y a un grand festival de montgolfières, tout près de Rougemont.'],
+    ['Es ist Château-d’Œx. Sucht es auf der Landkarte.', 'C’est Château-d’Œx. Cherchez-le sur la carte.'],
+    ['Château-d’Œx hat die Nummer 4. Zweite Ziffer: 4', 'Château-d’Œx porte le numéro 4. Deuxième chiffre : 4']
   ]},
-  { k: 'C', t: 'Die Postleitzahlen', f: 'Les codes postaux', h: [
-    ['Sucht die Postleitzahlen eurer beiden Orte: eures Dorfes und des Ballondorfs.', 'Cherchez les codes postaux de vos deux villages.'],
-    ['Rougemont hat 1659, Château-d’Œx hat 1660.', 'Rougemont : 1659, Château-d’Œx : 1660.'],
-    ['1660 − 1659 = 1. Dritte Ziffer: 1', '1660 − 1659 = 1. Troisième chiffre : 1']
-  ]},
-  { k: 'D', t: 'Eure Arbeit von damals', f: 'Votre travail d’autrefois', h: [
+  { k: 'C', t: 'Eure Arbeit von damals', f: 'Votre travail d’autrefois', h: [
     ['Mama in der Küche, Papa als Patrouilleur. Sucht auf allen Vorder- und Rückseiten nach Dingen aus genau diesen zwei Welten. Gewöhnliche Ski zählen nicht!', 'Maman en cuisine, Papa patrouilleur. Cherchez au recto et au verso des objets de ces deux mondes. Les skis ordinaires ne comptent pas !'],
     ['Gesucht sind Fondue-Caquelons und Rettungsschlitten (Akjas mit Kreuz). Je 2 im Schnee der Vorderseiten, 3 weitere auf der Landkarte.', 'Il s’agit de caquelons et de luges de sauvetage (avec une croix). 2 dans la neige de chaque recto, 3 autres sur la carte.'],
-    ['3 Caquelons + 4 Rettungsschlitten = 7. Vierte Ziffer: 7', '3 caquelons + 4 luges de sauvetage = 7. Quatrième chiffre : 7']
+    ['3 Caquelons + 4 Rettungsschlitten = 7. Dritte Ziffer: 7', '3 caquelons + 4 luges de sauvetage = 7. Troisième chiffre : 7']
   ]},
-  { k: 'E', t: 'Papas Menü', f: 'Le menu de Papa', h: [
-    ['Die Aufgabe steht in Papas Logbuch, die Antwort auf Mamas Speisekarte. Wie heisst der Gipfel, auf den die Gondel von Rougemont fährt?', 'La question est dans le carnet de Papa, la réponse sur la carte de Maman. Comment s’appelle le sommet où monte la télécabine de Rougemont ?'],
-    ['Die Gondel fährt auf die Videmanette. Sucht ein Gericht mit diesem Namen.', 'La télécabine monte à la Videmanette. Cherchez un plat qui porte ce nom.'],
-    ['Videmanette Burger, Nummer 6 auf der Speisekarte. Fünfte Ziffer: 6', 'Videmanette Burger, numéro 6 sur la carte. Cinquième chiffre : 6']
+  { k: 'D', t: 'Papas Menü', f: 'Le menu de Papa', h: [
+    ['Die Aufgabe steht in Papas Carnet, die Antwort auf Mamas Speisekarte. Wohin fährt die Gondel von Rougemont?', 'La question est dans le carnet de Papa, la réponse sur la carte de Maman. Où monte la télécabine de Rougemont ?'],
+    ['Auf die Videmanette. Sucht ein Gericht mit diesem Namen.', 'À la Videmanette. Cherchez un plat qui porte ce nom.'],
+    ['Videmanette Burger, Nummer 6. Vierte Ziffer: 6', 'Videmanette Burger, numéro 6. Quatrième chiffre : 6']
   ]},
-  { k: 'F', t: 'Die Lawine', f: 'L’avalanche', h: [
-    ['Die Aufgabe steht auf Mamas Speisekarte, die Antwort in Papas Logbuch. Das Logbuch zeigt nur Gefahrenstufen von 1 bis 5.', 'La question est sur la carte de Maman, la réponse dans le carnet de Papa. Le carnet n’indique que les degrés de 1 à 5.'],
-    ['Sucht die Lawinengefahrenskala: Welche Stufe heisst «erheblich» (auf Französisch «marqué»)?', 'Cherchez l’échelle de danger d’avalanche : quel degré s’appelle « marqué » ?'],
-    ['«Erheblich» ist Stufe 3, das war am Mittwoch. Pisten offen um 8h00. Sechste Ziffer: 8', '« Marqué » est le degré 3 : mercredi, pistes ouvertes à 8h00. Sixième chiffre : 8']
+  { k: 'E', t: 'Der Tag mit Traumwetter', f: 'Le jour de grand beau', h: [
+    ['Die Aufgabe steht auf Mamas Speisekarte, die Antwort in Papas Carnet, in der Spalte «Remarques».', 'La question est sur la carte de Maman, la réponse dans le carnet de Papa, colonne « Remarques ».'],
+    ['«Grand beau» heisst Traumwetter. Das war am Donnerstag.', '« Grand beau », c’était jeudi.'],
+    ['Donnerstag: Pisten offen um 7h45. Fünfte Ziffer: 7', 'Jeudi : pistes ouvertes à 7h45. Cinquième chiffre : 7']
   ]}
 ];
 var LABELS = ['Kleiner Tipp · Petit indice', 'Grosser Tipp · Gros indice', 'Lösung · Solution'];
@@ -333,7 +328,7 @@ inputs.forEach(function (el, i) {
     if (e.key === 'Backspace' && !el.value && inputs[i - 1]) inputs[i - 1].focus();
   });
 });
-var K = [57, 52, 49, 55, 54, 56];
+var K = [57, 52, 55, 54, 55];
 function unlock() {
   document.getElementById('lock').style.display = 'none';
   document.getElementById('how').style.display = 'none';
@@ -343,20 +338,22 @@ function unlock() {
   var r = document.getElementById('reveal'); r.className = 'show';
   document.getElementById('sTime').textContent = S.start ? fmt((S.end || Date.now()) - S.start) : '—';
   document.getElementById('sHints').textContent = S.hints;
+  var ms = S.start ? (S.end || Date.now()) - S.start : null;
+  document.getElementById('verdict').textContent = ms === null ? '' : (ms <= 300000 ? 'Unter 5 Minuten. Respekt! · Moins de 5 minutes. Chapeau !' : 'Geschafft! · Réussi !');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   r.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 document.getElementById('form').addEventListener('submit', function (e) {
   e.preventDefault();
   var v = inputs.map(function (x) { return x.value; }).join('');
-  var ok = v.length === 6 && v.split('').every(function (c, i) { return c.charCodeAt(0) === K[i]; });
+  var ok = v.length === 5 && v.split('').every(function (c, i) { return c.charCodeAt(0) === K[i]; });
   var msg = document.getElementById('msg');
   if (ok) {
     if (S.start && !S.end) { S.end = Date.now(); save(); }
     msg.textContent = ''; unlock();
   } else {
     msg.className = 'msg err';
-    msg.textContent = v.length < 6 ? 'Es fehlen noch Ziffern · Il manque des chiffres' : 'Noch nicht ganz … · Pas encore …';
+    msg.textContent = v.length < 5 ? 'Es fehlen noch Ziffern · Il manque des chiffres' : 'Noch nicht ganz … · Pas encore …';
     var c = document.querySelector('.code'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
   }
 });
