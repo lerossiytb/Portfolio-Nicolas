@@ -211,7 +211,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
     <ol class="steps">
       <li><span class="num">1</span><div><p>Drückt oben auf «Mission starten». Die Uhr läuft.</p><p class="fr">Appuyez sur « Démarrer » en haut. Le chrono tourne.</p></div></li>
       <li><span class="num">2</span><div><p>Legt alles auf den Tisch: beide Karten, Speisekarte und Logbuch. Dreht auch die Karten um.</p><p class="fr">Posez tout sur la table : les deux cartes, le menu et le carnet. Retournez aussi les cartes.</p></div></li>
-      <li><span class="num">3</span><div><p>Lest den Lückentext zusammen. Er verrät, in welcher Reihenfolge die sechs Ziffern kommen.</p><p class="fr">Lisez ensemble le texte à trous. Il révèle l’ordre des six chiffres.</p></div></li>
+      <li><span class="num">3</span><div><p>Setzt die Lückentexte eurer Karten zusammen. Sie verraten, in welcher Reihenfolge die sechs Ziffern kommen.</p><p class="fr">Assemblez les textes à trous de vos cartes. Ils révèlent l’ordre des six chiffres.</p></div></li>
       <li><span class="num">4</span><div><p>Löst die Aufgaben A bis F. Handy und Internet sind erlaubt.</p><p class="fr">Résolvez les énigmes A à F. Téléphone et internet sont permis.</p></div></li>
       <li><span class="num">5</span><div><p>Code oben eingeben und den Tresor öffnen.</p><p class="fr">Saisissez le code en haut et ouvrez le coffre.</p></div></li>
     </ol>
@@ -240,9 +240,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20
 <script>
 var HINTS = [
   { k: '?', t: 'Der Lückentext', f: 'Le texte à trous', h: [
-    ['Jede Karte hat nur jedes zweite Wort. Legt die Karten nebeneinander.', 'Chaque carte n’a qu’un mot sur deux. Posez les cartes côte à côte.'],
-    ['Lest abwechselnd: ein Wort von Mama, eines von Papa, wieder eines von Mama … Beide Sätze beginnen auf Mamas Karte.', 'Lisez en alternant : un mot de Maman, un mot de Papa… Les deux phrases commencent chez Maman.'],
-    ['«Der Code hat sechs Ziffern: zuerst die Buchstaben eures Dorfes, dann das Ballondorf, dann die Postleitzahlen, dann alles, was an eure Arbeit von damals erinnert, dann Papas Menü und zuletzt die Lawine.»', '« Le code a six chiffres : d’abord les lettres de votre village, puis le village des ballons, puis les codes postaux, puis tout ce qui rappelle votre travail d’autrefois, puis le menu de Papa et enfin l’avalanche. »']
+    ['Auf jeder Karte fehlen Teile des Satzes. Genau diese Teile stehen auf der Karte des anderen, in seiner Sprache.', 'Sur chaque carte, il manque des morceaux de la phrase. Ils se trouvent sur la carte de l’autre, dans sa langue.'],
+    ['Lest euch die Sätze gegenseitig vor und übersetzt. Mama kennt die Plätze 2, 3 und 5, Papa die Plätze 1, 4 und 6.', 'Lisez-vous les phrases et traduisez. Maman connaît les places 2, 3 et 5, Papa les places 1, 4 et 6.'],
+    ['Reihenfolge: Buchstaben eures Dorfes, Ballondorf, Postleitzahlen, eure Arbeit von damals, Papas Menü, Lawine.', 'Ordre : lettres de votre village, village des ballons, codes postaux, votre travail d’autrefois, menu de Papa, avalanche.']
   ]},
   { k: 'A', t: 'Euer Dorf', f: 'Votre village', h: [
     ['Wo habt ihr euch kennengelernt?', 'Où vous êtes-vous rencontrés ?'],
@@ -251,7 +251,7 @@ var HINTS = [
   ]},
   { k: 'B', t: 'Das Ballondorf', f: 'Le village des ballons', h: [
     ['Sucht im Internet nach einem Ballonfestival im Januar ganz in der Nähe.', 'Cherchez un festival de montgolfières en janvier, tout près de là.'],
-    ['Es ist Château-d’Œx, westlich von Rougemont an der Saane. Legt die Rückseiten nebeneinander und folgt der Bahnlinie nach Westen.', 'C’est Château-d’Œx, à l’ouest de Rougemont, au bord de la Sarine. Suivez la ligne de train vers l’ouest.'],
+    ['Es ist Château-d’Œx, westlich von Rougemont an der Saane. Auf der Landkarte liegt es links von Rougemont.', 'C’est Château-d’Œx, à l’ouest de Rougemont, au bord de la Sarine. Sur la carte, il se trouve à gauche de Rougemont.'],
     ['Château-d’Œx hat auf der Karte die Nummer 4. Zweite Ziffer: 4', 'Château-d’Œx porte le numéro 4. Deuxième chiffre : 4']
   ]},
   { k: 'C', t: 'Die Postleitzahlen', f: 'Les codes postaux', h: [
@@ -261,7 +261,7 @@ var HINTS = [
   ]},
   { k: 'D', t: 'Eure Arbeit von damals', f: 'Votre travail d’autrefois', h: [
     ['Mama in der Küche, Papa als Patrouilleur. Sucht auf allen Vorder- und Rückseiten nach Dingen aus genau diesen zwei Welten. Gewöhnliche Ski zählen nicht!', 'Maman en cuisine, Papa patrouilleur. Cherchez au recto et au verso des objets de ces deux mondes. Les skis ordinaires ne comptent pas !'],
-    ['Gesucht sind Fondue-Caquelons und Rettungsschlitten (Akjas mit Kreuz). Je 2 im Schnee der Vorderseiten, 3 weitere in den Wäldern der Landkarte.', 'Il s’agit de caquelons et de luges de sauvetage (avec une croix). 2 dans la neige de chaque recto, 3 autres dans les forêts de la carte.'],
+    ['Gesucht sind Fondue-Caquelons und Rettungsschlitten (Akjas mit Kreuz). Je 2 im Schnee der Vorderseiten, 3 weitere auf der Landkarte.', 'Il s’agit de caquelons et de luges de sauvetage (avec une croix). 2 dans la neige de chaque recto, 3 autres sur la carte.'],
     ['3 Caquelons + 4 Rettungsschlitten = 7. Vierte Ziffer: 7', '3 caquelons + 4 luges de sauvetage = 7. Quatrième chiffre : 7']
   ]},
   { k: 'E', t: 'Papas Menü', f: 'Le menu de Papa', h: [
