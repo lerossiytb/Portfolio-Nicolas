@@ -317,6 +317,8 @@ const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload(
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts
+const einrichten=new URLSearchParams(location.search).has("nicolas");
 // Tägliche Erinnerung (Push). Versand: .github/workflows/mama-sissi-rappel.yml
 {
  const SCHLUESSEL="BEwPh05_bBsUVkEeMO4RNyL5BS_36aHrNrbpWnXj8djThdNI8v05826PBVJQqMnsABK2fzQ9kBSUPWffH9ZZNpQ",B=el("rappel"),app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
@@ -336,7 +338,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
    const abo=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
    ls("rappel","1");offen();teilen(btoa(JSON.stringify(abo)));
   }catch(e){p.textContent="Ça n'a pas marché. Réessaie dans un instant."}};
- if(app&&"PushManager"in window&&"Notification"in window){
+ if(einrichten&&"PushManager"in window&&"Notification"in window){
   if(ls("rappel")!=="1"||Notification.permission!=="granted"){B.hidden=false;
    B.innerHTML='<h2>Un petit rappel le matin ?</h2><p>Si tu n\'as pas encore ouvert ta fenêtre, ton téléphone te fait signe.</p><button class="top" type="button">Oui, avec plaisir</button>';
    B.querySelector("button").onclick=an;
@@ -346,18 +348,8 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
   }
  }
 }
-// Nur am 26.12.2026: Test-Benachrichtigung direkt vom Handy (ohne GitHub)
-if(TAGE[0][0]==="2026-12-26"&&"Notification"in window&&"serviceWorker"in navigator){
- const B=document.createElement("section");B.style.cssText="margin:24px 0 0;text-align:center";
- B.innerHTML='<button class="top" type="button">Tester la notification</button><p class="note" role="status"></p>';el("rappel").after(B);
- const p=B.querySelector("p");B.querySelector("button").onclick=async()=>{
-  try{if(await Notification.requestPermission()!=="granted"){p.textContent="Les notifications sont bloquées sur ce téléphone.";return}
-   const r=await navigator.serviceWorker.ready;p.textContent="La notification arrive dans 5 secondes…";
-   setTimeout(()=>r.showNotification("Bonjour, Mama Sissi !",{body:"Ta petite fenêtre du jour t'attend.",icon:"icon-192.png",tag:"test",lang:"fr"}).then(()=>p.textContent="Notification envoyée !").catch(()=>p.textContent="Ça n'a pas marché."),5000);
-  }catch(e){p.textContent="Ça n'a pas marché."}}
-}
-// Installationshilfe: nur im Browser sichtbar, nie in der installierten App
-if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){
+// Installationshilfe: nur mit ?nicolas und nie in der installierten App
+if(einrichten&&!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){
  const B=el("inst"),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  B.hidden=false;
  B.innerHTML="<h2>Mettre le calendrier sur ce téléphone</h2>"+(ios?"<ol><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager (un carré avec une flèche).</li><li>Choisis « Sur l'écran d'accueil », puis « Ajouter ».</li></ol>":"<ol><li>Ouvre cette page dans Chrome.</li><li>Touche les trois points en haut à droite.</li><li>Choisis « Ajouter à l'écran d'accueil », puis « Installer ».</li></ol>");
