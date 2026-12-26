@@ -1,5 +1,5 @@
-// Erinnerung für Mama Sissi: Push jeden Morgen zu einer anderen Zeit zwischen 8 und 10 Uhr (Zürich),
-// falls das Türchen von heute noch zu ist.
+// Benachrichtigung für Mama Sissi: jeden Morgen genau dann, wenn das neue Türchen aufgeht (zwischen 8 und 10 Uhr, Zürich).
+// Die Minute kommt aus mamasissi/annee/uhrzeit.js, dieselbe Datei nutzt die App.
 // Secret: SISSI_PUSH_KEY (privater Schlüssel). Optional SISSI_PUSH_ABO: neuer Code vom Handy, ersetzt mama-sissi-abo.enc
 import webpush from "web-push";
 import { createDecipheriv, hkdfSync } from "node:crypto";
@@ -15,6 +15,7 @@ const lesen = () => {
 };
 const zuerich = () => Object.fromEntries(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
   .formatToParts(new Date()).map(p => [p.type, p.value]));
+const oeffnet = new Function(readFileSync(new URL("../../mamasissi/annee/uhrzeit.js", import.meta.url), "utf8") + "\nreturn oeffnet")();
 const ende = t => { console.log(t); process.exit(0); };
 
 const z = zuerich(), heute = `${z.year}-${z.month}-${z.day}`, test = TEST === "true";
@@ -25,17 +26,18 @@ if (!test) {
   if (heute < "2026-12-27" || heute > "2027-12-25") ende("Ausserhalb des Kalenders.");
   // Zwei Startzeiten (Sommer- und Winterzeit): nur die passende arbeitet
   const versatz = Math.round((Date.UTC(z.year, z.month - 1, z.day, z.hour, z.minute) - Date.now()) / 36e5);
-  if (PLAN && PLAN !== (versatz === 1 ? "17 6 * * *" : "17 5 * * *")) ende("Andere Jahreszeit, nichts zu tun.");
+  if (PLAN && !(versatz === 1 ? ["47 5 * * *", "17 6 * * *"] : ["47 4 * * *", "17 5 * * *"]).includes(PLAN)) ende("Andere Jahreszeit, nichts zu tun.");
   const min = +z.hour * 60 + +z.minute;
-  if (min > 12 * 60) ende("Zu spät gestartet, heute keine Erinnerung.");
-  // Zufällige Minute zwischen 8.00 und 9.50, bei verspätetem Start zwischen jetzt und 9.50
-  const von = Math.max(480, min), ziel = von + Math.floor(Math.random() * Math.max(1, 591 - von));
-  console.log(`Erinnerung heute um ${Math.floor(ziel / 60)}.${String(ziel % 60).padStart(2, "0")} Uhr, falls noch nicht geöffnet.`);
-  if (ziel > min) await new Promise(r => setTimeout(r, (ziel - min) * 6e4));
+  if (min > 12 * 60) ende("Zu spät gestartet, heute keine Benachrichtigung.");
+  // Startet GitHub zu spät, geht die Nachricht sofort raus
+  const ziel = oeffnet(heute);
+  console.log(`Türchen und Benachrichtigung heute um ${Math.floor(ziel / 60)}.${String(ziel % 60).padStart(2, "0")} Uhr.`);
+  if (ziel > min) await new Promise(r => setTimeout(r, (ziel - min) * 6e4 - new Date().getSeconds() * 1e3 + 5e3));
+  // Zwei Läufe pro Morgen zur Sicherheit: nur der erste sendet
   try {
-    const r = await fetch("https://abacus.jasoncameron.dev/get/nicolasrossi-ch/sissi-ouvert-" + heute);
-    if (r.ok && (await r.json()).value > 0) ende("Schon geöffnet, keine Erinnerung nötig.");
-  } catch { console.log("Zähler nicht erreichbar, Erinnerung geht trotzdem raus."); }
+    const r = await fetch("https://abacus.jasoncameron.dev/hit/nicolasrossi-ch/sissi-gesendet-" + heute, { signal: AbortSignal.timeout(15000) });
+    if (r.ok && (await r.json()).value > 1) ende("Heute schon gesendet.");
+  } catch { console.log("Zähler nicht erreichbar, Nachricht geht trotzdem raus."); }
 }
 webpush.setVapidDetails("https://nicolasrossi.ch", PUB, KEY.trim());
 const TEXTE = [
@@ -47,7 +49,7 @@ const TEXTE = [
   "La porte du jour est prête. Tu viens l'ouvrir ?",
   "J'ai mis une photo pour toi. Va vite voir !",
   "Un sourire t'attend derrière la fenêtre du jour.",
-  "Bonne journée ! N'oublie pas ta petite fenêtre.",
+  "Bonne journée ! Ta nouvelle photo est là.",
   "Une pensée pour toi ce matin. Elle est dans le calendrier."
 ];
 // Jeden Tag der nächste Text, damit nie zweimal hintereinander derselbe kommt
@@ -57,7 +59,7 @@ for (const code of ABO.trim().split(/\s+/)) {
   try {
     await webpush.sendNotification(JSON.parse(Buffer.from(code, "base64").toString()),
       JSON.stringify({ titel: "Bonjour, Mama Sissi !", text }), { TTL: 6 * 3600, urgency: "high" });
-    console.log("Erinnerung gesendet.");
+    console.log("Benachrichtigung gesendet.");
   } catch (e) { fehler++; console.log("Nicht gesendet, Status", e.statusCode || "unbekannt", "(404/410: Code auf dem Handy neu erstellen)"); }
 }
 process.exit(fehler ? 1 : 0);

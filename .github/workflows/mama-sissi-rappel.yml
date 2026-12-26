@@ -1,24 +1,36 @@
 name: Mama Sissi – Erinnerung
 
-# Schickt jeden Morgen zu einer anderen Zeit zwischen 8 und 10 Uhr eine Push-Nachricht, falls das Türchen von heute noch nicht geöffnet wurde.
+# Schickt jeden Morgen eine Push-Nachricht, wenn das neue Türchen aufgeht (jeden Tag anders, zwischen 8 und 10 Uhr).
+# Zwei Starts pro Morgen, falls GitHub einen auslässt; gesendet wird nur einmal.
 # Test: Actions → Mama Sissi – Erinnerung → Run workflow (sendet sofort).
 on:
   schedule:
-    - cron: "17 6 * * *" # Winterzeit
-    - cron: "17 5 * * *" # Sommerzeit
+    - cron: "47 5 * * *" # Winterzeit
+    - cron: "17 6 * * *"
+    - cron: "47 4 * * *" # Sommerzeit
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: write # nur für «Zeitplan wach halten»
 
 jobs:
   erinnern:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
+      # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung im Repo ab; das hier hält ihn aktiv
+      - name: Zeitplan wach halten
+        continue-on-error: true
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/mama-sissi-rappel.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github/scripts
+            mamasissi/annee
       - run: npm install --no-save --no-audit --no-fund web-push@3.6.7
         working-directory: .github/scripts
       - run: node .github/scripts/mama-sissi-rappel.mjs

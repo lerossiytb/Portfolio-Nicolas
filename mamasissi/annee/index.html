@@ -256,6 +256,7 @@ main>*{transition:opacity .7s ease}.vor main>*:not(.kopf){opacity:0!important;po
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="tage.js"></script>
 <script src="bilder.js"></script>
+<script src="uhrzeit.js"></script>
 <script>
 {
 const G=["Passe une douce journée, Mama Sissi !","Je t'embrasse fort !","Prends bien soin de toi.","Un gros câlin de Suisse !","Bonne journée, ma chère Mama Sissi.","Je pense à toi aujourd'hui.","Mille bisous !","Que ta journée soit pleine de soleil.","Tu me manques, à très vite !","Un sourire pour toi ce matin.","Bonne journée, et un bon café !","Je t'envoie plein de tendresse.","Gros bisous de nous deux !","Profite bien de ta journée.","Un petit coucou plein d'amour.","Je suis si content de t'avoir.","Bonne journée, ma Mama Sissi adorée.","Couvre-toi bien, il fait froid !","Un bisou sur chaque joue !","Tu es la meilleure, Mama Sissi.","Je t'embrasse très tendrement.","Plein d'amour pour toi aujourd'hui.","À demain pour la dernière fenêtre !","Joyeux Noël, je t'aime fort !"];
@@ -357,7 +358,9 @@ function feuerwerk(z){
 if(!new URLSearchParams(location.search).has("nicolas"))document.documentElement.classList.add("eins");
 const el=id=>document.getElementById(id),N=TAGE.length;
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const t=/^#(\d{4}-\d\d-\d\d)$/.exec(location.hash),heute=t?t[1]:iso(new Date());
+const t=/^#(\d{4}-\d\d-\d\d)$/.exec(location.hash),
+ // Stichtag: bis das neue Türchen aufgeht (zwischen 8 und 10 Uhr, siehe uhrzeit.js), gilt noch der Vortag
+ stichtag=()=>{const n=new Date();if(n.getHours()*60+n.getMinutes()<oeffnet(iso(n)))n.setDate(n.getDate()-1);return iso(n)},heute=t?t[1]:stichtag();
 // Index des letzten offenen Tages, -1 = noch nicht begonnen
 let max=-1;TAGE.forEach((d,i)=>{if(d[0]<=heute)max=i});
 const T=i=>{const[y,m,d]=TAGE[i][0].split("-").map(Number);return{y,m:m-1,d,w:new Date(y,m-1,d).getDay()}};
@@ -410,7 +413,7 @@ function monat(){
 el("avant").onclick=()=>{mo--;monat()};el("apres").onclick=()=>{mo++;monat()};
 el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.n,x=T(i);
  if(i<=max){el("note").textContent="";zu();show(i);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
- else el("note").textContent=`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${tag(x.d)} ${M[x.m]}.`});
+ else el("note").textContent=TAGE[i][0]===iso(new Date())?"Ta nouvelle photo arrive ce matin, entre 8 h et 10 h !":`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${tag(x.d)} ${M[x.m]}.`});
 // Kalenderansicht für Mama Sissi. Die Zurück-Taste des Handys führt zum Tagesfoto, nicht aus der App
 const W=document.documentElement.classList,kal=()=>W.contains("kal");
 const knopf=()=>{el("tout").textContent=kal()?"Retour à la photo":"Toutes mes photos";el("jour").hidden=kal()||akt===max};
@@ -455,11 +458,11 @@ el("intro").addEventListener("click",()=>{if(el("intro").classList.contains("off
 if(max<0){el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
 monat();if(max>=0)tuer();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
-const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
+const neu=()=>{if(!t&&!document.hidden&&stichtag()!==heute)location.reload()};
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
 // Verlässt sie die App (auch nur in den Hintergrund), beginnt beim Zurückkommen die Türchen-Animation neu, ohne Neuladen
 document.addEventListener("visibilitychange",()=>{if(max<0||!W.contains("eins"))return;
- if(document.hidden){lauf++;el("intro").hidden=true;stopp();W.add("vor")}else if(iso(new Date())===heute||t)tuer()});
+ if(document.hidden){lauf++;el("intro").hidden=true;stopp();W.add("vor")}else if(stichtag()===heute||t)tuer()});
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts
@@ -468,27 +471,23 @@ const einrichten=new URLSearchParams(location.search).has("nicolas");
 {
  const SCHLUESSEL="BEwPh05_bBsUVkEeMO4RNyL5BS_36aHrNrbpWnXj8djThdNI8v05826PBVJQqMnsABK2fzQ9kBSUPWffH9ZZNpQ",B=el("rappel"),app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
- // Nur das Handy mit aktiver Erinnerung meldet «heute geöffnet», damit andere Besuche nicht zählen
- const offen=()=>{const d=iso(new Date());if(t||document.hidden||ls("rappel")!=="1"||ls("rappel-offen")===d)return;
-  fetch("https://abacus.jasoncameron.dev/hit/nicolasrossi-ch/sissi-ouvert-"+d).then(r=>{if(r.ok)ls("rappel-offen",d)}).catch(()=>{})};
- offen();document.addEventListener("visibilitychange",offen);
  const teilen=code=>{B.hidden=false;B.innerHTML='<h2>Presque fini !</h2><p>Envoie maintenant le code à Nicolas.</p><button class="top" type="button">Envoyer à Nicolas</button>';
   B.querySelector("button").onclick=async()=>{const text="Code pour le petit rappel :\n"+code;
    try{if(navigator.share)await navigator.share({text});else location.href="https://wa.me/?text="+encodeURIComponent(text)}catch(e){return}
-   ls("rappel-envoye","1");B.innerHTML="<h2>Merci !</h2><p>Le petit rappel arrive chaque matin si tu n'as pas encore ouvert ta fenêtre.</p>"}};
+   ls("rappel-envoye","1");B.innerHTML="<h2>Merci !</h2><p>Le petit message arrive chaque matin avec ta nouvelle photo.</p>"}};
  const an=async()=>{const p=B.querySelector("p");
   try{
    if(await Notification.requestPermission()!=="granted"){p.textContent="Les notifications sont bloquées. Demande à Nicolas de t'aider.";return}
    const reg=await navigator.serviceWorker.ready,k=Uint8Array.from(atob((SCHLUESSEL+"=").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
    const abo=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
-   ls("rappel","1");offen();teilen(btoa(JSON.stringify(abo)));
+   ls("rappel","1");teilen(btoa(JSON.stringify(abo)));
   }catch(e){p.textContent="Ça n'a pas marché. Réessaie dans un instant."}};
  if(einrichten&&"PushManager"in window&&"Notification"in window){
   if(ls("rappel")!=="1"||Notification.permission!=="granted"){B.hidden=false;
-   B.innerHTML='<h2>Un petit rappel le matin ?</h2><p>Si tu n\'as pas encore ouvert ta fenêtre, ton téléphone te fait signe.</p><button class="top" type="button">Oui, avec plaisir</button>';
+   B.innerHTML='<h2>Un petit rappel le matin ?</h2><p>Chaque matin, ton téléphone te fait signe quand ta nouvelle photo arrive.</p><button class="top" type="button">Oui, avec plaisir</button>';
    B.querySelector("button").onclick=an;
   }else{B.hidden=false; // bleibt sichtbar, damit der Code jederzeit nochmals geschickt werden kann
-   B.innerHTML='<h2>Petit rappel activé</h2><p>Le matin, ton téléphone te fait signe si ta fenêtre est encore fermée.</p><button class="top" type="button">Envoyer le code à Nicolas</button>';
+   B.innerHTML='<h2>Petit rappel activé</h2><p>Chaque matin, ton téléphone te fait signe quand ta nouvelle photo arrive.</p><button class="top" type="button">Envoyer le code à Nicolas</button>';
    B.querySelector("button").onclick=an;
   }
  }
