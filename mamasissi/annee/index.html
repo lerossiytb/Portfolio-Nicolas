@@ -22,8 +22,8 @@
    COLOUR and TYPE: sapin profond, neige, rouge de Noël; Young Serif + Nunito en grand
    LAYOUT: une colonne; la fenêtre du jour en haut, les 24 portes dessous */
 :root{color-scheme:only light;
- --bg:light-dark(#14432f,#0c2a1e);--card:light-dark(#fffdf8,#f7f3ea);--ink:#1d2420;
- --snow:#f4f1ea;--red:#c8102e;--gold:#e8b84a;--door:light-dark(#1d5a40,#143d2c)}
+ --bg:#14432f;--card:#fffdf8;--ink:#1d2420;
+ --snow:#f4f1ea;--red:#c8102e;--gold:#e8b84a;--door:#1d5a40}
 *{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior:none;touch-action:manipulation}
 img{pointer-events:none;-webkit-user-drag:none}
@@ -154,7 +154,7 @@ h2,.mois h2{font-size:32px;color:#fff}
 .eins body{padding:0}
 .eins main{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .eins .sub,.eins .mois,.eins .grid,.eins .note,.eins .top,.eins #rappel,.eins #inst,.eins footer,.eins .ph-hint{display:none!important}
-.eins .kopf{flex:none;margin:0;padding:12px}.eins h1{margin:0;font-size:clamp(26px,8vw,46px);white-space:nowrap}
+.eins .kopf{flex:none;margin:0;padding:12px 18px}.eins h1{margin:0;font-size:clamp(26px,8vw,46px);white-space:nowrap}
 .eins .today{flex:1;min-height:0;display:flex;flex-direction:column}
 .eins .today .ph{flex:1;min-height:0;position:relative;overflow:hidden}
 .eins .ph::before{content:"";position:absolute;inset:-30px;background:var(--foto) center/cover;filter:blur(22px) brightness(.75)}
@@ -169,7 +169,7 @@ h2,.mois h2{font-size:32px;color:#fff}
 
 /* Eine Textfarbe für alles: fast schwarz auf hellem Grund */
 .kopf,.kopf h1,.date,.msg,.greet,.q b,.q p,.q small,#rappel h2,#inst h2{color:#161616!important}
-.today,.kopf{background:#fffdf8}
+.today,.kopf,#rappel,#inst{background:#fffdf8!important}
 #intro p{color:#fff;font-size:clamp(28px,8.4vw,46px);white-space:nowrap;text-shadow:0 2px 10px #000}#intro .jour{color:#fff}
 </style>
 </head>
@@ -301,7 +301,9 @@ let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
 // Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto behält mindestens 44 % der Höhe (sonntags mit Frage 30 %)
 function passen(){
- const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins")||!x)return;
+ const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins"))return;
+ const H=el("hallo");for(let g=46;g>16;g--){H.style.fontSize=g+"px";if(H.scrollWidth<=H.clientWidth)break}
+ if(!x)return;
  const platz=B.clientHeight-innerHeight*(x.querySelector(".q")?.3:.44);
  for(let f=1.3;f>.6;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)break}
 }
