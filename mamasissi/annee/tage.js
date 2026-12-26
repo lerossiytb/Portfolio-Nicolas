@@ -1,6 +1,6 @@
 // [Datum, Foto in photos/, Text, Sonntagsfrage]
 const TAGE=[
-["2026-12-27", "040", "Bonjour Mama Sissi ! Voici ton nouveau calendrier : une petite fenêtre pour chaque jour, pendant toute une année. Et le dimanche, il y a une petite question.", "Dans quelle maison as-tu grandi ? Comment était-elle ?"],
+["2026-12-27", "040", "Voici ton nouveau calendrier. Chaque jour, une photo t'attend ici !", "Dans quelle maison as-tu grandi ? Comment était-elle ?"],
 ["2026-12-28", "041", "Entre Noël et le Nouvel An, on a le droit de ne rien faire du tout."],
 ["2026-12-29", "039", "S'il reste des chocolats, c'est le moment idéal."],
 ["2026-12-30", "042", "Encore deux petits jours et une nouvelle année commence."],

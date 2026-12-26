@@ -148,6 +148,24 @@ h2,.mois h2{font-size:32px;color:#fff}
 #rappel h2,#inst h2{font-size:30px;color:var(--akz)}
 #full span{font-size:24px}footer{font-size:24px;opacity:1}
 #intro p{font-size:clamp(34px,9vw,46px);color:#ffe6a3}#intro .jour{font-size:clamp(34px,9.5vw,44px);color:#ffe6a3}
+
+/* Ansicht für Mama Sissi: ein Bildschirm, nur Gruss, Foto und Text */
+.eins,.eins body{height:100%;overflow:hidden}
+.eins body{padding:0}
+.eins main{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.eins .sub,.eins .mois,.eins .grid,.eins .note,.eins .top,.eins #rappel,.eins #inst,.eins footer,.eins .ph-hint{display:none!important}
+.eins .kopf{flex:none;margin:0;padding:12px}.eins h1{margin:0;font-size:clamp(26px,8vw,46px);white-space:nowrap}
+.eins .today{flex:1;min-height:0;display:flex;flex-direction:column}
+.eins .today .ph{flex:1;min-height:0;position:relative;overflow:hidden}
+.eins .ph::before{content:"";position:absolute;inset:-30px;background:var(--foto) center/cover;filter:blur(22px) brightness(.75)}
+.eins .ph>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.eins .today .txt{flex:none;max-height:72%;overflow:hidden auto;padding:16px 18px}
+.eins .date{font-size:calc(31px*var(--f,1));line-height:1.1;margin:0 0 8px}
+.eins .msg{font-size:calc(28px*var(--f,1))!important;line-height:1.3}
+.eins .txt>.greet{font-size:calc(27px*var(--f,1));line-height:1.2;margin-top:12px}
+.eins .q~.greet{display:none}.eins .q~.gruss{margin-top:10px}.eins .gruss{margin-top:0}.eins .gruss .greet{font-size:calc(27px*var(--f,1));line-height:1.2}
+.eins .zier{width:52px;height:52px;margin:-6px 0}.eins .zier svg{width:38px;height:38px;margin:7px}
+.eins .q{margin-top:12px;padding:12px 14px}.eins .q b{font-size:calc(23px*var(--f,1));margin-bottom:4px}.eins .q p{font-size:calc(28px*var(--f,1));line-height:1.2}.eins .q small{font-size:calc(22px*var(--f,1));margin-top:6px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -265,6 +283,7 @@ function feuerwerk(z){
  const ende=()=>{c.style.visibility="hidden";D.classList.remove("an");setTimeout(()=>{an=false;D.remove()},900)},t=setTimeout(()=>stopp(),8800);
  stopp=()=>{clearTimeout(t);ende();stopp=()=>{}};D.onclick=()=>stopp();
 }
+if(!new URLSearchParams(location.search).has("nicolas"))document.documentElement.classList.add("eins");
 const el=id=>document.getElementById(id),N=TAGE.length;
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const t=/^#(\d{4}-\d\d-\d\d)$/.exec(location.hash),heute=t?t[1]:iso(new Date());
@@ -275,14 +294,21 @@ const tag=d=>(d===1?"1er":d);
 const monate=[...new Set(TAGE.map(d=>d[0].slice(0,7)))];
 let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+// Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto behält mindestens 44 % der Höhe (sonntags mit Frage 30 %)
+function passen(){
+ const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins")||!x)return;
+ const platz=B.clientHeight-innerHeight*(x.querySelector(".q")?.3:.44);
+ for(let f=1.3;f>.6;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)break}
+}
+addEventListener("resize",passen);if(document.fonts)document.fonts.ready.then(passen);
 function show(i){
  akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
  theme(x.m,x.d);if(!el("intro"))effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
- B.innerHTML=`<div class="ph" data-img="${img}"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
+ B.innerHTML=`<div class="ph" data-img="${img}" style="--foto:url(photos/${img}.jpg)"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
   `<p class="greet">${G[i%G.length]}</p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
- mark();
+ mark();passen();
 }
 function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
 function farbe(n,m){n.style.setProperty("--m1",F[m][0]);n.style.setProperty("--m2",F[m][1])}
