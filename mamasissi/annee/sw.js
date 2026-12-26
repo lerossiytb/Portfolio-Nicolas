@@ -1,7 +1,12 @@
 // Seite und Texte: zuerst frisch aus dem Netz, sonst gespeicherte Version. Fotos und Schriften: zuerst gespeichert.
-const C="mamasissi-annee-10",S=["./","tage.js","manifest.webmanifest","icon-192.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("mamasissi-annee-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const C="mamasissi-annee-11",S=["./","tage.js","manifest.webmanifest","icon-192.png"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S.map(x=>new Request(x,{cache:"reload"})))).then(()=>self.skipWaiting())));
+// Neue Version: alte Kopien löschen und die offene App gleich selbst neu laden
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+ const alt=(await caches.keys()).filter(x=>x.startsWith("mamasissi-annee-")&&x!==C);
+ await Promise.all(alt.map(x=>caches.delete(x)));await self.clients.claim();
+ if(alt.length)self.clients.matchAll({type:"window"}).then(w=>w.forEach(c=>c.navigate(c.url).catch(()=>{})));
+})()));
 self.addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
  const u=new URL(r.url),fest=/\/(photos|blumen)\//.test(u.pathname)||/fonts\.(googleapis|gstatic)\.com$/.test(u.host);
@@ -9,7 +14,7 @@ self.addEventListener("fetch",e=>{
  e.respondWith(caches.open(C).then(async c=>{
   const alt=await c.match(r,{ignoreSearch:!fest});
   if(fest&&alt)return alt;
-  const netz=fetch(r).then(x=>{if(x.ok||x.type==="opaque")c.put(r,x.clone());return x});
+  const netz=(fest?fetch(r):fetch(r.url,{cache:"no-cache"})).then(x=>{if(x.ok||x.type==="opaque")c.put(r,x.clone());return x});
   if(!alt)return netz;
   netz.catch(()=>{});
   return Promise.race([netz.catch(()=>alt),new Promise(z=>setTimeout(()=>z(alt),3000))]);
