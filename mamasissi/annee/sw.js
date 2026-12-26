@@ -1,5 +1,5 @@
 // Seite und Texte: zuerst frisch aus dem Netz, sonst gespeicherte Version. Fotos und Schriften: zuerst gespeichert.
-const C="mamasissi-annee-19",S=["./","tage.js","bilder.js","uhrzeit.js","manifest.webmanifest","icon-192.png"];
+const C="mamasissi-annee-20",S=["./","tage.js","bilder.js","uhrzeit.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S.map(x=>new Request(x,{cache:"reload"})))).then(()=>self.skipWaiting())));
 // Neue Version: alte Kopien löschen und die offene App gleich selbst neu laden
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
@@ -22,6 +22,6 @@ self.addEventListener("fetch",e=>{
 });
 // Tägliche Erinnerung
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(x){}
- e.waitUntil(self.registration.showNotification(d.titel||"Bonjour, Mama Sissi !",{body:d.text||"Ta petite fenêtre du jour t'attend.",icon:"icon-192.png",tag:"rappel",lang:"fr"}))});
+ e.waitUntil(self.registration.showNotification(d.titel||"Bonjour, Mama Sissi !",{body:d.text||"Ta petite fenêtre du jour t'attend.",icon:"icon-192.png",tag:"rappel",renotify:true,vibrate:[200,100,200],lang:"fr"}))});
 self.addEventListener("notificationclick",e=>{e.notification.close();
  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(w=>{const f=w.find(x=>x.url.startsWith(self.registration.scope));return f?f.focus():clients.openWindow("./")}))});
