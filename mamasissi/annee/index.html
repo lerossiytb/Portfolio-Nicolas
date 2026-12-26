@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de Mama Sissi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Mama Sissi">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14432f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, simple, chaleureux – une lettre de petit-fils
+   IDEA: le calendrier de l'Avent continue toute l'année, un mois à la fois
+   PICTURE: la photo du jour, très grande, sous un titre court
+   COLOUR and TYPE: sapin profond, neige, rouge de Noël; Young Serif + Nunito en grand
+   LAYOUT: une colonne; la fenêtre du jour en haut, les 24 portes dessous */
+:root{color-scheme:light dark;
+ --bg:light-dark(#14432f,#0c2a1e);--card:light-dark(#fffdf8,#f7f3ea);--ink:#1d2420;
+ --snow:#f4f1ea;--red:#c8102e;--gold:#e8b84a;--door:light-dark(#1d5a40,#143d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;touch-action:manipulation}
+img{pointer-events:none;-webkit-user-drag:none}
+body{margin:0;background:var(--bg);color:var(--snow);font:20px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 12% 8%,#ffffff14 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff10 0 2px,transparent 3px);background-size:90px 110px,130px 150px}
+main{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 60px}
+h1{font:400 clamp(30px,7vw,46px)/1.05 "Young Serif",Georgia,serif;margin:0 0 6px;text-align:center;text-wrap:balance}
+.sub{text-align:center;margin:0 0 24px;font-size:19px;opacity:.9}
+.today{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #0006;animation:pop .6s ease-out}
+.today .ph{background:#0d1f17;display:flex;justify-content:center}
+.today img{display:block;width:100%;max-height:72vh;object-fit:contain}
+.today .txt{padding:22px 24px 26px}
+.date{font:400 30px/1.1 "Young Serif",Georgia,serif;color:var(--red);margin:0 0 10px}
+.msg{font-size:23px;line-height:1.45;margin:0}
+.greet{margin:18px 0 0;font:400 24px/1.35 "Young Serif",Georgia,serif;color:#1d5a40}
+.big{padding:56px 24px;text-align:center;font:400 clamp(40px,12vw,72px)/1 "Young Serif",Georgia,serif;color:var(--red);background:linear-gradient(#fff4f0,#ffe3dc)}
+h2{font:400 26px/1.2 "Young Serif",Georgia,serif;text-align:center;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid button{aspect-ratio:1;border-radius:14px;border:3px solid var(--gold);background:var(--door);color:var(--snow);
+ font:400 clamp(26px,7vw,38px)/1 "Young Serif",Georgia,serif;cursor:pointer;position:relative;padding:0;overflow:hidden}
+.grid button.open{background:var(--snow) center/cover no-repeat;color:#fff;text-shadow:0 2px 6px #000c;border-color:var(--snow)}
+.grid button.now{outline:5px solid var(--red);outline-offset:3px}
+.grid button.lock{opacity:.55;border-style:dashed}
+.grid button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.note{min-height:34px;text-align:center;margin:14px 0 0;font-size:20px;font-weight:700;color:var(--gold)}
+.top{display:block;margin:30px auto 0;font:800 20px Nunito,sans-serif;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 26px;min-height:54px;cursor:pointer}
+footer{text-align:center;margin-top:40px;opacity:.8;font-size:18px}
+.today .ph{cursor:zoom-in}
+.ph-hint{display:block;text-align:center;font-size:17px;color:#fff;background:#0d1f17;padding:4px 0 10px}
+#full{position:fixed;inset:0;background:#000;z-index:9;display:none;align-items:center;justify-content:center;overflow:auto}
+#full.on{display:flex}
+#full img{max-width:100%;max-height:100%;object-fit:contain}
+#full span{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--snow);color:#14432f;font:800 20px Nunito,sans-serif;padding:12px 22px;border-radius:999px}
+#intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a1a10,#0d0805);perspective:1600px;transition:opacity 1.4s}
+#intro[hidden]{display:none}
+#intro .frame{position:relative;width:min(78vw,420px);aspect-ratio:3/4.4;border-radius:14px;background:#120b06;box-shadow:0 0 0 10px #b8892d,0 0 0 13px #f3d27a,0 30px 70px #000c}
+#intro .glow{position:absolute;inset:0;border-radius:10px;background:radial-gradient(circle,#fff6d8,#e8b84a 60%,#8a5a12);opacity:.9}
+#intro .door{position:absolute;inset:0;border-radius:10px;transform-origin:left center;transform-style:preserve-3d;
+ background:linear-gradient(135deg,#1f6b4a,#123f2c 70%);box-shadow:inset 0 0 0 8px #0d2e20,inset 0 0 0 11px #d9a83e,inset 0 0 40px #0008;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform 2.6s cubic-bezier(.5,0,.2,1)}
+#intro .num{font:400 clamp(110px,34vw,190px)/1 "Young Serif",Georgia,serif;
+ background:linear-gradient(180deg,#fff3c4,#f0c75a 45%,#b07d1f 70%,#f6dc8c);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 #5a3a08) drop-shadow(0 8px 18px #0009)}
+#intro .knob{position:absolute;right:22px;top:50%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1b8,#c8952e 60%,#6e4710);box-shadow:0 2px 4px #0008}
+#intro .star{color:#f3d27a;font-size:22px;letter-spacing:10px}
+#intro p{position:absolute;top:max(5vh,20px);left:0;right:0;text-align:center;margin:0;padding:0 16px;font:400 clamp(26px,7vw,40px)/1.15 "Young Serif",Georgia,serif;color:#f3d27a;transition:opacity 1s}
+#intro.wiggle .door{animation:klemm .9s ease-in-out}
+@keyframes klemm{0%,100%{transform:rotateY(0)}20%{transform:rotateY(-7deg)}40%{transform:rotateY(-2deg)}60%{transform:rotateY(-9deg)}80%{transform:rotateY(-1deg)}}
+#intro.go .door{transform:rotateY(-112deg)}
+#intro.go p{opacity:0}
+#intro.end{opacity:0}
+@media(prefers-reduced-motion:reduce){#intro .door{transition-duration:1.2s}#intro.wiggle .door{animation:none}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.today{animation:none}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.msg{font-size:21px}}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background-color:var(--bg)}
+#intro .door,.grid button:not(.open){background:linear-gradient(135deg,var(--m1),var(--m2) 70%)}
+#intro .jour{font:400 clamp(24px,7vw,32px)/1.1 "Young Serif",Georgia,serif;color:#f3d27a}
+.today .ph{min-height:200px}
+.q{margin:20px 0 0;padding:18px 20px 20px;border-radius:16px;background:#fdf0cf;border:3px solid var(--gold)}
+.q b{display:block;font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--red);margin-bottom:8px}
+.q p{margin:0;font-size:25px;line-height:1.35;font-weight:700}
+.q small{display:block;margin-top:12px;font-size:19px;line-height:1.35}
+.mois{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;margin:44px 0 16px}
+.mois h2{margin:0}
+.mois button{height:64px;border-radius:50%;border:3px solid var(--gold);background:none;color:var(--gold);font:400 34px/1 "Young Serif",Georgia,serif;cursor:pointer;padding:0 0 4px}
+.mois button:disabled{visibility:hidden}
+.mois button:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.grid button.dim:not(.now){border-color:var(--red)}
+#inst{margin:44px 0 0;padding:20px;border:3px dashed var(--gold);border-radius:18px;font-size:19px}
+#inst h2{margin:0 0 10px;font-size:23px}#inst ol{margin:0;padding-left:24px}#inst button{margin:6px auto 0}
+</style>
+</head>
+<body>
+<main>
+ <h1 id="hallo">Bonjour, Mama Sissi !</h1>
+ <p class="sub">Chaque jour, une petite fenêtre s'ouvre pour toi.</p>
+ <section class="today" id="today" aria-live="polite"></section>
+ <div class="mois"><button type="button" id="avant" aria-label="Mois précédent">‹</button><h2 id="mois"></h2><button type="button" id="apres" aria-label="Mois suivant">›</button></div>
+ <div class="grid" id="grid"></div>
+ <p class="note" id="note"></p>
+ <button class="top" id="top" type="button">Revenir à aujourd'hui</button>
+ <section id="inst" hidden></section>
+ <footer>Avec tout mon amour, Nicolas</footer>
+</main>
+<div id="intro" hidden><p>Bonjour, Mama Sissi !</p><div class="frame"><div class="glow"></div><div class="door"><span class="star">✦ ✦ ✦</span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star">✦ ✦ ✦</span><span class="knob"></span></div></div></div>
+<div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
+<script src="tage.js"></script>
+<script>
+{
+const G=["Passe une douce journée, Mama Sissi !","Je t'embrasse fort !","Prends bien soin de toi.","Un gros câlin de Suisse !","Bonne journée, ma chère Mama Sissi.","Je pense à toi aujourd'hui.","Mille bisous !","Que ta journée soit pleine de soleil.","Tu me manques, à très vite !","Un sourire pour toi ce matin.","Bonne journée, et un bon café !","Je t'envoie plein de tendresse.","Gros bisous de nous deux !","Profite bien de ta journée.","Un petit coucou plein d'amour.","Je suis si content de t'avoir.","Bonne journée, ma Mama Sissi adorée.","Couvre-toi bien, il fait froid !","Un bisou sur chaque joue !","Tu es la meilleure, Mama Sissi.","Je t'embrasse très tendrement.","Plein d'amour pour toi aujourd'hui.","À demain pour la dernière fenêtre !","Joyeux Noël, je t'aime fort !"];
+G[17]="Bonne journée et gros câlin !";G[22]="À demain, Mama Sissi !";G[23]="Je t'aime fort !";
+const M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+// Türfarbe pro Monat
+const F=[["#2f5f86","#17364f"],["#8a3350","#521a2e"],["#4f7d3a","#2a4a1e"],["#3f8a6d","#1d5241"],["#a34a6b","#62263d"],["#b0573a","#6d2f1c"],["#1f7486","#0e4350"],["#a8681c","#663c0b"],["#7a4a2b","#452716"],["#a3481f","#602609"],["#5a4a78","#322747"],["#1f6b4a","#123f2c"]];
+const el=id=>document.getElementById(id),N=TAGE.length;
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const t=/^#(\d{4}-\d\d-\d\d)$/.exec(location.hash),heute=t?t[1]:iso(new Date());
+// Index des letzten offenen Tages, -1 = noch nicht begonnen
+let max=-1;TAGE.forEach((d,i)=>{if(d[0]<=heute)max=i});
+const T=i=>{const[y,m,d]=TAGE[i][0].split("-").map(Number);return{y,m:m-1,d,w:new Date(y,m-1,d).getDay()}};
+const tag=d=>(d===1?"1er":d);
+const monate=[...new Set(TAGE.map(d=>d[0].slice(0,7)))];
+let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
+["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+function show(i){
+ akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
+ B.style.animation="none";void B.offsetWidth;B.style.animation="";
+ B.innerHTML=`<div class="ph" data-img="${img}"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
+  <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
+  (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
+  `<p class="greet">${G[i%G.length]}<br>Nicolas</p></div>`;
+ mark();
+}
+function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
+function farbe(n,m){n.style.setProperty("--m1",F[m][0]);n.style.setProperty("--m2",F[m][1])}
+function monat(){
+ const k=monate[mo],[y,m]=k.split("-").map(Number);
+ el("mois").textContent=M[m-1][0].toUpperCase()+M[m-1].slice(1)+" "+y;
+ el("avant").disabled=mo===0;el("apres").disabled=mo===monate.length-1;el("note").textContent="";
+ farbe(el("grid"),m-1);
+ el("grid").innerHTML=TAGE.map((d,i)=>{if(!d[0].startsWith(k))return"";const x=T(i),o=i<=max;
+  return `<button type="button" data-n="${i}" class="${o?"open":"lock"}${d[3]?" dim":""}" ${o?`style="background-image:url(photos/${d[1]}-t.jpg)"`:""} aria-label="${tag(x.d)} ${M[x.m]}">${x.d}</button>`}).join("");
+ mark();
+}
+el("avant").onclick=()=>{mo--;monat()};el("apres").onclick=()=>{mo++;monat()};
+el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.n,x=T(i);
+ if(i<=max){el("note").textContent="";show(i);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
+ else el("note").textContent=`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${tag(x.d)} ${M[x.m]}.`});
+el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(max);el("today").scrollIntoView({behavior:"smooth"})};
+el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="photos/"+p.dataset.img+".jpg";el("full").classList.add("on")});
+el("full").addEventListener("click",()=>el("full").classList.remove("on"));
+if(max>=0){
+ const I=el("intro"),x=T(max);farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];I.hidden=false;
+ setTimeout(()=>I.classList.add("wiggle"),1900);
+ setTimeout(()=>{I.classList.remove("wiggle");I.classList.add("go")},3000);
+ setTimeout(()=>I.classList.add("end"),5300);
+ setTimeout(()=>I.remove(),6800);
+ show(max);
+}else{el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 26 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
+monat();
+// App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
+const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
+document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
+addEventListener("hashchange",()=>location.reload());
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Installationshilfe: nur im Browser sichtbar, nie in der installierten App
+if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){
+ const B=el("inst"),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ B.hidden=false;
+ B.innerHTML="<h2>Mettre le calendrier sur ce téléphone</h2>"+(ios?"<ol><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager (un carré avec une flèche).</li><li>Choisis « Sur l'écran d'accueil », puis « Ajouter ».</li></ol>":"<ol><li>Ouvre cette page dans Chrome.</li><li>Touche les trois points en haut à droite.</li><li>Choisis « Ajouter à l'écran d'accueil », puis « Installer ».</li></ol>");
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();B.innerHTML='<h2>Mettre le calendrier sur ce téléphone</h2><button class="top" type="button">Installer</button>';B.querySelector("button").onclick=()=>e.prompt()});
+ addEventListener("appinstalled",()=>B.hidden=true);
+}
+}
+</script>
+</body>
+</html>
