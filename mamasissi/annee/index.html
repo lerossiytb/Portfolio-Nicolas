@@ -193,6 +193,22 @@ h2,.mois h2{font-size:32px;color:#fff}
 .eins .txt.lang>.greet{display:none}
 .eins .mois{grid-template-columns:58px 1fr 58px}.eins .mois button{height:58px}.eins .mois h2{font-size:clamp(24px,7vw,32px);white-space:nowrap}
 .grid button.lock.dim:not(.now){border:3px dashed #16161666}
+
+/* Foto gross, Knopf unten im Foto, Text kompakt */
+.eins main{gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+.eins:not(.kal) .kopf{padding:7px 14px;border-radius:18px}
+.eins .today{gap:8px}
+.eins .today .ph{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.eins .rahmen{position:relative;width:100%;height:100%;flex:none}
+.eins .rahmen>img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 40%;border-radius:18px;border:4px solid #fff;box-shadow:0 8px 24px #0007}
+.eins .rahmen .wahl{position:absolute;left:14px;right:14px;bottom:14px}
+.eins .ph>.wahl{width:100%}
+.ph .wahl button{min-height:54px;font-size:22px}
+.eins .today .txt{padding:10px 16px 12px;max-height:none}
+.eins .date{margin:0 0 3px;font-size:calc(29px*var(--f,1))}.eins .msg{line-height:1.27}
+.eins .txt>.greet{margin-top:5px}.eins .gruss{display:none}.sig{display:none}.eins .sig{display:inline;white-space:nowrap}
+.eins .txt.lang>.greet,.eins .q~.greet{display:block!important}.eins .txt.lang .g,.eins .q~.greet .g{display:none}
+.eins .q{margin-top:6px;padding:8px 12px 10px}.eins .q b{font-size:calc(22px*var(--f,1));margin-bottom:2px}.eins .q p{font-size:calc(27px*var(--f,1))}.eins .q small{display:none}
 </style>
 </head>
 <body>
@@ -204,7 +220,7 @@ h2,.mois h2{font-size:32px;color:#fff}
  <div class="mois"><button type="button" id="avant" aria-label="Mois précédent">‹</button><h2 id="mois"></h2><button type="button" id="apres" aria-label="Mois suivant">›</button></div>
  <div class="grid" id="grid"></div>
  <p class="note" id="note"></p>
- <nav class="wahl"><button type="button" id="jour" hidden>Aujourd'hui</button><button type="button" id="tout">Toutes mes photos</button></nav>
+ <nav class="wahl" id="wahl"><button type="button" id="jour" hidden>Aujourd'hui</button><button type="button" id="tout">Toutes mes photos</button></nav>
  <button class="top" id="top" type="button">Revenir à aujourd'hui</button>
  <section id="rappel" hidden></section>
  <section id="inst" hidden></section>
@@ -323,25 +339,34 @@ const tag=d=>(d===1?"1er":d);
 const monate=[...new Set(TAGE.map(d=>d[0].slice(0,7)))];
 let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
-// Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto behält wenn möglich 42 %, bei langen Texten weniger
+// Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto ist das Wichtigste und bekommt so viel Platz wie möglich
 function passen(){
  const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins"))return;
  const H=el("hallo");for(let g=46;g>16;g--){H.style.fontSize=g+"px";if(H.scrollWidth<=H.clientWidth)break}
  if(!x)return;
- // Zuerst viel Platz fürs Foto; reicht es nicht für grosse Schrift, bekommt der Text mehr und der Gruss fällt weg
- x.classList.remove("lang");
- for(const[anteil,min,kurz]of[[.42,1],[.34,.96],[.28,.96],[.28,.96,1],[.22,.5,1]]){x.classList.toggle("lang",!!kurz);const platz=B.clientHeight-12-innerHeight*anteil;
-  for(let f=1.3;f>=min;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)return}}
+ // Foto zuerst: bis 64 % der Höhe; reicht es für den Text nicht, fällt der Gruss weg, dann wird das Foto kleiner
+ for(const[anteil,min,kurz]of[[.64,.82],[.57,.82],[.5,.82,1],[.42,.82,1],[.32,.82,1],[.2,.5,1]]){x.classList.toggle("lang",!!kurz);const platz=B.clientHeight-8-innerHeight*anteil;
+  for(let f=.98;f>=min;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)return rahmen()}}
+ rahmen();
+}
+// Fotorahmen: so breit wie möglich, höchstens 15 % Rand abgeschnitten (Antippen zeigt das ganze Foto). Knopf im Foto, bei Querformat darunter
+function rahmen(){
+ const p=document.querySelector(".eins .ph"),R=p&&p.querySelector(".rahmen"),n=el("wahl");if(!p)return;
+ if(document.documentElement.classList.contains("kal")){el("top").before(n);return}
+ const b=R.querySelector("img"),W=p.clientWidth,H=p.clientHeight;let w=W,v=H;
+ if(b&&b.naturalWidth){const q=b.naturalWidth/b.naturalHeight;w=Math.min(W,H*q/.85);v=Math.min(H,W/q/.85)}
+ const unter=v<H-62;R.style.width=w+"px";R.style.height=v+"px";(unter?p:R).append(n);
 }
 addEventListener("resize",passen);if(document.fonts)document.fonts.ready.then(passen);
 const datei=n=>/^\d/.test(n)?"photos/"+n+".jpg":"../img/"+n+".jpg"; // Buchstaben = Fotos aus dem Adventskalender
 function show(i){
  akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
  theme(x.m,x.d);if(!el("intro"))effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
- B.innerHTML=`<div class="ph" data-img="${img||""}">${img?`<img src="${datei(img)}" alt="">`:""}</div><span class="ph-hint">Touche la photo pour l'agrandir</span>
+ el("top").before(el("wahl"));B.innerHTML=`<div class="ph" data-img="${img||""}"><div class="rahmen">${img?`<img src="${datei(img)}" alt="">`:""}</div></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
-  `<p class="greet">${G[i%G.length]}</p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
+  `<p class="greet"><span class="g">${G[i%G.length]} </span><span class="sig">Nicolas</span></p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
+ const b=B.querySelector(".rahmen img");if(b)b.onload=rahmen;
  mark();el("jour").hidden=i===max;passen();
 }
 function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
@@ -363,13 +388,13 @@ el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 // Kalenderansicht für Mama Sissi. Die Zurück-Taste des Handys führt zum Tagesfoto, nicht aus der App
 const W=document.documentElement.classList,kal=()=>W.contains("kal");
 const knopf=()=>{el("tout").textContent=kal()?"Retour à la photo":"Toutes mes photos";el("jour").hidden=kal()||akt===max};
-const zu=()=>{if(kal()){W.remove("kal");knopf();if(history.state==="kal")history.back()}};
-const auf=()=>{stopp();mo=monate.indexOf(TAGE[Math.max(0,akt)][0].slice(0,7));W.add("kal");monat();knopf();history.pushState("kal","")};
+const zu=()=>{if(kal()){W.remove("kal");rahmen();knopf();if(history.state==="kal")history.back()}};
+const auf=()=>{stopp();mo=monate.indexOf(TAGE[Math.max(0,akt)][0].slice(0,7));W.add("kal");rahmen();monat();knopf();history.pushState("kal","")};
 if(history.state)history.replaceState(null,"");
-addEventListener("popstate",()=>{if(kal()){W.remove("kal");knopf();if(akt>=0)show(akt)}});
+addEventListener("popstate",()=>{if(kal()){W.remove("kal");rahmen();knopf();if(akt>=0)show(akt)}});
 el("tout").onclick=()=>{if(kal()){zu();if(akt>=0)show(akt)}else auf()};el("jour").onclick=()=>show(max);
 el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(max);el("today").scrollIntoView({behavior:"smooth"})};
-el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img)return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
+el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img||e.target.closest(".wahl"))return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 if(max>=0){
  const I=el("intro"),x=T(max);farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];I.hidden=false;
@@ -383,6 +408,8 @@ monat();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
 const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
+// Kommt sie nach über einer Minute zurück, beginnt die App wieder mit dem Türchen von heute
+let weg=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)weg=Date.now();else if(!t&&weg&&Date.now()-weg>60000&&W.contains("eins"))location.reload()});
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(g=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});
 // Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts
