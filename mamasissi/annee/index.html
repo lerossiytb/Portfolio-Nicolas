@@ -209,7 +209,29 @@ h2,.mois h2{font-size:32px;color:#fff}
 .eins .txt>.greet{margin-top:5px}.eins .gruss{display:none}.sig{display:none}.eins .sig{display:inline;white-space:nowrap}
 .eins .txt.lang>.greet,.eins .q~.greet{display:block!important}.eins .txt.lang .g,.eins .q~.greet .g{display:none}
 .eins .q{margin-top:6px;padding:8px 12px 10px}.eins .q b{font-size:calc(22px*var(--f,1));margin-bottom:2px}.eins .q p{font-size:calc(27px*var(--f,1))}.eins .q small{display:none}
-#vorhang{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,var(--i1),var(--i2))}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.eins .wahl button{min-height:50px;font-size:clamp(19px,6.200vw,24px);white-space:nowrap;padding:6px 8px;border-radius:16px}
+/* Türchen und Übergang: nur Deckkraft und Drehung, damit es auch auf einfachen Handys ruhig läuft */
+main>*{transition:opacity .7s ease}.vor main>*:not(.kopf){opacity:0!important;pointer-events:none;transition:none}
+.eins .today,.today{animation:sanft .5s ease both}@keyframes sanft{from{opacity:0}to{opacity:1}}.vor .today{animation:none}
+#intro{background:none;transition:opacity .7s ease;padding-top:52px;perspective:1500px}
+#intro .frame{width:min(74vw,46vh,420px);aspect-ratio:3/4.3;background:#fffdf8;box-shadow:0 0 0 7px #fffdf8,0 16px 44px #0008;border-radius:16px}
+#intro .glow{background:#f3e3b8 center/cover no-repeat;opacity:1;border-radius:12px}
+#intro .door{border-radius:12px;transition:transform 1.9s cubic-bezier(.45,.05,.2,1);will-change:transform;backface-visibility:visible;box-shadow:inset 0 0 0 4px #ffffff40,inset 0 0 0 12px #0000001f}
+#intro.go .door{transform:rotateY(-108deg)}
+#intro .num{filter:none;background:none;color:#fff;-webkit-text-fill-color:#fff;font-size:min(32vw,150px)}#intro .star{color:#fff}
+#deko i{will-change:transform}#deko img,.star img{filter:none}
+@keyframes fall{to{transform:translate3d(30px,115vh,0) rotate(160deg)}}
+
+.eins #intro{padding:0}.eins #intro .frame{background:none;border-radius:18px;box-shadow:0 8px 24px #0007;animation:sanft .5s ease both}
+.eins #intro .glow{border:4px solid #fff;border-radius:18px;background-position:50% 40%;background-origin:padding-box}.eins #intro .door{inset:4px;border-radius:14px;gap:calc(var(--d)*.02)}
+.eins #intro .num{font-size:calc(var(--d)*.5)}.eins #intro .jour{font-size:calc(var(--d)*.145)}.eins #intro .star i{width:calc(var(--d)*.14);height:calc(var(--d)*.14)}.eins #intro .star svg{width:80%;height:80%;margin:10%}
+#intro .door{transition:transform 1.9s cubic-bezier(.45,.05,.2,1),opacity .5s ease 1.3s}#intro.go .door{opacity:0}
+#intro.end{transition:opacity .35s ease .7s}
+.eins #intro .num{font-size:calc(var(--d)*.44);line-height:1.12}#intro .knob{right:12px;width:15px;height:15px}
+.eins .q b,.eins .q~.greet{display:none!important}
+.eins .mois h2{font-size:clamp(18px,5.900vw,32px)}
 </style>
 </head>
 <body>
@@ -227,7 +249,7 @@ h2,.mois h2{font-size:32px;color:#fff}
  <section id="inst" hidden></section>
  <footer>Avec tout mon amour, Nicolas</footer>
 </main>
-<div id="intro" hidden><div id="schweb"></div><p>Bonjour, Mama Sissi !</p><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
+<div id="intro" hidden aria-hidden="true"><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="tage.js"></script>
 <script src="bilder.js"></script>
@@ -297,15 +319,15 @@ function theme(m,d){
  const z=welt(m,d),n=m+"|"+(z.fx?d:"");if(n===jetzt)return;jetzt=n;const w=document.documentElement.style;
  w.setProperty("--bg",z.b[1]);w.setProperty("--bg2",z.b[0]);w.setProperty("--red",z.red);w.setProperty("--akz",z.akz);w.setProperty("--i1",z.i[0]);w.setProperty("--i2",z.i[1]);
  document.querySelector('meta[name="theme-color"]').content=z.fx==="feuer"?"#0a1238":HIMMEL[m];
- const fall=Array.from({length:18},(_,i)=>{const g=(foto(z,i)?36:18)+i*7%20,t=14+i*5%12;
+ const fall=Array.from({length:11},(_,i)=>{const g=(foto(z,i)?36:18)+i*7%20,t=18+i*5%12;
   return `<i style="left:${(i*37+2)%96}%;width:${g}px;height:${g}px;opacity:${foto(z,i)?.95:.6+i%3*.15};--y:${i*29%95}%;animation-duration:${t}s;animation-delay:-${i*3.7%t}s">${wahl(z,i)}</i>`}).join("");
  el("deko").innerHTML=bild(m,z.fx==="feuer")+fall;
- const I=el("intro");if(I){el("schweb").innerHTML=fall;I.querySelectorAll(".star").forEach((b,k)=>b.innerHTML=[0,1,2].map(q=>`<i>${wahl(z,z.f.length>1?q+k:0)}</i>`).join(""))}
+ const I=el("intro");{I.querySelectorAll(".star").forEach((b,k)=>b.innerHTML=[0,1,2].map(q=>`<i>${wahl(z,z.f.length>1?q+k:0)}</i>`).join(""))}
 }
-// Effekt beim Öffnen: jeden Tag ein kurzer Regen, an besonderen Tagen mehr
+// Effekt beim Öffnen: nur an besonderen Tagen
 let stopp=()=>{};
 function effekt(m,d){
- stopp();if(ruhig)return;const z=welt(m,d);if(z.fx==="feuer")return feuerwerk(z);
+ stopp();if(ruhig)return;const z=welt(m,d);if(!z.fx)return;if(z.fx==="feuer")return feuerwerk(z);
  const B=document.createElement("div"),platz=z.fx==="platz",n=platz?46:18,H=innerHeight,W=innerWidth;B.className="regen";el("deko").after(B);
  for(let k=0;k<n;k++){const i=document.createElement("i"),g=(foto(z,k)?44:22)+Math.random()*26;i.style.cssText=`width:${g}px;height:${g}px`;i.innerHTML=wahl(z,k);B.append(i);
   const r=Math.random()*720-360;
@@ -343,27 +365,27 @@ let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 // Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto ist das Wichtigste und bekommt so viel Platz wie möglich
 function passen(){
  const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins"))return;
- const H=el("hallo");for(let g=46;g>16;g--){H.style.fontSize=g+"px";if(H.scrollWidth<=H.clientWidth)break}
+ const H=el("hallo");for(let g=30;g>16;g--){H.style.fontSize=g+"px";if(H.scrollWidth<=H.clientWidth)break}
  if(!x)return;
  // Foto zuerst: bis 64 % der Höhe; reicht es für den Text nicht, fällt der Gruss weg, dann wird das Foto kleiner
- for(const[anteil,min,kurz]of[[.64,.82],[.57,.82],[.5,.82,1],[.42,.82,1],[.32,.82,1],[.2,.5,1]]){x.classList.toggle("lang",!!kurz);const platz=B.clientHeight-8-innerHeight*anteil;
+ const s=.82*Math.max(.85,Math.min(1,innerWidth/360)); // sehr schmale (vergrösserte) Anzeige: Schrift im gleichen Verhältnis
+ for(const[anteil,min,kurz]of[[.6,s],[.54,s],[.5,s,1],[.42,s,1],[.32,s,1],[.2,.5,1]]){x.classList.toggle("lang",!!kurz);const platz=B.clientHeight-8-innerHeight*anteil;
   for(let f=.98;f>=min;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)return rahmen()}}
  rahmen();
 }
-// Fotorahmen: so breit wie möglich, höchstens 15 % Rand abgeschnitten (Antippen zeigt das ganze Foto). Knopf im Foto, bei Querformat darunter
+// Fotorahmen: so breit wie möglich, höchstens 15 % Rand abgeschnitten (Antippen zeigt das ganze Foto). Der Knopf steht ganz unten
 function rahmen(){
- const p=document.querySelector(".eins .ph"),R=p&&p.querySelector(".rahmen"),n=el("wahl");if(!p)return;
- if(document.documentElement.classList.contains("kal")){el("top").before(n);return}
+ const p=document.querySelector(".eins .ph"),R=p&&p.querySelector(".rahmen");if(!p)return;
  const b=R.querySelector("img"),W=p.clientWidth,H=p.clientHeight;let w=W,v=H;
  if(b&&b.naturalWidth){const q=b.naturalWidth/b.naturalHeight;w=Math.min(W,H*q/.85);v=Math.min(H,W/q/.85)}
- const unter=v<H-62;R.style.width=w+"px";R.style.height=v+"px";(unter?p:R).append(n);
+ R.style.width=w+"px";R.style.height=v+"px";
 }
 addEventListener("resize",passen);if(document.fonts)document.fonts.ready.then(passen);
 const datei=n=>/^\d/.test(n)?"photos/"+n+".jpg":"../img/"+n+".jpg"; // Buchstaben = Fotos aus dem Adventskalender
 function show(i){
  akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
- theme(x.m,x.d);if(!el("intro"))effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
- el("top").before(el("wahl"));B.innerHTML=`<div class="ph" data-img="${img||""}"><div class="rahmen">${img?`<img src="${datei(img)}" alt="">`:""}</div></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
+ theme(x.m,x.d);if(el("intro").hidden)effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
+ B.innerHTML=`<div class="ph" data-img="${img||""}"><div class="rahmen">${img?`<img src="${datei(img)}" alt="">`:""}</div></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
   `<p class="greet"><span class="g">${G[i%G.length]} </span><span class="sig">Nicolas</span></p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
@@ -389,32 +411,39 @@ el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 // Kalenderansicht für Mama Sissi. Die Zurück-Taste des Handys führt zum Tagesfoto, nicht aus der App
 const W=document.documentElement.classList,kal=()=>W.contains("kal");
 const knopf=()=>{el("tout").textContent=kal()?"Retour à la photo":"Toutes mes photos";el("jour").hidden=kal()||akt===max};
-const zu=()=>{if(kal()){W.remove("kal");rahmen();knopf();if(history.state==="kal")history.back()}};
-const auf=()=>{stopp();mo=monate.indexOf(TAGE[Math.max(0,akt)][0].slice(0,7));W.add("kal");rahmen();monat();knopf();history.pushState("kal","")};
+const zu=()=>{if(kal()){W.remove("kal");knopf();if(history.state==="kal")history.back()}};
+const auf=()=>{stopp();mo=monate.indexOf(TAGE[Math.max(0,akt)][0].slice(0,7));W.add("kal");monat();knopf();history.pushState("kal","")};
 if(history.state)history.replaceState(null,"");
-addEventListener("popstate",()=>{if(kal()){W.remove("kal");rahmen();knopf();if(akt>=0)show(akt)}});
+addEventListener("popstate",()=>{if(kal()){W.remove("kal");knopf();if(akt>=0)show(akt)}});
 el("tout").onclick=()=>{if(kal()){zu();if(akt>=0)show(akt)}else auf()};el("jour").onclick=()=>show(max);
 el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(max);el("today").scrollIntoView({behavior:"smooth"})};
 el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img||e.target.closest(".wahl"))return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
-if(max>=0){
- const I=el("intro"),x=T(max);farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];I.hidden=false;
- setTimeout(()=>I.classList.add("wiggle"),1900);
- setTimeout(()=>{I.classList.remove("wiggle");I.classList.add("go")},3000);
- setTimeout(()=>{I.classList.add("end");effekt(x.m,x.d)},5000);
- setTimeout(()=>I.remove(),6800);
- show(max);
-}else{el("intro").remove();el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
-monat();
+// Türchen: wartet, bis Foto und Schrift geladen sind, geht einmal ruhig auf und blendet in die Seite über
+let lauf=0;
+// Der Türrahmen liegt genau auf dem Foto, damit beim Übergang nichts springt
+const sitz=()=>{const R=document.querySelector(".eins .rahmen"),f=el("intro").querySelector(".frame");if(!R)return;const q=R.getBoundingClientRect();if(!q.width)return;
+ f.style.cssText=`position:absolute;margin:0;left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;aspect-ratio:auto;--d:${Math.min(q.width,q.height*.72)}px`};
+addEventListener("resize",()=>{passen();sitz()});
+function tuer(){
+ const I=el("intro"),x=T(max),nr=++lauf,D=document.documentElement.classList;stopp();
+ el("full").classList.remove("on");I.className="";I.hidden=false;D.add("vor");zu();
+ I.querySelector(".frame").style.visibility="hidden";farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];show(max);
+ const b=el("today").querySelector("img"),g=I.querySelector(".glow");g.style.backgroundImage=b?`url(${b.getAttribute("src")})`:"";
+ const nach=(ms,f)=>setTimeout(()=>{if(nr===lauf)f()},ms);
+ Promise.race([Promise.all([b&&b.decode?b.decode().catch(()=>{}):0,document.fonts?document.fonts.ready:0]),new Promise(z=>setTimeout(z,2500))]).then(()=>{if(nr!==lauf)return;
+  passen();sitz();I.querySelector(".frame").style.visibility="";nach(1100,()=>I.classList.add("go"));nach(3000,()=>{I.classList.add("end");D.remove("vor")});nach(4100,()=>{I.hidden=true;effekt(x.m,x.d)})});
+}
+if(max<0){el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
+monat();if(max>=0)tuer();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
 const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
-// Verlässt sie die App (auch nur in den Hintergrund), beginnt beim Zurückkommen alles wieder mit der Türchen-Animation.
-// Der dunkle Vorhang verhindert, dass kurz noch das alte Bild aufblitzt
-document.addEventListener("visibilitychange",()=>{if(!W.contains("eins")||max<0)return;
- if(document.hidden){if(!el("vorhang")){const v=document.createElement("div");v.id="vorhang";document.body.append(v)}}else if(el("vorhang"))location.reload()});
+// Verlässt sie die App (auch nur in den Hintergrund), beginnt beim Zurückkommen die Türchen-Animation neu, ohne Neuladen
+document.addEventListener("visibilitychange",()=>{if(max<0||!W.contains("eins"))return;
+ if(document.hidden){lauf++;el("intro").hidden=true;stopp();W.add("vor")}else if(iso(new Date())===heute||t)tuer()});
 addEventListener("hashchange",()=>location.reload());
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(g=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
 // Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts
 const einrichten=new URLSearchParams(location.search).has("nicolas");
 // Tägliche Erinnerung (Push). Versand: .github/workflows/mama-sissi-rappel.yml
