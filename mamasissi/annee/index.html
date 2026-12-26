@@ -109,10 +109,11 @@ main{position:relative;z-index:1}
 #deko b.sonne{position:absolute}
 #deko img,#schweb img,.regen img,.star img,.zier img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #0005)}
 #schweb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#intro.end #schweb{visibility:hidden}
 #schweb i{position:absolute;top:-70px;animation:fall linear infinite}
 #intro .frame{z-index:1}#intro p{z-index:2}
 #intro .star i{width:46px;height:46px}#intro .star svg{width:28px;height:28px;margin:9px}
-.regen{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.regen{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .regen i{position:absolute;left:0;top:0;will-change:transform}.regen svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px #0006)}
 .feuer{position:fixed;inset:0;z-index:25;background:radial-gradient(circle at 50% 100%,#1c2a63,#050818 75%);opacity:0;transition:opacity .8s}
 .feuer.an{opacity:1}.feuer canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -214,7 +215,7 @@ function theme(m,d){
 let stopp=()=>{};
 function effekt(m,d){
  stopp();if(ruhig)return;const z=welt(m,d);if(z.fx==="feuer")return feuerwerk(z);
- const B=document.createElement("div"),platz=z.fx==="platz",n=platz?46:18,H=innerHeight,W=innerWidth;B.className="regen";document.body.append(B);
+ const B=document.createElement("div"),platz=z.fx==="platz",n=platz?46:18,H=innerHeight,W=innerWidth;B.className="regen";el("deko").after(B);
  for(let k=0;k<n;k++){const i=document.createElement("i"),g=(foto(z,k)?44:22)+Math.random()*26;i.style.cssText=`width:${g}px;height:${g}px`;i.innerHTML=wahl(z,k);B.append(i);
   const r=Math.random()*720-360;
   if(platz&&k<30){const a=Math.random()*6.283,v=(.25+Math.random()*.4)*Math.max(W,H*.7),x=W/2-g/2,y=H*.42;
@@ -226,7 +227,7 @@ function effekt(m,d){
 function feuerwerk(z){
  const D=document.createElement("div");D.className="feuer";D.innerHTML=`<canvas></canvas><p>${z.t}</p>`;document.body.append(D);
  const c=D.firstChild,x=c.getContext("2d"),q=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*q;c.height=H*q;x.scale(q,q);
- const R=[],P=[],p=()=>z.p[Math.random()*z.p.length|0];let an=true,vor=performance.now(),alt=vor,nx=0;const t0=vor;
+ const R=[],P=[],p=()=>z.p[Math.random()*z.p.length|0];let an=true,alt=performance.now(),nx=alt+900;const t0=alt;
  requestAnimationFrame(()=>D.classList.add("an"));
  const platzen=(X,Y,f)=>{const n=70,g=1.6+Math.random()*1.8,ring=Math.random()<.35;for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.1,v=ring?g*1.5:g*(.35+Math.random()*1.25);P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,d:.008+Math.random()*.009,f:Math.random()<.2?"#ffffff":f})}};
  const bild=t=>{if(!an)return;const e=Math.min(3,(t-alt)/16.7);alt=t;x.globalCompositeOperation="destination-out";x.fillStyle=`rgba(0,0,0,${.16*e})`;x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
@@ -234,7 +235,7 @@ function feuerwerk(z){
   for(let k=R.length;k--;){const r=R[k];r.y-=r.v*e;x.fillStyle="#ffe9b0";x.beginPath();x.arc(r.x,r.y,2,0,7);x.fill();if(r.y<r.z){platzen(r.x,r.y,r.f);R.splice(k,1)}}
   for(let k=P.length;k--;){const o=P[k];o.x+=o.u*e;o.y+=o.v*e;o.v+=.022*e;o.u*=.986;o.v*=.988;o.l-=o.d*e;if(o.l<=0){P.splice(k,1);continue}x.globalAlpha=o.l;x.fillStyle=o.f;x.beginPath();x.arc(o.x,o.y,1.2+o.l*1.5,0,7);x.fill()}
   x.globalAlpha=1;requestAnimationFrame(bild)};requestAnimationFrame(bild);
- const ende=()=>{D.classList.remove("an");setTimeout(()=>{an=false;D.remove()},900)},t=setTimeout(()=>stopp(),8800);
+ const ende=()=>{c.style.visibility="hidden";D.classList.remove("an");setTimeout(()=>{an=false;D.remove()},900)},t=setTimeout(()=>stopp(),8800);
  stopp=()=>{clearTimeout(t);ende();stopp=()=>{}};D.onclick=()=>stopp();
 }
 const el=id=>document.getElementById(id),N=TAGE.length;
