@@ -1,5 +1,5 @@
 // Seite und Texte: zuerst frisch aus dem Netz, sonst gespeicherte Version. Fotos und Schriften: zuerst gespeichert.
-const C="mamasissi-annee-11",S=["./","tage.js","manifest.webmanifest","icon-192.png"];
+const C="mamasissi-annee-12",S=["./","tage.js","bilder.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S.map(x=>new Request(x,{cache:"reload"})))).then(()=>self.skipWaiting())));
 // Neue Version: alte Kopien löschen und die offene App gleich selbst neu laden
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
@@ -9,7 +9,7 @@ self.addEventListener("activate",e=>e.waitUntil((async()=>{
 })()));
 self.addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
- const u=new URL(r.url),fest=/\/(photos|blumen)\//.test(u.pathname)||/fonts\.(googleapis|gstatic)\.com$/.test(u.host);
+ const u=new URL(r.url),fest=/\/(photos|blumen|img)\//.test(u.pathname)||/fonts\.(googleapis|gstatic)\.com$/.test(u.host);
  if(!fest&&u.origin!==location.origin)return;
  e.respondWith(caches.open(C).then(async c=>{
   const alt=await c.match(r,{ignoreSearch:!fest});

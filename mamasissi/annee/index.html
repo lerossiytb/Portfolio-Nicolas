@@ -171,6 +171,28 @@ h2,.mois h2{font-size:32px;color:#fff}
 .kopf,.kopf h1,.date,.msg,.greet,.q b,.q p,.q small,#rappel h2,#inst h2{color:#161616!important}
 .today,.kopf,#rappel,#inst{background:#fffdf8!important}
 #intro p{color:#fff;font-size:clamp(28px,8.4vw,46px);white-space:nowrap;text-shadow:0 2px 10px #000}#intro .jour{color:#fff}
+
+/* Gezeichneter Hintergrund (bilder.js); Text immer auf hellem Feld, das Foto steht frei davor */
+#deko .bild{position:absolute;inset:0;width:100%;height:100%}
+.mois,.note:not(:empty),footer{background:#fffdf8;border-radius:22px;padding:8px}.mois h2,.note,footer{color:#161616}
+.note{margin:14px 0 0;padding:12px}.note:empty{display:none}footer{padding:12px}
+.grid button.lock{background:#fffdf8e8!important;color:#161616;border:3px dashed #16161666}.grid button.open{background-color:#5b6b66}
+.wahl{display:none}
+.eins .today{background:none!important;box-shadow:none;overflow:visible;gap:12px;border-radius:0}
+.eins .today .ph{background:none;overflow:visible;align-items:center}.eins .ph::before{display:none}
+.eins .ph>img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;border:5px solid #fff;box-shadow:0 8px 24px #0007}
+.eins .today .txt{background:#fffdf8;border-radius:20px;box-shadow:0 8px 24px #0005}
+.eins .wahl{display:flex;gap:10px;flex:none}
+.wahl button{flex:1;min-height:58px;border:0;border-radius:18px;background:var(--gold);color:#161616;font:800 24px/1.1 Nunito,sans-serif;padding:8px 10px;box-shadow:0 6px 16px #0005;cursor:pointer}
+.wahl button:focus-visible{outline:5px solid #161616;outline-offset:2px}
+.eins.kal .kopf,.eins.kal .today{display:none}
+.eins.kal .mois{display:grid!important;margin:0;flex:none}
+.eins.kal .grid{display:grid!important;flex:1;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px}
+.eins.kal .grid button{aspect-ratio:auto;max-height:120px;font-size:32px}.eins.kal .grid button.now{outline-width:4px;outline-offset:0}
+.eins.kal .note:not(:empty){display:block!important;margin:0;flex:none;font-size:22px;line-height:1.25}
+.eins .txt.lang>.greet{display:none}
+.eins .mois{grid-template-columns:58px 1fr 58px}.eins .mois button{height:58px}.eins .mois h2{font-size:clamp(24px,7vw,32px);white-space:nowrap}
+.grid button.lock.dim:not(.now){border:3px dashed #16161666}
 </style>
 </head>
 <body>
@@ -182,6 +204,7 @@ h2,.mois h2{font-size:32px;color:#fff}
  <div class="mois"><button type="button" id="avant" aria-label="Mois précédent">‹</button><h2 id="mois"></h2><button type="button" id="apres" aria-label="Mois suivant">›</button></div>
  <div class="grid" id="grid"></div>
  <p class="note" id="note"></p>
+ <nav class="wahl"><button type="button" id="jour" hidden>Aujourd'hui</button><button type="button" id="tout">Toutes mes photos</button></nav>
  <button class="top" id="top" type="button">Revenir à aujourd'hui</button>
  <section id="rappel" hidden></section>
  <section id="inst" hidden></section>
@@ -190,6 +213,7 @@ h2,.mois h2{font-size:32px;color:#fff}
 <div id="intro" hidden><div id="schweb"></div><p>Bonjour, Mama Sissi !</p><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="tage.js"></script>
+<script src="bilder.js"></script>
 <script>
 {
 const G=["Passe une douce journée, Mama Sissi !","Je t'embrasse fort !","Prends bien soin de toi.","Un gros câlin de Suisse !","Bonne journée, ma chère Mama Sissi.","Je pense à toi aujourd'hui.","Mille bisous !","Que ta journée soit pleine de soleil.","Tu me manques, à très vite !","Un sourire pour toi ce matin.","Bonne journée, et un bon café !","Je t'envoie plein de tendresse.","Gros bisous de nous deux !","Profite bien de ta journée.","Un petit coucou plein d'amour.","Je suis si content de t'avoir.","Bonne journée, ma Mama Sissi adorée.","Couvre-toi bien, il fait froid !","Un bisou sur chaque joue !","Tu es la meilleure, Mama Sissi.","Je t'embrasse très tendrement.","Plein d'amour pour toi aujourd'hui.","À demain pour la dernière fenêtre !","Joyeux Noël, je t'aime fort !"];
@@ -255,10 +279,10 @@ let jetzt="";
 function theme(m,d){
  const z=welt(m,d),n=m+"|"+(z.fx?d:"");if(n===jetzt)return;jetzt=n;const w=document.documentElement.style;
  w.setProperty("--bg",z.b[1]);w.setProperty("--bg2",z.b[0]);w.setProperty("--red",z.red);w.setProperty("--akz",z.akz);w.setProperty("--i1",z.i[0]);w.setProperty("--i2",z.i[1]);
- document.querySelector('meta[name="theme-color"]').content=z.b[0];
+ document.querySelector('meta[name="theme-color"]').content=z.fx==="feuer"?"#0a1238":HIMMEL[m];
  const fall=Array.from({length:18},(_,i)=>{const g=(foto(z,i)?36:18)+i*7%20,t=14+i*5%12;
   return `<i style="left:${(i*37+2)%96}%;width:${g}px;height:${g}px;opacity:${foto(z,i)?.95:.6+i%3*.15};--y:${i*29%95}%;animation-duration:${t}s;animation-delay:-${i*3.7%t}s">${wahl(z,i)}</i>`}).join("");
- el("deko").innerHTML=(z.s?'<b class="sonne"></b>':"")+fall;
+ el("deko").innerHTML=bild(m,z.fx==="feuer")+fall;
  const I=el("intro");if(I){el("schweb").innerHTML=fall;I.querySelectorAll(".star").forEach((b,k)=>b.innerHTML=[0,1,2].map(q=>`<i>${wahl(z,z.f.length>1?q+k:0)}</i>`).join(""))}
 }
 // Effekt beim Öffnen: jeden Tag ein kurzer Regen, an besonderen Tagen mehr
@@ -299,23 +323,26 @@ const tag=d=>(d===1?"1er":d);
 const monate=[...new Set(TAGE.map(d=>d[0].slice(0,7)))];
 let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
-// Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto behält mindestens 44 % der Höhe (sonntags mit Frage 30 %)
+// Alles auf einen Bildschirm: Schrift so gross wie möglich, das Foto behält wenn möglich 42 %, bei langen Texten weniger
 function passen(){
  const w=document.documentElement,B=el("today"),x=B&&B.querySelector(".txt");if(!w.classList.contains("eins"))return;
  const H=el("hallo");for(let g=46;g>16;g--){H.style.fontSize=g+"px";if(H.scrollWidth<=H.clientWidth)break}
  if(!x)return;
- const platz=B.clientHeight-innerHeight*(x.querySelector(".q")?.3:.44);
- for(let f=1.3;f>.6;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)break}
+ // Zuerst viel Platz fürs Foto; reicht es nicht für grosse Schrift, bekommt der Text mehr und der Gruss fällt weg
+ x.classList.remove("lang");
+ for(const[anteil,min,kurz]of[[.42,1],[.34,.96],[.28,.96],[.28,.96,1],[.22,.5,1]]){x.classList.toggle("lang",!!kurz);const platz=B.clientHeight-12-innerHeight*anteil;
+  for(let f=1.3;f>=min;f-=.04){w.style.setProperty("--f",f.toFixed(2));if(x.scrollHeight<=platz)return}}
 }
 addEventListener("resize",passen);if(document.fonts)document.fonts.ready.then(passen);
+const datei=n=>/^\d/.test(n)?"photos/"+n+".jpg":"../img/"+n+".jpg"; // Buchstaben = Fotos aus dem Adventskalender
 function show(i){
  akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
  theme(x.m,x.d);if(!el("intro"))effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
- B.innerHTML=`<div class="ph" data-img="${img}" style="--foto:url(photos/${img}.jpg)"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
+ B.innerHTML=`<div class="ph" data-img="${img||""}">${img?`<img src="${datei(img)}" alt="">`:""}</div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
   `<p class="greet">${G[i%G.length]}</p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
- mark();passen();
+ mark();el("jour").hidden=i===max;passen();
 }
 function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
 function farbe(n,m){n.style.setProperty("--m1",F[m][0]);n.style.setProperty("--m2",F[m][1])}
@@ -326,15 +353,23 @@ function monat(){
  farbe(el("grid"),m-1);
  if(akt>=0&&TAGE[akt][0].startsWith(k))theme(T(akt).m,T(akt).d);else theme(m-1,15);
  el("grid").innerHTML=TAGE.map((d,i)=>{if(!d[0].startsWith(k))return"";const x=T(i),o=i<=max;
-  return `<button type="button" data-n="${i}" class="${o?"open":"lock"}${d[3]?" dim":""}" ${o?`style="background-image:url(photos/${d[1]}-t.jpg)"`:""} aria-label="${tag(x.d)} ${M[x.m]}">${x.d}</button>`}).join("");
+  return `<button type="button" data-n="${i}" class="${o?"open":"lock"}${d[3]?" dim":""}" ${o&&d[1]?`style="background-image:url(photos/${d[1]}-t.jpg)"`:""} aria-label="${tag(x.d)} ${M[x.m]}">${x.d}</button>`}).join("");
  mark();
 }
 el("avant").onclick=()=>{mo--;monat()};el("apres").onclick=()=>{mo++;monat()};
 el("grid").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.n,x=T(i);
- if(i<=max){el("note").textContent="";show(i);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
+ if(i<=max){el("note").textContent="";zu();show(i);el("today").scrollIntoView({behavior:"smooth",block:"start"})}
  else el("note").textContent=`Patience, Mama Sissi ! Cette fenêtre s'ouvre le ${tag(x.d)} ${M[x.m]}.`});
+// Kalenderansicht für Mama Sissi. Die Zurück-Taste des Handys führt zum Tagesfoto, nicht aus der App
+const W=document.documentElement.classList,kal=()=>W.contains("kal");
+const knopf=()=>{el("tout").textContent=kal()?"Retour à la photo":"Toutes mes photos";el("jour").hidden=kal()||akt===max};
+const zu=()=>{if(kal()){W.remove("kal");knopf();if(history.state==="kal")history.back()}};
+const auf=()=>{stopp();mo=monate.indexOf(TAGE[Math.max(0,akt)][0].slice(0,7));W.add("kal");monat();knopf();history.pushState("kal","")};
+if(history.state)history.replaceState(null,"");
+addEventListener("popstate",()=>{if(kal()){W.remove("kal");knopf();if(akt>=0)show(akt)}});
+el("tout").onclick=()=>{if(kal()){zu();if(akt>=0)show(akt)}else auf()};el("jour").onclick=()=>show(max);
 el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(max);el("today").scrollIntoView({behavior:"smooth"})};
-el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p)return;el("fullimg").src="photos/"+p.dataset.img+".jpg";el("full").classList.add("on")});
+el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img)return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 if(max>=0){
  const I=el("intro"),x=T(max);farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];I.hidden=false;

@@ -367,3 +367,29 @@ const TAGE=[
 ];
 // Nur am 26.12.2026: Test-Türchen, ab dem 27. automatisch weg
 {const j=new Date();if(j.getFullYear()===2026&&j.getMonth()===11&&j.getDate()===26)TAGE.unshift(["2026-12-26","051","Ceci est une photo d'essai. Tout fonctionne ! Ton vrai calendrier commence demain."])}
+// Dezember 2026: die 24 Türchen aus dem Adventskalender, damit sie alle bisherigen Fotos wiederfindet
+TAGE.unshift(
+["2026-12-01","p08","Bonjour Mama Sissi ! Voici ton calendrier de l'Avent. Chaque jour, reviens ici pour découvrir une nouvelle photo. On commence avec des crêpes, bien sûr !"],
+["2026-12-02","p15","Un kangourou en Australie ! Il m'a regardé longtemps, je crois qu'il voulait une crêpe lui aussi."],
+["2026-12-03","p02","Lynne se repose sur un tronc d'arbre pendant une belle promenade d'automne. Le chien attend la suite de la balade."],
+["2026-12-04","p13","Un coucher de soleil sur la rivière à Bangkok, en Thaïlande. Il faisait très chaud, même le soir."],
+["2026-12-05","p01","Des huîtres au soleil sur une terrasse en France. Un vrai bonheur !"],
+["2026-12-06","p23","Une belle balade à Barcelone, sous les palmiers de la Plaça Reial."],
+["2026-12-07",null,"Aujourd'hui, pas de photo… juste un gros bisou de Suisse pour toi !"],
+["2026-12-08","p11","Une plage magnifique en Thaïlande, avec une eau turquoise et de grandes falaises. On dirait une carte postale."],
+["2026-12-09","p03","Lynne devant un énorme bagel. Elle a l'air très heureuse, non ?"],
+["2026-12-10","p19","Moi dans les Blue Mountains, en Australie. La forêt est immense, à perte de vue."],
+["2026-12-11","p10","Un petit singe sur la plage en Thaïlande. Il mangeait tranquillement son fruit, sans se soucier de nous."],
+["2026-12-12","p22","Au travail sur un stand cet été, à un grand événement en Suisse. Regarde nos jolis tatouages… ils partent à l'eau, heureusement !"],
+["2026-12-13","p17","La mer en Australie, près de Sydney. Le bleu était incroyable ce jour-là."],
+["2026-12-14","i1","Une vue magnifique en Indonésie. Petite question pour toi : quel est ton plus beau souvenir de Noël ? Raconte-le-moi au téléphone !"],
+["2026-12-15","p07","Un petit visiteur tout frisé. Regarde ce regard, impossible de lui dire non !"],
+["2026-12-16","p16","Après le surf en Australie. Les vagues étaient fortes, mais j'ai survécu !"],
+["2026-12-17","p04","Un coucher de soleil sur la mer, avec un petit croissant de lune. Un moment très calme."],
+["2026-12-18","p21","Un bon souper entre amis sur la terrasse : des macaronis du chalet avec de la compote de pommes. Un vrai plat suisse !"],
+["2026-12-19","p18","Un cacatoès en Australie. Ils sont partout là-bas, et ils crient très fort le matin !"],
+["2026-12-20","p06","Un verre de Saint-Émilion au coucher du soleil, au milieu des vignes. Santé, Mama Sissi !"],
+["2026-12-21","i3","Un coucher de soleil en Indonésie. Plus que 4 dodos avant Noël ! J'espère que tu vas bien et que tu as bien chaud."],
+["2026-12-22","p05","Lynne et moi, tout en haut d'une tour en France, avec une jolie vue sur la ville."],
+["2026-12-23",null,"Demain, c'est la dernière fenêtre… et c'est déjà Noël ! Je pense très fort à toi."],
+["2026-12-24","p09","Le numéro 24, ce n'est pas un hasard ! Joyeux Noël, Mama Sissi. Je t'embrasse très, très fort."]);
