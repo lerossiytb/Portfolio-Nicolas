@@ -1,15 +1,26 @@
 // Erinnerung für Mama Sissi: Push jeden Morgen zu einer anderen Zeit zwischen 8 und 10 Uhr (Zürich),
 // falls das Türchen von heute noch zu ist.
-// Secrets: SISSI_PUSH_KEY (privater Schlüssel), SISSI_PUSH_ABO (Code vom Handy, mehrere durch Leerzeichen getrennt)
+// Secret: SISSI_PUSH_KEY (privater Schlüssel). Optional SISSI_PUSH_ABO: neuer Code vom Handy, ersetzt mama-sissi-abo.enc
 import webpush from "web-push";
+import { createDecipheriv, hkdfSync } from "node:crypto";
+import { readFileSync } from "node:fs";
 const PUB = "BEwPh05_bBsUVkEeMO4RNyL5BS_36aHrNrbpWnXj8djThdNI8v05826PBVJQqMnsABK2fzQ9kBSUPWffH9ZZNpQ";
-const { SISSI_PUSH_KEY: KEY, SISSI_PUSH_ABO: ABO, PLAN, TEST } = process.env;
+const { SISSI_PUSH_KEY: KEY, SISSI_PUSH_ABO, PLAN, TEST } = process.env;
+// Der Code vom Handy liegt verschlüsselt daneben und lässt sich nur mit SISSI_PUSH_KEY lesen
+const lesen = () => {
+  const d = Buffer.from(readFileSync(new URL("./mama-sissi-abo.enc", import.meta.url), "utf8").trim(), "base64");
+  const c = createDecipheriv("aes-256-gcm", Buffer.from(hkdfSync("sha256", KEY.trim(), "mama-sissi", "abo", 32)), d.subarray(0, 12));
+  c.setAuthTag(d.subarray(12, 28));
+  return Buffer.concat([c.update(d.subarray(28)), c.final()]).toString();
+};
 const zuerich = () => Object.fromEntries(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
   .formatToParts(new Date()).map(p => [p.type, p.value]));
 const ende = t => { console.log(t); process.exit(0); };
 
 const z = zuerich(), heute = `${z.year}-${z.month}-${z.day}`, test = TEST === "true";
-if (!KEY || !ABO) ende("Noch nicht eingerichtet: SISSI_PUSH_KEY oder SISSI_PUSH_ABO fehlt.");
+if (!KEY) ende("Noch nicht eingerichtet: SISSI_PUSH_KEY fehlt.");
+let ABO = SISSI_PUSH_ABO;
+if (!ABO) try { ABO = lesen(); } catch { console.log("SISSI_PUSH_KEY ist nicht der richtige Schlüssel."); process.exit(1); }
 if (!test) {
   if (heute < "2026-12-27" || heute > "2027-12-25") ende("Ausserhalb des Kalenders.");
   // Zwei Startzeiten (Sommer- und Winterzeit): nur die passende arbeitet
