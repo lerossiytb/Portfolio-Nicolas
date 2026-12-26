@@ -365,3 +365,5 @@ const TAGE=[
 ["2027-12-24", "067", "Bon réveillon, Mama Sissi ! Que la soirée soit douce et pleine de lumière."],
 ["2027-12-25", "026", "Joyeux Noël, Mama Sissi ! Une fenêtre par jour, et pas un jour sans penser à toi. Je t'aime."]
 ];
+// Nur am 26.12.2026: Test-Türchen, ab dem 27. automatisch weg
+{const j=new Date();if(j.getFullYear()===2026&&j.getMonth()===11&&j.getDate()===26)TAGE.unshift(["2026-12-26","051","Ceci est une photo d'essai. Tout fonctionne ! Ton vrai calendrier commence demain."])}

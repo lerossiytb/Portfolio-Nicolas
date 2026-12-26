@@ -315,6 +315,16 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
   }else if(ls("rappel-envoye")!=="1"||location.search==="?code")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(a=>{if(a)teilen(btoa(JSON.stringify(a)))});
  }
 }
+// Nur am 26.12.2026: Test-Benachrichtigung direkt vom Handy (ohne GitHub)
+if(TAGE[0][0]==="2026-12-26"&&"Notification"in window&&"serviceWorker"in navigator){
+ const B=document.createElement("section");B.style.cssText="margin:24px 0 0;text-align:center";
+ B.innerHTML='<button class="top" type="button">Tester la notification</button><p class="note" role="status"></p>';el("rappel").after(B);
+ const p=B.querySelector("p");B.querySelector("button").onclick=async()=>{
+  try{if(await Notification.requestPermission()!=="granted"){p.textContent="Les notifications sont bloquées sur ce téléphone.";return}
+   const r=await navigator.serviceWorker.ready;p.textContent="La notification arrive dans 5 secondes…";
+   setTimeout(()=>r.showNotification("Bonjour, Mama Sissi !",{body:"Ta petite fenêtre du jour t'attend.",icon:"icon-192.png",tag:"test",lang:"fr"}).then(()=>p.textContent="Notification envoyée !").catch(()=>p.textContent="Ça n'a pas marché."),5000);
+  }catch(e){p.textContent="Ça n'a pas marché."}}
+}
 // Installationshilfe: nur im Browser sichtbar, nie in der installierten App
 if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){
  const B=el("inst"),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
