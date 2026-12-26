@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--snow);font:20px/1.5 Nunito,system
  background-image:radial-gradient(circle at 12% 8%,#ffffff14 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,#ffffff10 0 2px,transparent 3px);background-size:90px 110px,130px 150px}
 main{max-width:720px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 60px}
 h1{font:400 clamp(30px,7vw,46px)/1.05 "Young Serif",Georgia,serif;margin:0 0 6px;text-align:center;text-wrap:balance}
-.sub{text-align:center;margin:0 0 24px;font-size:19px;opacity:.9}
+.sub{text-align:center;margin:0 0 24px;font-size:19px}[hidden]{display:none!important}
 .today{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px #0006;animation:pop .6s ease-out}
 .today .ph{background:#0d1f17;display:flex;justify-content:center}
 .today img{display:block;width:100%;max-height:72vh;object-fit:contain}
@@ -105,6 +105,20 @@ main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#deko i:not(.sonne){animation:none;top:var(--y)}}
 #intro{background:radial-gradient(circle at 50% 40%,var(--i1),var(--i2))}
 #intro .star{display:flex;gap:14px;letter-spacing:0}#intro .star i{width:26px;height:26px}
+#deko{background:linear-gradient(180deg,var(--bg2),var(--bg) 75%);transition:background 1s}
+#deko b.sonne{position:absolute}
+#deko img,#schweb img,.regen img,.star img,.zier img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #0005)}
+#schweb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#schweb i{position:absolute;top:-70px;animation:fall linear infinite}
+#intro .frame{z-index:1}#intro p{z-index:2}
+#intro .star i{width:46px;height:46px}#intro .star svg{width:28px;height:28px;margin:9px}
+.regen{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.regen i{position:absolute;left:0;top:0;will-change:transform}.regen svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px #0006)}
+.feuer{position:fixed;inset:0;z-index:25;background:radial-gradient(circle at 50% 100%,#1c2a63,#050818 75%);opacity:0;transition:opacity .8s}
+.feuer.an{opacity:1}.feuer canvas{position:absolute;inset:0;width:100%;height:100%}
+.feuer p{position:absolute;left:0;right:0;bottom:16%;margin:0;padding:0 16px;text-align:center;font:400 clamp(38px,11vw,64px)/1.1 "Young Serif",Georgia,serif;color:#f7dc92;text-shadow:0 2px 20px #000}
+.gruss{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.zier{flex:none;width:84px;height:84px}.zier svg{display:block;width:60px;height:60px;margin:14px 0 0 14px}
+@media(prefers-reduced-motion:reduce){#schweb i{animation:none;top:var(--y)}}
 #inst{margin:44px 0 0;padding:20px;border:3px dashed var(--gold);border-radius:18px;font-size:19px}
 #rappel{margin:44px 0 0;padding:20px;border:3px solid var(--gold);border-radius:18px;text-align:center}#rappel h2{margin:0 0 8px}#rappel p{margin:0}#rappel .top{margin-top:16px}
 #inst h2{margin:0 0 10px;font-size:23px}#inst ol{margin:0;padding-left:24px}#inst button{margin:6px auto 0}
@@ -124,7 +138,7 @@ main{position:relative;z-index:1}
  <section id="inst" hidden></section>
  <footer>Avec tout mon amour, Nicolas</footer>
 </main>
-<div id="intro" hidden><p>Bonjour, Mama Sissi !</p><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
+<div id="intro" hidden><div id="schweb"></div><p>Bonjour, Mama Sissi !</p><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="tage.js"></script>
 <script>
@@ -133,33 +147,95 @@ const G=["Passe une douce journée, Mama Sissi !","Je t'embrasse fort !","Prends
 G[17]="Bonne journée et gros câlin !";G[22]="À demain, Mama Sissi !";G[23]="Je t'aime fort !";
 const M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-// Türfarbe pro Monat, passend zur Jahreszeit
-const F=[["#2f6b9a","#173c5c"],["#5566a8","#2b3565"],["#5c8f3f","#2f5420"],["#3f9470","#1d5641"],["#b8527a","#702a47"],["#c98a1e","#7d5008"],["#17829a","#0a485a"],["#cf6a2c","#833a10"],["#a8752a","#634010"],["#b04c1c","#672808"],["#84502f","#4a2916"],["#1f6b4a","#123f2c"]];
-// Jahreszeiten: Hintergrund, Akzent (Datum, Knopf), Grussfarbe, Hintergrund der Tür, fallende Formen
-const Z={
- noel:{bg:"#14432f",red:"#c8102e",akz:"#1d5a40",i:["#2a1a10","#0d0805"],f:["flocke","stern"],c:["#ffffff","#f3d27a"]},
- hiver:{bg:"#1b3f63",red:"#1f5f96",akz:"#1b3f63",i:["#1c3550","#070f19"],f:["flocke"],c:["#ffffff","#cfe6fa"]},
- printemps:{bg:"#2f6440",red:"#b8336a",akz:"#2f6440",i:["#35522f","#0f1c0f"],f:["bluete"],c:["#ffc4d9","#fff0f5"]},
- ete:{bg:"#0c5a73",red:"#c2510a",akz:"#0c5a73",i:["#14586b","#04202a"],f:["sonne"],c:["#ffd75e","#ffe9a3"]},
- automne:{bg:"#6a3213",red:"#a8380c",akz:"#7a3a14",i:["#4a260f","#180b04"],f:["blatt"],c:["#f0a23a","#e2662a","#d9b04a"]}};
+// Farbwelt pro Monat: Hintergrund oben/unten, Akzent (Datum, Knopf), Grussfarbe, Hintergrund der Tür, Formen, Farben
+// «@name» = freigestelltes Foto in blumen/, sonst gezeichnete Form aus S
+const Z=[
+ {b:["#25709f","#14507f"],red:"#1a6aa3",akz:"#14507f",i:["#2a6a96","#071a2b"],f:["flocke"],c:["#ffffff","#d3ecff"]},
+ {b:["#b0406c","#7c2148"],red:"#b8265c",akz:"#7c2148",i:["#7a2a4c","#22060f"],f:["herz","flocke"],c:["#ffc2d6","#ffffff","#ff9dbb"]},
+ {b:["#357549","#215a37"],red:"#b8336a",akz:"#215a37",i:["#2f6a44","#0a1c11"],f:["@orchidee","@pfingstrose"],c:[]},
+ {b:["#1a746e","#0f5552"],red:"#b02d78",akz:"#0f5552",i:["#1a6b66","#041d1c"],f:["@orchidee","@tiare"],c:[]},
+ {b:["#8b4aa0","#5b2c70"],red:"#9a2f8f",akz:"#5b2c70",i:["#6b3a80","#1b0a24"],f:["@orchidee2","@pfingstrose","@orchidee"],c:[]},
+ {b:["#186d98","#0c537a"],red:"#c2510a",akz:"#0c537a",i:["#1a678e","#041a28"],f:["@tiare","@couronne"],c:[],s:1},
+ {b:["#007380","#005360"],red:"#c03a2b",akz:"#005360",i:["#0a6b78","#031d22"],f:["@tiare","@orchidee2"],c:[],s:1},
+ {b:["#ae452c","#86301d"],red:"#b23a17",akz:"#86301d",i:["#8a3a26","#260b05"],f:["@tiare","@couronne"],c:[],s:1},
+ {b:["#7f6a1c","#55460d"],red:"#8f5a06",akz:"#55460d",i:["#6b5916","#1c1603"],f:["@ahorn","@pfingstrose"],c:[]},
+ {b:["#a5481b","#702d0d"],red:"#a8380c",akz:"#702d0d",i:["#7e3814","#200c03"],f:["@ahorn"],c:[]},
+ {b:["#5e4b75","#3a2d4d"],red:"#7a3d8c",akz:"#3a2d4d",i:["#4d3d62","#120c1a"],f:["@ahorn","stern"],c:["#f3d27a"]},
+ {b:["#1f6a4a","#103a28"],red:"#c8102e",akz:"#1d5a40",i:["#2a1a10","#0d0805"],f:["flocke","stern"],c:["#ffffff","#f3d27a"]}];
+const F=Z.map(z=>[z.b[0],z.i[0]]);F[11]=["#1f6b4a","#123f2c"];
+// Besondere Tage (MMTT): eigene Formen und Effekt. fx: feuer = Feuerwerk, platz = Formen sprühen
+const NACHT={b:["#1b2a5c","#0a1130"],red:"#a8761a",akz:"#1b2a5c",i:["#1b2a5c","#04071a"]};
+const X={
+ "1231":{...NACHT,f:["stern"],c:["#f3d27a","#ffffff"],fx:"feuer",t:"Bon réveillon !",p:["#ffd75e","#ff6b6b","#7fd6ff","#ffffff","#c79bff"]},
+ "0101":{...NACHT,f:["stern","flocke"],c:["#f3d27a","#ffffff"],fx:"feuer",t:"Bonne année !",p:["#ffd75e","#ffffff","#7fd6ff","#ff9dbb","#8ef0b5"]},
+ "0106":{f:["krone","flocke"],c:["#ffd75e","#ffffff"],fx:"platz"},
+ "0209":{f:["konfetti"],c:["#ffd75e","#ff6b6b","#7fd6ff","#8ef0b5","#ffffff"],fx:"platz"},
+ "0214":{f:["herz"],c:["#ff5c8a","#ffc2d6","#ffffff"],fx:"platz"},
+ "0307":{f:["@orchidee","@pfingstrose","@tiare","herz"],c:["#ff9dbb"],fx:"platz"},
+ "0320":{f:["@orchidee","@pfingstrose","@orchidee2","@tiare"],c:[],fx:"platz"},
+ "0328":{f:["ei"],c:["#ffd75e","#ff9dbb","#9fe0ff","#b8f0a8"],fx:"platz"},
+ "0329":{f:["ei"],c:["#ffd75e","#ff9dbb","#9fe0ff","#b8f0a8"],fx:"platz"},
+ "0401":{f:["fisch"],c:["#9fe0ff","#ffd75e","#ff9dbb"],fx:"platz"},
+ "0501":{f:["@tiare"],c:[],fx:"platz"},
+ "0530":{f:["@orchidee2","@orchidee","@tiare","herz"],c:["#ff9dbb"],fx:"platz"},
+ "0621":{f:["note","@tiare"],c:["#ffe58a","#ffffff"],fx:"platz"},
+ "0714":{...NACHT,f:["stern"],c:["#ffffff","#7fb0ff","#ff6b6b"],fx:"feuer",t:"Bon 14 juillet !",p:["#4f7dff","#ffffff","#ff3b47"]},
+ "0801":{...NACHT,b:["#a81c26","#6e0c14"],red:"#b8121f",akz:"#6e0c14",f:["kreuz"],c:["#ffffff"],fx:"feuer",t:"Vive la Suisse !",p:["#ff3b47","#ffffff","#ffd75e"]},
+ "0809":{...NACHT,f:["stern"],c:["#ffffff","#f3d27a"],fx:"platz"},"0810":{...NACHT,f:["stern"],c:["#ffffff","#f3d27a"],fx:"platz"},
+ "1031":{f:["kuerbis","@ahorn"],c:["#ff9a2e"],fx:"platz"},
+ "1206":{f:["stern","herz"],c:["#f3d27a","#ff6b6b"],fx:"platz"},
+ "1224":{f:["stern","flocke"],c:["#f3d27a","#ffffff"],fx:"platz"},"1225":{f:["stern","herz","flocke"],c:["#f3d27a","#ff6b6b","#ffffff"],fx:"platz"}};
 const S={
  stern:'<path d="M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor"/>',
  flocke:'<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">'+[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a} 12 12)" d="M12 12V2M9 4l3 3 3-3"/>`).join("")+"</g>",
- bluete:[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a} 12 12)" cx="12" cy="6" rx="3.7" ry="5" fill="currentColor"/>`).join("")+'<circle cx="12" cy="12" r="2.8" fill="#f0b429"/>',
- sonne:'<circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a} 12 12)" d="M12 1.5v3"/>`).join("")+"</g>",
- blatt:'<path d="M12 1C19 6 20 14 12 20 4 14 5 6 12 1z" fill="currentColor"/><path d="M12 6v17" stroke="#5a2a0c" stroke-width="1.3" stroke-linecap="round"/>'};
-const svg=n=>`<svg viewBox="0 0 24 24">${S[n]}</svg>`;
-// Astronomischer Wechsel 2027; Weihnachtszeit vom 1. Dezember bis 6. Januar
-function zeit(m,d){const k=(m+1)*100+d;return k>=1201||k<=106?"noel":k<320?"hiver":k<621?"printemps":k<923?"ete":"automne"}
+ herz:'<path d="M12 21C3 14 2 9 4 6c2-3 6-3 8 1 2-4 6-4 8-1 2 3 1 8-8 15z" fill="currentColor"/>',
+ krone:'<path d="M3 19L2 7l6 5 4-8 4 8 6-5-1 12z" fill="currentColor"/>',
+ konfetti:'<rect x="5" y="8" width="14" height="7" rx="1.5" fill="currentColor"/>',
+ ei:'<path d="M12 2c4 0 7 7 7 12a7 7 0 0 1-14 0C5 9 8 2 12 2z" fill="currentColor"/><path d="M5 13l3-2 3 2 3-2 3 2 2-1" fill="none" stroke="#fff" stroke-width="1.6"/>',
+ fisch:'<path d="M2 12c4-7 11-7 15-1l5-4v10l-5-4c-4 6-11 6-15-1z" fill="currentColor"/><circle cx="7" cy="11" r="1.2" fill="#1d2420"/>',
+ note:'<path d="M9 18V4l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="15" r="3" fill="currentColor"/>',
+ kreuz:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/>',
+ kuerbis:'<path d="M12 6V2" stroke="#5f8a3a" stroke-width="2.5"/><ellipse cx="12" cy="14" rx="10" ry="8" fill="currentColor"/><path d="M7 11l2 3H5zM17 11l2 3h-4zM6 16h12l-2 3-2-1.500-2 1.500-2-1.500-2 1.500z" fill="#3a1a05"/>'};
+const form=(n,c)=>n[0]==="@"?`<img src="blumen/${n.slice(1)}.webp" alt="">`:`<svg viewBox="0 0 24 24" style="color:${c}">${S[n]}</svg>`;
+const wahl=(z,k)=>form(z.f[k%z.f.length],z.c.length?z.c[k%z.c.length]:"#fff"),foto=(z,k)=>z.f[k%z.f.length][0]==="@";
+const welt=(m,d)=>({...Z[m],...X[String(m+1).padStart(2,"0")+String(d).padStart(2,"0")]});
+const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let jetzt="";
 function theme(m,d){
- const n=zeit(m,d);if(n===jetzt)return;jetzt=n;const z=Z[n],w=document.documentElement.style;
- w.setProperty("--bg",z.bg);w.setProperty("--red",z.red);w.setProperty("--akz",z.akz);w.setProperty("--i1",z.i[0]);w.setProperty("--i2",z.i[1]);
- document.querySelector('meta[name="theme-color"]').content=z.bg;
- el("deko").innerHTML=(n==="ete"?'<i class="sonne"></i>':"")+Array.from({length:n==="ete"?8:14},(_,i)=>{
-  const g=16+i*7%18,t=15+i*5%13;
-  return `<i style="left:${(i*37+4)%98}%;width:${g}px;height:${g}px;color:${z.c[i%z.c.length]};opacity:${.4+i%4*.12};--y:${i*29%95}%;animation-duration:${t}s;animation-delay:-${i*3.7%t}s">${svg(z.f[i%z.f.length])}</i>`}).join("");
- document.querySelectorAll("#intro .star").forEach(b=>b.innerHTML=`<i>${svg(z.f[z.f.length-1])}</i>`.repeat(3));
+ const z=welt(m,d),n=m+"|"+(z.fx?d:"");if(n===jetzt)return;jetzt=n;const w=document.documentElement.style;
+ w.setProperty("--bg",z.b[1]);w.setProperty("--bg2",z.b[0]);w.setProperty("--red",z.red);w.setProperty("--akz",z.akz);w.setProperty("--i1",z.i[0]);w.setProperty("--i2",z.i[1]);
+ document.querySelector('meta[name="theme-color"]').content=z.b[0];
+ const fall=Array.from({length:18},(_,i)=>{const g=(foto(z,i)?36:18)+i*7%20,t=14+i*5%12;
+  return `<i style="left:${(i*37+2)%96}%;width:${g}px;height:${g}px;opacity:${foto(z,i)?.95:.6+i%3*.15};--y:${i*29%95}%;animation-duration:${t}s;animation-delay:-${i*3.7%t}s">${wahl(z,i)}</i>`}).join("");
+ el("deko").innerHTML=(z.s?'<b class="sonne"></b>':"")+fall;
+ const I=el("intro");if(I){el("schweb").innerHTML=fall;I.querySelectorAll(".star").forEach((b,k)=>b.innerHTML=[0,1,2].map(q=>`<i>${wahl(z,z.f.length>1?q+k:0)}</i>`).join(""))}
+}
+// Effekt beim Öffnen: jeden Tag ein kurzer Regen, an besonderen Tagen mehr
+let stopp=()=>{};
+function effekt(m,d){
+ stopp();if(ruhig)return;const z=welt(m,d);if(z.fx==="feuer")return feuerwerk(z);
+ const B=document.createElement("div"),platz=z.fx==="platz",n=platz?46:18,H=innerHeight,W=innerWidth;B.className="regen";document.body.append(B);
+ for(let k=0;k<n;k++){const i=document.createElement("i"),g=(foto(z,k)?44:22)+Math.random()*26;i.style.cssText=`width:${g}px;height:${g}px`;i.innerHTML=wahl(z,k);B.append(i);
+  const r=Math.random()*720-360;
+  if(platz&&k<30){const a=Math.random()*6.283,v=(.25+Math.random()*.4)*Math.max(W,H*.7),x=W/2-g/2,y=H*.42;
+   i.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:1},{transform:`translate(${x+Math.cos(a)*v}px,${y+Math.sin(a)*v*.8}px) rotate(${r/2}deg)`,opacity:1,offset:.35,easing:"ease-in"},{transform:`translate(${x+Math.cos(a)*v*1.15}px,${H+80}px) rotate(${r}deg)`,opacity:1}],{duration:3600+Math.random()*1600,easing:"cubic-bezier(.1,.8,.3,1)",fill:"both"});
+  }else{const x=Math.random()*(W-g);
+   i.animate([{transform:`translate(${x}px,${-90}px)`},{transform:`translate(${x+Math.random()*120-60}px,${H+80}px) rotate(${r}deg)`}],{duration:3800+Math.random()*2600,delay:Math.random()*1800,easing:"cubic-bezier(.4,.1,.7,.9)",fill:"both"})}}
+ const t=setTimeout(()=>stopp(),8500);stopp=()=>{clearTimeout(t);B.remove();stopp=()=>{}};
+}
+function feuerwerk(z){
+ const D=document.createElement("div");D.className="feuer";D.innerHTML=`<canvas></canvas><p>${z.t}</p>`;document.body.append(D);
+ const c=D.firstChild,x=c.getContext("2d"),q=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*q;c.height=H*q;x.scale(q,q);
+ const R=[],P=[],p=()=>z.p[Math.random()*z.p.length|0];let an=true,vor=performance.now(),alt=vor,nx=0;const t0=vor;
+ requestAnimationFrame(()=>D.classList.add("an"));
+ const platzen=(X,Y,f)=>{const n=70,g=1.6+Math.random()*1.8,ring=Math.random()<.35;for(let k=0;k<n;k++){const a=k/n*6.283+Math.random()*.1,v=ring?g*1.5:g*(.35+Math.random()*1.25);P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,d:.008+Math.random()*.009,f:Math.random()<.2?"#ffffff":f})}};
+ const bild=t=>{if(!an)return;const e=Math.min(3,(t-alt)/16.7);alt=t;x.globalCompositeOperation="destination-out";x.fillStyle=`rgba(0,0,0,${.16*e})`;x.fillRect(0,0,W,H);x.globalCompositeOperation="lighter";
+  if(t-t0<7200&&t>nx){R.push({x:W*(.15+Math.random()*.7),y:H,z:H*(.12+Math.random()*.4),v:H/62,f:p()});nx=t+260+Math.random()*420}
+  for(let k=R.length;k--;){const r=R[k];r.y-=r.v*e;x.fillStyle="#ffe9b0";x.beginPath();x.arc(r.x,r.y,2,0,7);x.fill();if(r.y<r.z){platzen(r.x,r.y,r.f);R.splice(k,1)}}
+  for(let k=P.length;k--;){const o=P[k];o.x+=o.u*e;o.y+=o.v*e;o.v+=.022*e;o.u*=.986;o.v*=.988;o.l-=o.d*e;if(o.l<=0){P.splice(k,1);continue}x.globalAlpha=o.l;x.fillStyle=o.f;x.beginPath();x.arc(o.x,o.y,1.2+o.l*1.5,0,7);x.fill()}
+  x.globalAlpha=1;requestAnimationFrame(bild)};requestAnimationFrame(bild);
+ const ende=()=>{D.classList.remove("an");setTimeout(()=>{an=false;D.remove()},900)},t=setTimeout(()=>stopp(),8800);
+ stopp=()=>{clearTimeout(t);ende();stopp=()=>{}};D.onclick=()=>stopp();
 }
 const el=id=>document.getElementById(id),N=TAGE.length;
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -173,11 +249,11 @@ let mo=Math.max(0,monate.indexOf(TAGE[Math.max(0,max)][0].slice(0,7))),akt=max;
 ["contextmenu","dragstart","selectstart","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
 function show(i){
  akt=i;const[,img,txt,q]=TAGE[i],x=T(i),B=el("today");
- theme(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
+ theme(x.m,x.d);if(!el("intro"))effekt(x.m,x.d);B.style.animation="none";void B.offsetWidth;B.style.animation="";
  B.innerHTML=`<div class="ph" data-img="${img}"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
-  `<p class="greet">${G[i%G.length]}<br>Nicolas</p></div>`;
+  `<div class="gruss"><p class="greet">${G[i%G.length]}<br>Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).red]},0)}</span></div></div>`;
  mark();
 }
 function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
@@ -203,10 +279,10 @@ if(max>=0){
  const I=el("intro"),x=T(max);farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];I.hidden=false;
  setTimeout(()=>I.classList.add("wiggle"),1900);
  setTimeout(()=>{I.classList.remove("wiggle");I.classList.add("go")},3000);
- setTimeout(()=>I.classList.add("end"),5300);
+ setTimeout(()=>{I.classList.add("end");effekt(x.m,x.d)},5000);
  setTimeout(()=>I.remove(),6800);
  show(max);
-}else{el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
+}else{el("intro").remove();el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
 monat();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
 const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};

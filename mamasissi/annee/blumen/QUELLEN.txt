@@ -1,0 +1,7 @@
+Freigestellte Blumenfotos (gemeinfrei/CC0, Wikimedia Commons, ausser couronne)
+tiare: File:Tiare Maori.jpg
+orchidee: File:Violet pink orchid flower.jpg
+couronne: eigenes Foto Nicolas Rossi (images/flowe.jpg)
+orchidee2: unbekannt
+pfingstrose: ['File:Yellow Peony Flower.jpg', 'CC0']
+ahorn: ['File:Hortensia and maple leaf with raindrops, Ehrenbach.jpg', 'CC0']
