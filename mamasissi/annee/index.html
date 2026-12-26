@@ -209,6 +209,7 @@ h2,.mois h2{font-size:32px;color:#fff}
 .eins .txt>.greet{margin-top:5px}.eins .gruss{display:none}.sig{display:none}.eins .sig{display:inline;white-space:nowrap}
 .eins .txt.lang>.greet,.eins .q~.greet{display:block!important}.eins .txt.lang .g,.eins .q~.greet .g{display:none}
 .eins .q{margin-top:6px;padding:8px 12px 10px}.eins .q b{font-size:calc(22px*var(--f,1));margin-bottom:2px}.eins .q p{font-size:calc(27px*var(--f,1))}.eins .q small{display:none}
+#vorhang{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,var(--i1),var(--i2))}
 </style>
 </head>
 <body>
@@ -408,8 +409,10 @@ monat();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
 const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
-// Kommt sie nach über einer Minute zurück, beginnt die App wieder mit dem Türchen von heute
-let weg=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)weg=Date.now();else if(!t&&weg&&Date.now()-weg>60000&&W.contains("eins"))location.reload()});
+// Verlässt sie die App (auch nur in den Hintergrund), beginnt beim Zurückkommen alles wieder mit der Türchen-Animation.
+// Der dunkle Vorhang verhindert, dass kurz noch das alte Bild aufblitzt
+document.addEventListener("visibilitychange",()=>{if(!W.contains("eins")||max<0)return;
+ if(document.hidden){if(!el("vorhang")){const v=document.createElement("div");v.id="vorhang";document.body.append(v)}}else if(el("vorhang"))location.reload()});
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(g=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});
 // Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts

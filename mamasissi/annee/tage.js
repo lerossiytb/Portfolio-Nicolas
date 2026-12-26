@@ -142,7 +142,7 @@ const TAGE=[
 ["2027-05-15", "018", "Une journée sans souci, voilà ce que je te souhaite."],
 ["2027-05-16", "053", "C'est dimanche, le jour de la question !", "Quel animal as-tu aimé dans ta vie ? Raconte-moi !"],
 ["2027-05-17", "021", "Lundi de Pentecôte, un jour pour souffler un peu."],
-["2027-05-18", "005", "Les soirées deviennent longues et douces."],
+["2027-05-18", "030", "Les soirées deviennent longues et douces."],
 ["2027-05-19", "002", "Je t'envoie une pivoine, bien rose et bien ronde."],
 ["2027-05-20", "004", "Une pensée pour toi, légère comme un papillon."],
 ["2027-05-21", "006", "J'aimerais t'offrir un bouquet grand comme ça !"],
@@ -362,7 +362,7 @@ const TAGE=[
 ["2027-12-21", "042", "La nuit la plus longue approche, on se blottit bien."],
 ["2027-12-22", "045", "C'est l'hiver. Mais avec toi, il fait toujours chaud."],
 ["2027-12-23", "049", "Demain, c'est le réveillon. Je pense déjà à toi !"],
-["2027-12-24", "027", "Bon réveillon, Mama Sissi ! Que la soirée soit douce et pleine de lumière."],
+["2027-12-24", "040", "Bon réveillon, Mama Sissi ! Que la soirée soit douce et pleine de lumière."],
 ["2027-12-25", "026", "Joyeux Noël, Mama Sissi ! Une fenêtre par jour, et pas un jour sans penser à toi. Je t'aime."]
 ];
 // Nur am 26.12.2026: Test-Türchen, ab dem 27. automatisch weg
