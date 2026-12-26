@@ -123,13 +123,38 @@ main{position:relative;z-index:1}
 #inst{margin:44px 0 0;padding:20px;border:3px dashed var(--gold);border-radius:18px;font-size:19px}
 #rappel{margin:44px 0 0;padding:20px;border:3px solid var(--gold);border-radius:18px;text-align:center}#rappel h2{margin:0 0 8px}#rappel p{margin:0}#rappel .top{margin-top:16px}
 #inst h2{margin:0 0 10px;font-size:23px}#inst ol{margin:0;padding-left:24px}#inst button{margin:6px auto 0}
+
+/* Gut lesbar: grosse Schrift, eine Textfarbe pro Monat auf hellem Grund, Knöpfe immer gold */
+body{font-size:24px}
+.kopf{background:var(--card);color:var(--akz);border-radius:22px;padding:18px 16px 16px;margin:0 0 20px;box-shadow:0 10px 26px #0004}
+h1{font-size:clamp(34px,9.4vw,54px)}.sub{margin:8px 0 0;font-size:23px;line-height:1.3;color:var(--ink);text-wrap:balance}
+.today img{max-height:66vh}.ph-hint{font-size:21px;padding:8px 10px 12px}
+.today .txt{padding:24px 20px 26px}
+.date{font-size:clamp(33px,9vw,42px);color:var(--akz);margin-bottom:12px}
+.msg{font-size:28px!important;line-height:1.4;color:var(--ink)}
+.greet{font-size:28px;line-height:1.3;margin-top:22px}.gruss{align-items:center;margin-top:2px}.gruss .greet{margin:0}.zier{width:76px;height:76px}.zier svg{width:52px;height:52px;margin:12px}
+.big{color:var(--akz)}
+.q{padding:20px 18px 22px}.q b{font-size:26px;color:var(--akz)}.q p{font-size:30px;line-height:1.3;color:var(--ink)}.q small{font-size:24px;color:var(--ink)}
+h2,.mois h2{font-size:32px;color:#fff}
+.mois button{background:var(--gold);color:#2a1c05;border-color:var(--gold);font-size:40px}
+.grid button,.grid button.lock{font-size:clamp(34px,9.5vw,46px);color:#fff;opacity:1}
+.grid button.lock,.grid button.dim:not(.now){border-color:#ffffff8c}
+.grid button.lock{background:#0003!important}
+.grid button.open{box-shadow:inset 0 0 0 200px #0005;border-color:#fff;text-shadow:0 2px 8px #000,0 0 3px #000}
+.grid button.now{outline-color:var(--gold)}
+.note{font-size:24px;line-height:1.35;color:#fff}
+.top{font-size:24px;background:var(--gold);color:#2a1c05;padding:16px 28px;min-height:64px}
+#rappel,#inst{font-size:24px;line-height:1.4;background:var(--card);color:var(--ink);border:0}
+#rappel h2,#inst h2{font-size:30px;color:var(--akz)}
+#full span{font-size:24px}footer{font-size:24px;opacity:1}
+#intro p{font-size:clamp(34px,9vw,46px);color:#ffe6a3}#intro .jour{font-size:clamp(34px,9.5vw,44px);color:#ffe6a3}
 </style>
 </head>
 <body>
 <div id="deko" aria-hidden="true"></div>
 <main>
- <h1 id="hallo">Bonjour, Mama Sissi !</h1>
- <p class="sub">Chaque jour, une petite fenêtre s'ouvre pour toi.</p>
+ <header class="kopf"><h1 id="hallo">Bonjour, Mama Sissi !</h1>
+ <p class="sub">Chaque jour, une petite fenêtre s'ouvre pour toi.</p></header>
  <section class="today" id="today" aria-live="polite"></section>
  <div class="mois"><button type="button" id="avant" aria-label="Mois précédent">‹</button><h2 id="mois"></h2><button type="button" id="apres" aria-label="Mois suivant">›</button></div>
  <div class="grid" id="grid"></div>
@@ -201,6 +226,8 @@ const form=(n,c)=>n[0]==="@"?`<img src="blumen/${n.slice(1)}.webp" alt="">`:`<sv
 const wahl=(z,k)=>form(z.f[k%z.f.length],z.c.length?z.c[k%z.c.length]:"#fff"),foto=(z,k)=>z.f[k%z.f.length][0]==="@";
 const welt=(m,d)=>({...Z[m],...X[String(m+1).padStart(2,"0")+String(d).padStart(2,"0")]});
 const ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fest=n=>{const w=document.createTreeWalker(n,4);let t;while(t=w.nextNode()){const s=t.data.replace(/ ([!?;:])/g,"\u00a0$1");if(s!==t.data)t.data=s}};
+new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)fest(n)}))).observe(document.body,{childList:true,subtree:true});fest(document.querySelector("main"));
 let jetzt="";
 function theme(m,d){
  const z=welt(m,d),n=m+"|"+(z.fx?d:"");if(n===jetzt)return;jetzt=n;const w=document.documentElement.style;
@@ -254,7 +281,7 @@ function show(i){
  B.innerHTML=`<div class="ph" data-img="${img}"><img src="photos/${img}.jpg" alt=""></div><span class="ph-hint">Touche la photo pour l'agrandir</span>
   <div class="txt"><p class="date">${J[x.w][0].toUpperCase()+J[x.w].slice(1)} ${tag(x.d)} ${M[x.m]}</p><p class="msg">${txt}</p>`+
   (q?`<div class="q"><b>La question de la semaine</b><p>${q}</p><small>Raconte-le-moi au téléphone !</small></div>`:"")+
-  `<div class="gruss"><p class="greet">${G[i%G.length]}<br>Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).red]},0)}</span></div></div>`;
+  `<p class="greet">${G[i%G.length]}</p><div class="gruss"><p class="greet">Nicolas</p><span class="zier">${wahl({...welt(x.m,x.d),c:[welt(x.m,x.d).akz]},0)}</span></div></div>`;
  mark();
 }
 function mark(){document.querySelectorAll("#grid button").forEach(b=>b.classList.toggle("now",+b.dataset.n===akt))}
@@ -313,7 +340,10 @@ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch((
   if(ls("rappel")!=="1"||Notification.permission!=="granted"){B.hidden=false;
    B.innerHTML='<h2>Un petit rappel le matin ?</h2><p>Si tu n\'as pas encore ouvert ta fenêtre, ton téléphone te fait signe.</p><button class="top" type="button">Oui, avec plaisir</button>';
    B.querySelector("button").onclick=an;
-  }else if(ls("rappel-envoye")!=="1"||location.search==="?code")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(a=>{if(a)teilen(btoa(JSON.stringify(a)))});
+  }else{B.hidden=false; // bleibt sichtbar, damit der Code jederzeit nochmals geschickt werden kann
+   B.innerHTML='<h2>Petit rappel activé</h2><p>Le matin, ton téléphone te fait signe si ta fenêtre est encore fermée.</p><button class="top" type="button">Envoyer le code à Nicolas</button>';
+   B.querySelector("button").onclick=an;
+  }
  }
 }
 // Nur am 26.12.2026: Test-Benachrichtigung direkt vom Handy (ohne GitHub)
