@@ -423,7 +423,7 @@ el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(m
 el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img||e.target.closest(".wahl"))return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 // Türchen: wartet, bis Foto und Schrift geladen sind, geht einmal ruhig auf und blendet in die Seite über
-const VOLL=10000; // so lange bleibt das Foto gross (Antippen verkleinert es sofort)
+const VOLL=6000; // so lange bleibt das Foto gross (Antippen verkleinert es sofort)
 let lauf=0,weiter=()=>{};
 function tuer(){
  const I=el("intro"),x=T(max),nr=++lauf,D=document.documentElement.classList,f=I.querySelector(".frame"),g=el("gross"),nach=(ms,fn)=>setTimeout(()=>{if(nr===lauf)fn()},ms);
