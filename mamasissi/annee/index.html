@@ -106,6 +106,7 @@ main{position:relative;z-index:1}
 #intro{background:radial-gradient(circle at 50% 40%,var(--i1),var(--i2))}
 #intro .star{display:flex;gap:14px;letter-spacing:0}#intro .star i{width:26px;height:26px}
 #inst{margin:44px 0 0;padding:20px;border:3px dashed var(--gold);border-radius:18px;font-size:19px}
+#rappel{margin:44px 0 0;padding:20px;border:3px solid var(--gold);border-radius:18px;text-align:center}#rappel h2{margin:0 0 8px}#rappel p{margin:0}#rappel .top{margin-top:16px}
 #inst h2{margin:0 0 10px;font-size:23px}#inst ol{margin:0;padding-left:24px}#inst button{margin:6px auto 0}
 </style>
 </head>
@@ -119,6 +120,7 @@ main{position:relative;z-index:1}
  <div class="grid" id="grid"></div>
  <p class="note" id="note"></p>
  <button class="top" id="top" type="button">Revenir à aujourd'hui</button>
+ <section id="rappel" hidden></section>
  <section id="inst" hidden></section>
  <footer>Avec tout mon amour, Nicolas</footer>
 </main>
@@ -204,13 +206,39 @@ if(max>=0){
  setTimeout(()=>I.classList.add("end"),5300);
  setTimeout(()=>I.remove(),6800);
  show(max);
-}else{el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 26 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
+}else{el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
 monat();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
 const neu=()=>{if(!t&&!document.hidden&&iso(new Date())!==heute)location.reload()};
 document.addEventListener("visibilitychange",neu);setInterval(neu,60000);
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+// Tägliche Erinnerung (Push). Versand: .github/workflows/mama-sissi-rappel.yml
+{
+ const SCHLUESSEL="BEwPh05_bBsUVkEeMO4RNyL5BS_36aHrNrbpWnXj8djThdNI8v05826PBVJQqMnsABK2fzQ9kBSUPWffH9ZZNpQ",B=el("rappel"),app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+ // Nur das Handy mit aktiver Erinnerung meldet «heute geöffnet», damit andere Besuche nicht zählen
+ const offen=()=>{const d=iso(new Date());if(t||document.hidden||ls("rappel")!=="1"||ls("rappel-offen")===d)return;
+  fetch("https://abacus.jasoncameron.dev/hit/nicolasrossi-ch/sissi-ouvert-"+d).then(r=>{if(r.ok)ls("rappel-offen",d)}).catch(()=>{})};
+ offen();document.addEventListener("visibilitychange",offen);
+ const teilen=code=>{B.hidden=false;B.innerHTML='<h2>Presque fini !</h2><p>Envoie maintenant le code à Nicolas.</p><button class="top" type="button">Envoyer à Nicolas</button>';
+  B.querySelector("button").onclick=async()=>{const text="Code pour le petit rappel :\n"+code;
+   try{if(navigator.share)await navigator.share({text});else location.href="https://wa.me/?text="+encodeURIComponent(text)}catch(e){return}
+   ls("rappel-envoye","1");B.innerHTML="<h2>Merci !</h2><p>Le petit rappel arrive chaque matin si tu n'as pas encore ouvert ta fenêtre.</p>"}};
+ const an=async()=>{const p=B.querySelector("p");
+  try{
+   if(await Notification.requestPermission()!=="granted"){p.textContent="Les notifications sont bloquées. Demande à Nicolas de t'aider.";return}
+   const reg=await navigator.serviceWorker.ready,k=Uint8Array.from(atob((SCHLUESSEL+"=").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+   const abo=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+   ls("rappel","1");offen();teilen(btoa(JSON.stringify(abo)));
+  }catch(e){p.textContent="Ça n'a pas marché. Réessaie dans un instant."}};
+ if(app&&"PushManager"in window&&"Notification"in window){
+  if(ls("rappel")!=="1"||Notification.permission!=="granted"){B.hidden=false;
+   B.innerHTML='<h2>Un petit rappel le matin ?</h2><p>Si tu n\'as pas encore ouvert ta fenêtre, ton téléphone te fait signe.</p><button class="top" type="button">Oui, avec plaisir</button>';
+   B.querySelector("button").onclick=an;
+  }else if(ls("rappel-envoye")!=="1"||location.search==="?code")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(a=>{if(a)teilen(btoa(JSON.stringify(a)))});
+ }
+}
 // Installationshilfe: nur im Browser sichtbar, nie in der installierten App
 if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone){
  const B=el("inst"),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);

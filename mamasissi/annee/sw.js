@@ -1,5 +1,5 @@
 // Seite und Texte: zuerst frisch aus dem Netz, sonst gespeicherte Version. Fotos und Schriften: zuerst gespeichert.
-const C="mamasissi-annee-1",S=["./","tage.js","manifest.webmanifest","icon-192.png"];
+const C="mamasissi-annee-2",S=["./","tage.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("mamasissi-annee-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
@@ -15,3 +15,8 @@ self.addEventListener("fetch",e=>{
   return Promise.race([netz.catch(()=>alt),new Promise(z=>setTimeout(()=>z(alt),3000))]);
  }));
 });
+// Tägliche Erinnerung
+self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(x){}
+ e.waitUntil(self.registration.showNotification(d.titel||"Bonjour, Mama Sissi !",{body:d.text||"Ta petite fenêtre du jour t'attend.",icon:"icon-192.png",tag:"rappel",lang:"fr"}))});
+self.addEventListener("notificationclick",e=>{e.notification.close();
+ e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(w=>{const f=w.find(x=>x.url.startsWith(self.registration.scope));return f?f.focus():clients.openWindow("./")}))});
