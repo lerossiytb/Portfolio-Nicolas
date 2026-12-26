@@ -1,5 +1,5 @@
 // Seite und Texte: zuerst frisch aus dem Netz, sonst gespeicherte Version. Fotos und Schriften: zuerst gespeichert.
-const C="mamasissi-annee-20",S=["./","tage.js","bilder.js","uhrzeit.js","manifest.webmanifest","icon-192.png"];
+const C="mamasissi-annee-21",S=["./","tage.js","bilder.js","uhrzeit.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(S.map(x=>new Request(x,{cache:"reload"})))).then(()=>self.skipWaiting())));
 // Neue Version: alte Kopien löschen und die offene App gleich selbst neu laden
 self.addEventListener("activate",e=>e.waitUntil((async()=>{

@@ -465,6 +465,9 @@ document.addEventListener("visibilitychange",()=>{if(max<0||!W.contains("eins"))
  if(document.hidden){lauf++;el("intro").hidden=true;stopp();W.add("vor")}else if(stichtag()===heute||t)tuer()});
 addEventListener("hashchange",()=>location.reload());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
+// App offen: Benachrichtigung aus der Leiste nehmen, egal wie sie geöffnet wurde
+const raeumen=()=>{if("serviceWorker"in navigator&&!document.hidden)navigator.serviceWorker.ready.then(g=>g.getNotifications&&g.getNotifications()).then(l=>l&&l.forEach(n=>n.close())).catch(()=>{})};
+raeumen();document.addEventListener("visibilitychange",raeumen);
 // Einrichtung (Code, Installation) nur über den Link mit ?nicolas, Mama Sissi sieht davon nichts
 const einrichten=new URLSearchParams(location.search).has("nicolas");
 // Tägliche Erinnerung (Push). Versand: .github/workflows/mama-sissi-rappel.yml
