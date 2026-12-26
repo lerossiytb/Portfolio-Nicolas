@@ -224,12 +224,15 @@ main>*{transition:opacity .7s ease}.vor main>*:not(.kopf){opacity:0!important;po
 #deko i{will-change:transform}#deko img,.star img{filter:none}
 @keyframes fall{to{transform:translate3d(30px,115vh,0) rotate(160deg)}}
 
-.eins #intro{padding:0}.eins #intro .frame{background:none;border-radius:18px;box-shadow:0 8px 24px #0007;animation:sanft .5s ease both}
-.eins #intro .glow{border:4px solid #fff;border-radius:18px;background-position:50% 40%;background-origin:padding-box}.eins #intro .door{inset:4px;border-radius:14px;gap:calc(var(--d)*.02)}
-.eins #intro .num{font-size:calc(var(--d)*.5)}.eins #intro .jour{font-size:calc(var(--d)*.145)}.eins #intro .star i{width:calc(var(--d)*.14);height:calc(var(--d)*.14)}.eins #intro .star svg{width:80%;height:80%;margin:10%}
+#intro{padding:0;display:block;perspective:none}
+#gross{position:absolute;max-width:none;transform-origin:0 0;will-change:transform}
+#intro .frame{position:absolute;margin:0;aspect-ratio:auto;max-width:none;background:none;box-shadow:none;border-radius:0;perspective:1600px}
+#intro .door{border-radius:0;gap:calc(var(--d)*.03)}#intro .rand .door{border-radius:18px}
+#intro .num{font-size:calc(var(--d)*.5)!important;line-height:1.12}#intro .jour{font-size:calc(var(--d)*.14)}
+#intro .star i{width:calc(var(--d)*.14);height:calc(var(--d)*.14)}#intro .star svg{width:80%;height:80%;margin:10%}
 #intro .door{transition:transform 1.9s cubic-bezier(.45,.05,.2,1),opacity .5s ease 1.3s}#intro.go .door{opacity:0}
 #intro.end{transition:opacity .35s ease .7s}
-.eins #intro .num{font-size:calc(var(--d)*.44);line-height:1.12}#intro .knob{right:12px;width:15px;height:15px}
+#intro .knob{right:16px;width:22px;height:22px}
 .eins .q b,.eins .q~.greet{display:none!important}
 .eins .mois h2{font-size:clamp(18px,5.900vw,32px)}
 </style>
@@ -249,7 +252,7 @@ main>*{transition:opacity .7s ease}.vor main>*:not(.kopf){opacity:0!important;po
  <section id="inst" hidden></section>
  <footer>Avec tout mon amour, Nicolas</footer>
 </main>
-<div id="intro" hidden aria-hidden="true"><div class="frame"><div class="glow"></div><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
+<div id="intro" hidden aria-hidden="true"><img id="gross" alt=""><div class="frame"><div class="door"><span class="star"></span><span class="num" id="in1"></span><span class="jour" id="in2"></span><span class="star"></span><span class="knob"></span></div></div></div>
 <div id="full" role="dialog"><img id="fullimg" alt=""><span>Toucher pour fermer</span></div>
 <script src="tage.js"></script>
 <script src="bilder.js"></script>
@@ -420,20 +423,35 @@ el("top").onclick=()=>{mo=monate.indexOf(TAGE[max][0].slice(0,7));monat();show(m
 el("today").addEventListener("click",e=>{const p=e.target.closest(".ph");if(!p||!p.dataset.img||e.target.closest(".wahl"))return;el("fullimg").src=datei(p.dataset.img);el("full").classList.add("on")});
 el("full").addEventListener("click",()=>el("full").classList.remove("on"));
 // Türchen: wartet, bis Foto und Schrift geladen sind, geht einmal ruhig auf und blendet in die Seite über
-let lauf=0;
-// Der Türrahmen liegt genau auf dem Foto, damit beim Übergang nichts springt
-const sitz=()=>{const R=document.querySelector(".eins .rahmen"),f=el("intro").querySelector(".frame");if(!R)return;const q=R.getBoundingClientRect();if(!q.width)return;
- f.style.cssText=`position:absolute;margin:0;left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;aspect-ratio:auto;--d:${Math.min(q.width,q.height*.72)}px`};
-addEventListener("resize",()=>{passen();sitz()});
+const VOLL=10000; // so lange bleibt das Foto gross (Antippen verkleinert es sofort)
+let lauf=0,weiter=()=>{};
 function tuer(){
- const I=el("intro"),x=T(max),nr=++lauf,D=document.documentElement.classList;stopp();
- el("full").classList.remove("on");I.className="";I.hidden=false;D.add("vor");zu();
- I.querySelector(".frame").style.visibility="hidden";farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];show(max);
- const b=el("today").querySelector("img"),g=I.querySelector(".glow");g.style.backgroundImage=b?`url(${b.getAttribute("src")})`:"";
- const nach=(ms,f)=>setTimeout(()=>{if(nr===lauf)f()},ms);
- Promise.race([Promise.all([b&&b.decode?b.decode().catch(()=>{}):0,document.fonts?document.fonts.ready:0]),new Promise(z=>setTimeout(z,2500))]).then(()=>{if(nr!==lauf)return;
-  passen();sitz();I.querySelector(".frame").style.visibility="";nach(1100,()=>I.classList.add("go"));nach(3000,()=>{I.classList.add("end");D.remove("vor")});nach(4100,()=>{I.hidden=true;effekt(x.m,x.d)})});
+ const I=el("intro"),x=T(max),nr=++lauf,D=document.documentElement.classList,f=I.querySelector(".frame"),g=el("gross"),nach=(ms,fn)=>setTimeout(()=>{if(nr===lauf)fn()},ms);
+ stopp();weiter=()=>{};el("full").classList.remove("on");I.className="";I.hidden=false;D.add("vor");zu();
+ g.getAnimations().forEach(a=>a.cancel());f.style.visibility=g.style.visibility="hidden";
+ farbe(I,x.m);el("in1").textContent=x.d;el("in2").textContent=M[x.m];show(max);
+ const b=el("today").querySelector("img");
+ Promise.race([Promise.all([b&&b.decode?b.decode().catch(()=>{}):0,document.fonts?document.fonts.ready:0]),new Promise(z=>setTimeout(z,4000))]).then(()=>{if(nr!==lauf)return;
+  passen();
+  const W=innerWidth,H=innerHeight,k=el("today").querySelector(".rahmen").getBoundingClientRect(),mit=b&&b.naturalWidth>0;let G={x:k.left,y:k.top,w:k.width,h:k.height},ziel=null;
+  if(mit){
+   // Grosses Fenster: ganzer Bildschirm, ausser es würde mehr als 20 % der Fotobreite wegschneiden
+   const n=b.naturalWidth,v=b.naturalHeight,q=n/v,gh=Math.min(H,W/q/.8),s=Math.max(W/n,gh/v),B=n*s,L=v*s,o={x:(W-B)/2,y:(H-gh)/2+(gh-L)*.4};
+   G={x:0,y:(H-gh)/2,w:W,h:gh};
+   const t=Math.max(k.width/n,k.height/v),e=t/s,p={x:k.left+(k.width-n*t)/2,y:k.top+(k.height-v*t)*.4};
+   const clip=(a,z,c,d,R)=>`inset(${a}px ${z}px ${c}px ${d}px round ${R}px)`;
+   g.src=b.getAttribute("src");g.style.cssText=`left:${o.x}px;top:${o.y}px;width:${B}px;height:${L}px`;
+   const A={transform:"translate(0px,0px) scale(1)",clipPath:clip(G.y-o.y,(B-W)/2,L-gh-(G.y-o.y),(B-W)/2,gh<H?18:0)};
+   const Z={transform:`translate(${p.x-o.x}px,${p.y-o.y}px) scale(${e})`,clipPath:clip((k.top-p.y)/e,(n*t-k.width)/2/e,(p.y+v*t-k.bottom)/e,(n*t-k.width)/2/e,18/e)};
+   g.style.clipPath=A.clipPath;ziel=()=>g.animate([A,Z],{duration:ruhig?1:1500,easing:"cubic-bezier(.45,.05,.2,1)",fill:"forwards"});
+  }
+  f.style.cssText=`left:${G.x}px;top:${G.y}px;width:${G.w}px;height:${G.h}px;--d:${Math.min(G.w,G.h*.72)}px`;f.classList.toggle("rand",G.h<H);
+  const ende=()=>{I.classList.add("end");D.remove("vor");nach(1100,()=>{I.hidden=true;effekt(x.m,x.d)})};
+  let klein=false;weiter=()=>{if(klein)return;klein=true;if(ziel){ziel();nach(1500,ende)}else ende()};
+  nach(1200,()=>I.classList.add("go"));nach(3100,()=>{I.classList.add("offen");nach(mit?VOLL:0,weiter)});
+ });
 }
+el("intro").addEventListener("click",()=>{if(el("intro").classList.contains("offen"))weiter()});
 if(max<0){el("today").innerHTML=`<div class="txt"><p class="msg">Ton calendrier commence le 27 décembre. À très bientôt, Mama Sissi !</p></div>`;el("top").hidden=true}
 monat();if(max>=0)tuer();
 // App bleibt im Hintergrund offen: am neuen Tag automatisch das neue Türchen zeigen
