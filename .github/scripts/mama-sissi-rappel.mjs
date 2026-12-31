@@ -5,7 +5,7 @@ import webpush from "web-push";
 import { createDecipheriv, hkdfSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 const PUB = "BEwPh05_bBsUVkEeMO4RNyL5BS_36aHrNrbpWnXj8djThdNI8v05826PBVJQqMnsABK2fzQ9kBSUPWffH9ZZNpQ";
-const { SISSI_PUSH_KEY: KEY, SISSI_PUSH_ABO, PLAN, TEST } = process.env;
+const { SISSI_PUSH_KEY: KEY, SISSI_PUSH_ABO, TEST } = process.env;
 // Der Code vom Handy liegt verschlüsselt daneben und lässt sich nur mit SISSI_PUSH_KEY lesen
 const lesen = () => {
   const d = Buffer.from(readFileSync(new URL("./mama-sissi-abo.enc", import.meta.url), "utf8").trim(), "base64");
@@ -24,20 +24,18 @@ let ABO = SISSI_PUSH_ABO;
 if (!ABO) try { ABO = lesen(); } catch { console.log("SISSI_PUSH_KEY ist nicht der richtige Schlüssel."); process.exit(1); }
 if (!test) {
   if (heute < "2026-12-27" || heute > "2027-12-25") ende("Ausserhalb des Kalenders.");
-  // Zwei Startzeiten (Sommer- und Winterzeit): nur die passende arbeitet
-  const versatz = Math.round((Date.UTC(z.year, z.month - 1, z.day, z.hour, z.minute) - Date.now()) / 36e5);
-  if (PLAN && !(versatz === 1 ? ["47 5 * * *", "17 6 * * *"] : ["47 4 * * *", "17 5 * * *"]).includes(PLAN)) ende("Andere Jahreszeit, nichts zu tun.");
-  const min = +z.hour * 60 + +z.minute;
-  if (min > 12 * 60) ende("Zu spät gestartet, heute keine Benachrichtigung.");
-  // Startet GitHub zu spät, geht die Nachricht sofort raus
-  const ziel = oeffnet(heute);
-  console.log(`Türchen und Benachrichtigung heute um ${Math.floor(ziel / 60)}.${String(ziel % 60).padStart(2, "0")} Uhr.`);
+  const min = +z.hour * 60 + +z.minute, ziel = oeffnet(heute), url = art => `https://abacus.jasoncameron.dev/${art}/nicolasrossi-ch/sissi-gesendet-${heute}`;
+  console.log(`Start ${z.hour}.${z.minute} Uhr. Türchen und Benachrichtigung heute um ${Math.floor(ziel / 60)}.${String(ziel % 60).padStart(2, "0")} Uhr.`);
+  if (ziel - min > 330) ende("Zu früh gestartet, ein späterer Lauf übernimmt.");
+  if (min > 19 * 60) ende("Zu spät gestartet, heute keine Benachrichtigung mehr.");
+  const zaehler = async art => {
+    try { const r = await fetch(url(art), { signal: AbortSignal.timeout(15000) }); return r.ok ? (await r.json()).value : 0; }
+    catch { console.log("Zähler nicht erreichbar."); return 0; }
+  };
+  if (await zaehler("get") > 0) ende("Heute schon gesendet.");
+  // Startet GitHub nach der Öffnungszeit, geht die Nachricht sofort raus
   if (ziel > min) await new Promise(r => setTimeout(r, (ziel - min) * 6e4 - new Date().getSeconds() * 1e3 + 5e3));
-  // Zwei Läufe pro Morgen zur Sicherheit: nur der erste sendet
-  try {
-    const r = await fetch("https://abacus.jasoncameron.dev/hit/nicolasrossi-ch/sissi-gesendet-" + heute, { signal: AbortSignal.timeout(15000) });
-    if (r.ok && (await r.json()).value > 1) ende("Heute schon gesendet.");
-  } catch { console.log("Zähler nicht erreichbar, Nachricht geht trotzdem raus."); }
+  if (await zaehler("hit") > 1) ende("Heute schon gesendet.");
 }
 webpush.setVapidDetails("https://nicolasrossi.ch", PUB, KEY.trim());
 const TEXTE = [

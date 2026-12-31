@@ -1,24 +1,27 @@
 name: Mama Sissi – Erinnerung
 
 # Schickt jeden Morgen eine Push-Nachricht, wenn das neue Türchen aufgeht (jeden Tag anders, zwischen 8 und 10 Uhr).
-# Zwei Starts pro Morgen, falls GitHub einen auslässt; gesendet wird nur einmal.
+# GitHub startet Zeitpläne oft viele Stunden zu spät. Darum viele Starts über Nacht: Wer rechtzeitig da ist, wartet bis zur
+# richtigen Minute, alle anderen hören sofort wieder auf. Gesendet wird nur einmal pro Tag.
 # Test: Actions → Mama Sissi – Erinnerung → Run workflow (sendet sofort).
 on:
   schedule:
-    - cron: "47 5 * * *" # Winterzeit
-    - cron: "17 6 * * *"
-    - cron: "47 4 * * *" # Sommerzeit
-    - cron: "17 5 * * *"
+    - cron: "13,43 16-23 * * *"
+    - cron: "13,43 0-9 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: write # nur für «Zeitplan wach halten»
 
+concurrency:
+  group: mama-sissi-${{ github.event_name }}
+  cancel-in-progress: false
+
 jobs:
   erinnern:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung im Repo ab; das hier hält ihn aktiv
       - name: Zeitplan wach halten
@@ -37,5 +40,4 @@ jobs:
         env:
           SISSI_PUSH_KEY: ${{ secrets.SISSI_PUSH_KEY }}
           SISSI_PUSH_ABO: ${{ secrets.SISSI_PUSH_ABO }}
-          PLAN: ${{ github.event.schedule }}
           TEST: ${{ github.event_name == 'workflow_dispatch' }}
